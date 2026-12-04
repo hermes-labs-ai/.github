@@ -71,7 +71,6 @@ jobs:
             exit 1
           fi
           jq -e --slurpfile manifest "$MCP_MANIFEST" '
-            (.server | {name, title, description, version, websiteUrl, remotes}) ==
-            ($manifest[0] | {name, title, description, version, websiteUrl, remotes}) and
+            (.server | del(."$schema")) == ($manifest[0] | del(."$schema")) and
             ._meta["io.modelcontextprotocol.registry/official"].status == "active"
           ' "$response"

@@ -46,3 +46,7 @@ points to the public Hermes Labs [service description](https://hermes-labs.ai/se
 and its read-only MCP endpoint. The corresponding GitHub Actions workflow runs
 on demand from main. It checks the live endpoint and verifies the Registry
 record for the manifest version.
+
+Dispatch requires authorization to publish the listing under the
+[Registry Terms of Service](https://github.com/modelcontextprotocol/registry/blob/v1.8.21/docs/modelcontextprotocol-io/terms-of-service.mdx),
+including the CC0 dedication for the submitted metadata.
