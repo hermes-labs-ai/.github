@@ -38,3 +38,11 @@ version of the file.
 - Website: https://hermes-labs.ai
 - Open-source catalog: https://hermes-labs.ai/open-source
 - Research: https://hermes-labs.ai/research
+
+## MCP Registry
+
+The [Evidence Review listing metadata](registry/evidence-review/server.json)
+points to the public Hermes Labs [service description](https://hermes-labs.ai/services)
+and its read-only MCP endpoint. The corresponding GitHub Actions workflow runs
+on demand from main. It checks the live endpoint and verifies the Registry
+record for the manifest version.
