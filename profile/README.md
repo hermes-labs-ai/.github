@@ -28,7 +28,7 @@ We build reliability infrastructure for agents and LLM applications whose behavi
 - **Diagnose.** We review prompts, tools, scaffolds, configurations, memory, retrieval, and traces; run controlled adversarial probes; and deliver prioritized findings with reproducible failure cases and concrete fixes.
 - **Harden.** We design and integrate runtime controls, anti-fabrication safeguards, context-integrity protections, policy gates, and offline-verifiable evidence inside the stack you already operate.
 
-[Bring us a system and a symptom →](https://hermes-labs.ai/#contact)
+[Send a written brief →](https://hermes-labs.ai/#written-brief)
 
 ---
 
