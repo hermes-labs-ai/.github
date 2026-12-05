@@ -83,7 +83,7 @@ Machine discovery for agents: [llms.txt](https://hermes-labs.ai/llms.txt) · [fu
 ## Contributions beyond Hermes Labs
 
 <!-- hermes-contributions:start -->
-**100+ substantial external contributions.** The published ledger indexes **75 Upstream Contributions** and **7 Integrations & Adoption outcomes** (as of 2026-12-04).
+**100+ substantial external contributions.** The published ledger indexes **75 Upstream Contributions** and **6 Integrations & Adoption outcomes** (source retrieved 2026-12-04).
 
 ### Upstream Contributions
 
@@ -100,9 +100,9 @@ Working integrations accepted upstream, and independent developers building on o
 
 - **LintLang in other workflows:** [Character.AI Larch CI](https://github.com/character-ai/larch/blob/ef7ee4b7f946f29fa51981f5422a1a93e83c79a7/.github/workflows/requirements-agent-linters.txt) and [independent Gentoo Haven packaging](https://github.com/thehaven/haven-overlay/tree/fbed4463d4e213a3bce98babbfc72ef78722d255/dev-util/lintlang).
 - **Little Canary in other projects:** [Orbit's agent adapter](https://github.com/samvitgersappa/Orbit/pull/1) and [Preflight's independently adapted inspection techniques](https://github.com/DavidMChan/preflight/commit/186ce43c1ce122aba82c1904e777517834d1bc90).
-- **zer0dex-inspired memory architecture:** independent implementations in [AllSource](https://github.com/all-source-os/all-source/blob/5d5cd154a165ee3bc1c1d95c47559f0be22ccf78/apps/web/content/from-zerodex-to-allsource.mdx) and [Mnemosyne](https://github.com/oveku/mnemosyne/pull/3).
+- **zer0dex-inspired memory architecture:** [AllSource's independent implementation](https://github.com/all-source-os/all-source/blob/5d5cd154a165ee3bc1c1d95c47559f0be22ccf78/apps/web/content/from-zerodex-to-allsource.mdx).
 
-[Full record and attribution](https://hermes-labs.ai/open-source/contributions) · [Structured ledger](https://hermes-labs.ai/contributions.json) · Verified 2026-12-04. Listings and pending submissions are excluded from these totals.
+[Full record and attribution](https://hermes-labs.ai/open-source/contributions) · [Structured ledger](https://hermes-labs.ai/contributions.json). Listings and pending submissions are excluded from these totals.
 <!-- hermes-contributions:end -->
 
 This work may be executed through human-directed autonomous engineering infrastructure. [Rolando Bosch](https://github.com/roli-lpci) is the responsible human contributor.
