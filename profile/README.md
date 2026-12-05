@@ -19,6 +19,8 @@ These systems can pass conventional evaluations and still fail silently in produ
 
 Hermes Labs provides engineering services to diagnose these failures and harden the operational layers where they occur: prompts, tool interfaces, retrieval, memory, policies, runtime controls, and evidence.
 
+[Run the OpenTelemetry evidence check](https://github.com/hermes-labs-ai/hermes-rubric/tree/bb130a817304ada582088273c96e926a5080468c/examples/opentelemetry) to see a synthetic assessment stop when required spans are missing or failed. [Inspect CISA’s scoring-record correction](https://hermes-labs.ai/case-studies/cisa-vulnrichment-score-consistency) for the original record, the corrected record, and a reproducible check.
+
 ---
 
 ## What we do
