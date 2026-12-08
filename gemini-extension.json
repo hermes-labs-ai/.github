@@ -1,0 +1,17 @@
+{
+  "name": "hermes-evidence-review",
+  "version": "1.0.0",
+  "description": "Read-only Hermes Labs Evidence Review MCP: see a runnable AI reliability example, check whether a brief is ready, and find the matching Diagnosis or Engineering scope.",
+  "mcpServers": {
+    "evidence-review": {
+      "url": "https://hermes-labs.ai/api/mcp",
+      "type": "http",
+      "timeout": 30000,
+      "includeTools": [
+        "get_evidence_review",
+        "check_evidence_review_brief",
+        "suggest_evidence_review_scope"
+      ]
+    }
+  }
+}
