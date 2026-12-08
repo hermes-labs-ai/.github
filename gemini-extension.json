@@ -1,7 +1,7 @@
 {
   "name": "hermes-evidence-review",
   "version": "1.0.0",
-  "description": "Read-only Hermes Labs Evidence Review MCP: see a runnable AI reliability example, check whether a brief is ready, and find the matching Diagnosis or Engineering scope.",
+  "description": "Find help diagnosing an AI agent failure. See a runnable AI reliability example, check whether your brief is ready, and find the matching paid review scope. Read-only MCP.",
   "mcpServers": {
     "evidence-review": {
       "url": "https://hermes-labs.ai/api/mcp",
