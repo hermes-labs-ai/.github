@@ -1,0 +1,203 @@
+{
+  "name": "Check an Evidence Review brief with the Hermes Labs MCP server",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Check an Evidence Review brief before you write it\n\nThis workflow calls the public, read-only Hermes Labs Evidence Review MCP server with four readiness values. It returns the details your brief still needs and the written-brief link.\n\n### Requirements\n- n8n with the built-in **MCP Client** node. Tested on self-hosted n8n 2.49.9.\n- Outbound HTTPS access to `https://hermes-labs.ai/api/mcp`.\n- No credentials, API keys, or AI model.\n\n### Setup\n1. Open **Set readiness flags** and change the four values to match your case.\n2. Click **Execute workflow**.\n3. Open **Summarize missing details** to read the result.\n\n### Limitations\n- The workflow sends only the four values. Keep reproductions, traces, logs, and case details out of it.\n- The check lists missing brief inputs. It does not diagnose the failure or assess your evidence.\n- It runs only when you start it, from the editor or the n8n CLI.\n\nGuide: https://github.com/hermes-labs-ai/.github/tree/main/examples/evidence-review-n8n",
+        "height": 620,
+        "width": 460,
+        "color": 4
+      },
+      "id": "9a001ec9-bab4-4502-b02e-c9d7210d486a",
+      "name": "Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-560, -240]
+    },
+    {
+      "parameters": {
+        "content": "### 1. Describe your case\nChange the four values in **Set readiness flags**.\n\n`evidence` must be one of:\n`shareable_reproduction`, `shareable_failing_record`, `restricted`, `none`.\n\nThe example starts with no observed behavior and no evidence, so the check reports what is missing.",
+        "height": 380,
+        "width": 420,
+        "color": 7
+      },
+      "id": "3e454f26-dbc9-4999-b07d-e2ec7cd64bf8",
+      "name": "Note: readiness flags",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-60, -240]
+    },
+    {
+      "parameters": {
+        "content": "### 2. Call the read-only check\n**MCP Client** uses HTTP Streamable transport with Authentication set to **None**. It calls the `check_evidence_review_brief` tool with a JSON object built from the four values.\n\nThe server rejects any other field.",
+        "height": 380,
+        "width": 300,
+        "color": 7
+      },
+      "id": "208d245b-6fe8-4549-b9f4-feb334c371f3",
+      "name": "Note: MCP call",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [380, -240]
+    },
+    {
+      "parameters": {
+        "content": "### 3. Read the result\n`status` is `details_needed` or `checklist_ready`. `missing_details` lists each gap with its next step. `written_brief_url` opens the written brief.",
+        "height": 380,
+        "width": 300,
+        "color": 7
+      },
+      "id": "69bd9d4a-92bb-4a81-8429-63018d3d5f64",
+      "name": "Note: result",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [700, -240]
+    },
+    {
+      "parameters": {},
+      "id": "fd06091d-0d66-42b5-a77f-632e4eedee33",
+      "name": "When clicking 'Execute workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [-160, 0]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "db4e56b9-58f4-4692-a950-87bd875a5628",
+              "name": "system_identified",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "8a32c954-fde1-4dc1-aa90-238e2770d5c5",
+              "name": "expected_behavior_described",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "ac4ab8cb-c6a9-4690-8f21-6901d276df09",
+              "name": "observed_behavior_described",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "941b2db7-8522-4f3f-86f4-f83c82fdfeab",
+              "name": "evidence",
+              "value": "none",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "13ca095f-3e21-49af-928c-68f516c14615",
+      "name": "Set readiness flags",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [80, 0]
+    },
+    {
+      "parameters": {
+        "serverTransport": "httpStreamable",
+        "endpointUrl": "https://hermes-labs.ai/api/mcp",
+        "authentication": "none",
+        "tool": {
+          "__rl": true,
+          "value": "check_evidence_review_brief",
+          "mode": "list",
+          "cachedResultName": "check_evidence_review_brief"
+        },
+        "inputMode": "json",
+        "jsonInput": "={{ { system_identified: $json.system_identified, expected_behavior_described: $json.expected_behavior_described, observed_behavior_described: $json.observed_behavior_described, evidence: $json.evidence } }}",
+        "options": {}
+      },
+      "id": "87f69399-4301-4acb-ae10-ee8dc617e43e",
+      "name": "Check brief readiness",
+      "type": "@n8n/n8n-nodes-langchain.mcpClient",
+      "typeVersion": 1.1,
+      "position": [440, 0]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "863c108a-bf74-4b67-89ee-3f04f9c34e22",
+              "name": "status",
+              "value": "={{ $json.structuredContent.status }}",
+              "type": "string"
+            },
+            {
+              "id": "e06e9532-87bb-4709-af06-146982d41762",
+              "name": "missing_details",
+              "value": "={{ $json.structuredContent.missing.map(item => item.field + ': ' + item.next_step) }}",
+              "type": "array"
+            },
+            {
+              "id": "4c1d8f0e-6a52-4f8e-9b3c-2d7e5a1f9c08",
+              "name": "written_brief_url",
+              "value": "={{ $json.structuredContent.written_brief_url }}",
+              "type": "string"
+            },
+            {
+              "id": "b7e2a9d4-3f61-4c85-a0d2-8e9f1b6c7a35",
+              "name": "scope",
+              "value": "={{ $json.structuredContent.scope }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5f8a3c21-d94e-4b7a-8e16-c2a0f7d3b954",
+      "name": "Summarize missing details",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [760, 0]
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute workflow'": {
+      "main": [
+        [
+          {
+            "node": "Set readiness flags",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set readiness flags": {
+      "main": [
+        [
+          {
+            "node": "Check brief readiness",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check brief readiness": {
+      "main": [
+        [
+          {
+            "node": "Summarize missing details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "tags": []
+}
