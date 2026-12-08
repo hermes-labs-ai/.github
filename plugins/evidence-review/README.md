@@ -42,5 +42,6 @@ Each host reads its own manifest. Copilot CLI (`plugin.json`) and Codex
 above. Claude Code (`.claude-plugin/plugin.json`) has no per-tool list in this
 format, so it uses whatever the server offers, which is these three tools.
 
-Your agent sends the text you give these tools to Hermes Labs. Do not include
-secrets or personal data.
+The tools accept only yes/no answers and fixed categories, such as whether the
+expected behavior is described or what kind of evidence exists. They take no
+free text. Keep prompts, transcripts and case records out of the tool call.
