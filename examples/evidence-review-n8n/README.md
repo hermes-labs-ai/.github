@@ -79,8 +79,7 @@ assess the evidence.
   The CLI imported this file into a fresh instance, and `n8n execute` ran it
   from the manual trigger with both outcomes shown above.
 - Not tested: n8n Cloud, the n8n Docker image, other n8n versions, and
-  importing through the editor. This workflow is not listed in the n8n
-  template library.
+  importing through the editor.
 
 ## Related
 

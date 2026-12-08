@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import re
 import unittest
 from pathlib import Path
 
@@ -68,8 +67,8 @@ class N8nEvidenceReviewExampleTests(unittest.TestCase):
         self.assertEqual(params["authentication"], "none")
         self.assertEqual(params["tool"]["value"], "check_evidence_review_brief")
         self.assertEqual(params["inputMode"], "json")
-        sent = set(re.findall(r"(\w+): \$json\.(\w+)", params["jsonInput"]))
-        self.assertEqual(sent, {(field, field) for field in TOOL_FIELDS})
+        fields = ", ".join(f"{field}: $json.{field}" for field in TOOL_FIELDS)
+        self.assertEqual(params["jsonInput"], "={{ { " + fields + " } }}")
 
     def test_readiness_flags_are_synthetic_tool_inputs(self) -> None:
         assignments = self.nodes["Set readiness flags"]["parameters"]["assignments"]["assignments"]
