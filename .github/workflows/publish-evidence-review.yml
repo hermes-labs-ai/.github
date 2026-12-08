@@ -1,0 +1,97 @@
+name: Publish Hermes Evidence Review to the MCP Registry
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: evidence-review-mcp-registry
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'hermes-labs-ai/.github' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.21
+      MCP_REGISTRY: https://registry.modelcontextprotocol.io
+      MCP_MANIFEST: registry/evidence-review/server.json
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+
+      - name: Validate the listing and live endpoint
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --max-time 20 \
+            -H 'Content-Type: application/json' --data-binary "@$MCP_MANIFEST" \
+            "$MCP_REGISTRY/v0.1/validate" | jq -e '.valid and (.issues | length == 0)'
+          endpoint="$(jq -er '.remotes[0].url' "$MCP_MANIFEST")"
+          curl --fail --silent --show-error --max-time 20 \
+            -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+            --data '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"hermes-registry-check","version":"1.0.0"}}}' \
+            "$endpoint" |
+            sed -n 's/^data: //p' |
+            jq -e '.result.serverInfo.name == "hermes-labs" and .result.protocolVersion == "2025-11-25"'
+          curl --fail --silent --show-error --max-time 20 \
+            -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+            --data '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' "$endpoint" |
+            sed -n 's/^data: //p' |
+            jq -e '.result.tools as $tools |
+              ([$tools[].name] | sort) == [
+                "check_evidence_review_brief",
+                "get_evidence_review",
+                "suggest_evidence_review_scope"
+              ] and
+              all($tools[]; .annotations.readOnlyHint == true and .annotations.destructiveHint == false)'
+          curl --fail --silent --show-error --max-time 20 \
+            -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+            --data '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_evidence_review","arguments":{}}}' \
+            "$endpoint" |
+            sed -n 's/^data: //p' |
+            jq -e '.result.structuredContent |
+              (.synthetic_example_url | startswith("https://github.com/hermes-labs-ai/")) and
+              (.written_brief_url | startswith("https://hermes-labs.ai/")) and
+              (.written_brief_url | endswith("#written-brief"))'
+
+      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+
+      - name: Verify the pinned publisher
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          archive=mcp-publisher_linux_amd64.tar.gz
+          base="https://github.com/modelcontextprotocol/registry/releases/download/$MCP_PUBLISHER_VERSION"
+          curl --fail --silent --show-error --location --max-time 30 --output "$archive" "$base/$archive"
+          curl --fail --silent --show-error --location --max-time 30 --output "$archive.sigstore.json" "$base/$archive.sigstore.json"
+          cosign verify-blob --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/$MCP_PUBLISHER_VERSION" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com "$archive"
+          tar xzf "$archive" mcp-publisher
+
+      - name: Publish and read back the exact version
+        run: |
+          set -euo pipefail
+          name="$(jq -er '.name | @uri' "$MCP_MANIFEST")"
+          version="$(jq -er '.version | @uri' "$MCP_MANIFEST")"
+          url="$MCP_REGISTRY/v0.1/servers/$name/versions/$version"
+          response="$RUNNER_TEMP/evidence-review-registry.json"
+          status="$(curl --silent --show-error --max-time 20 --output "$response" --write-out '%{http_code}' "$url")"
+          if [ "$status" = 404 ]; then
+            "$RUNNER_TEMP/mcp-publisher" login github-oidc --registry "$MCP_REGISTRY"
+            "$RUNNER_TEMP/mcp-publisher" publish "$MCP_MANIFEST"
+            curl --fail --silent --show-error --retry 3 --retry-all-errors --max-time 20 --output "$response" "$url"
+          elif [ "$status" != 200 ]; then
+            printf 'Unexpected registry response: HTTP %s\n' "$status" >&2
+            exit 1
+          fi
+          jq -e --slurpfile manifest "$MCP_MANIFEST" '
+            (.server | del(."$schema")) == ($manifest[0] | del(."$schema")) and
+            ._meta["io.modelcontextprotocol.registry/official"].status == "active"
+          ' "$response"
