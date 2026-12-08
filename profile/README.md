@@ -50,12 +50,13 @@ That is where systems can remain technically healthy while silently doing the wr
 
 Choose an installation route: [agent plugins](https://github.com/hermes-labs-ai/plugins) for Claude Code, Codex, or GitHub Copilot; [the shared Homebrew tap](https://github.com/hermes-labs-ai/homebrew-tap) for packaged command-line tools. Each catalog lists its available tools; product repositories retain their source, releases, and issue trackers.
 
-Four useful places to begin:
-
 - [LintLang](https://github.com/hermes-labs-ai/lintlang) — statically check agent instructions, configuration, and tool descriptions before they ship.
 - [zer0dex](https://github.com/hermes-labs-ai/zer0dex) — explore a readable local memory index alongside vector retrieval.
 - [Little Canary](https://github.com/hermes-labs-ai/little-canary) — probe untrusted input for prompt-injection risk before it reaches the primary workflow.
 - [Fidelis](https://github.com/hermes-labs-ai/fidelis) — retrieve original local passages verbatim in the default memory path.
+- [Hermes Blind](https://github.com/hermes-labs-ai/hermes-blind) — recover the original goal from local Claude Code or Codex session logs. [Try the bundled demo](https://github.com/hermes-labs-ai/hermes-blind/blob/95dacbdc8a2135c6c0554f889d1a5c581451854c/README.md#quickstart) with a synthetic session.
+- [Hermes Rubric](https://github.com/hermes-labs-ai/hermes-rubric) — score agent outputs against cited evidence and inspect assessment coverage.
+- [SuperSearch](https://github.com/hermes-labs-ai/supersearch) — search public sources under one deadline and see which searches completed or failed.
 
 Use the [open-source catalog](https://hermes-labs.ai/open-source) and each repository README for current maturity, installation, limitations, and supporting evidence before adoption.
 
@@ -83,7 +84,7 @@ Machine discovery for agents: [llms.txt](https://hermes-labs.ai/llms.txt) · [fu
 ## Contributions beyond Hermes Labs
 
 <!-- hermes-contributions:start -->
-**71 Upstream Contributions** · **6 Integrations & Adoption outcomes** (as of 2026-10-20).
+**100+ substantial external contributions.** The published ledger indexes **75 Upstream Contributions** and **6 Integrations & Adoption outcomes** (source retrieved 2026-12-04).
 
 ### Upstream Contributions
 
@@ -100,9 +101,9 @@ Working integrations accepted upstream, and independent developers building on o
 
 - **LintLang in other workflows:** [Character.AI Larch CI](https://github.com/character-ai/larch/blob/ef7ee4b7f946f29fa51981f5422a1a93e83c79a7/.github/workflows/requirements-agent-linters.txt) and [independent Gentoo Haven packaging](https://github.com/thehaven/haven-overlay/tree/fbed4463d4e213a3bce98babbfc72ef78722d255/dev-util/lintlang).
 - **Little Canary in other projects:** [Orbit's agent adapter](https://github.com/samvitgersappa/Orbit/pull/1) and [Preflight's independently adapted inspection techniques](https://github.com/DavidMChan/preflight/commit/186ce43c1ce122aba82c1904e777517834d1bc90).
-- **zer0dex-inspired memory architecture:** independent implementations in [AllSource](https://github.com/all-source-os/all-source/blob/5d5cd154a165ee3bc1c1d95c47559f0be22ccf78/apps/web/content/from-zerodex-to-allsource.mdx) and [Mnemosyne](https://github.com/oveku/mnemosyne/pull/3).
+- **zer0dex-inspired memory architecture:** [AllSource's independent implementation](https://github.com/all-source-os/all-source/blob/5d5cd154a165ee3bc1c1d95c47559f0be22ccf78/apps/web/content/from-zerodex-to-allsource.mdx).
 
-[Full record and attribution](https://hermes-labs.ai/open-source/contributions) · [Structured ledger](https://hermes-labs.ai/contributions.json) · Verified 2026-10-20. Listings and pending submissions are excluded from these totals.
+[Full record and attribution](https://hermes-labs.ai/open-source/contributions) · [Structured ledger](https://hermes-labs.ai/contributions.json). Listings and pending submissions are excluded from these totals.
 <!-- hermes-contributions:end -->
 
 This work may be executed through human-directed autonomous engineering infrastructure. [Rolando Bosch](https://github.com/roli-lpci) is the responsible human contributor.
