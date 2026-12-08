@@ -86,9 +86,9 @@ Machine discovery for agents: [llms.txt](https://hermes-labs.ai/llms.txt) · [fu
 ## Contributions beyond Hermes Labs
 
 <!-- hermes-contributions:start -->
-**100+ substantial external contributions.** The published ledger indexes **75 Upstream Contributions** and **6 Integrations & Adoption outcomes** (source retrieved 2026-12-04).
+**42 substantial external contributions.** [Explore the evidence](https://hermes-labs.ai/open-source/contributions#qualified).
 
-### Upstream Contributions
+### Selected historical upstream work
 
 Engineering and technical documentation accepted by external projects, plus reports that led to implemented upstream fixes.
 
@@ -97,7 +97,7 @@ Engineering and technical documentation accepted by external projects, plus repo
 - [microsoft/semantic-kernel #13635](https://github.com/microsoft/semantic-kernel/pull/13635) — Use value equality to avoid duplicate null entries in strict JSON Schema type arrays, with three regression tests. [Case study](https://hermes-labs.ai/case-studies/fixing-semantic-kernel-duplicate-null-schema).
 - [stanfordnlp/dspy #9978](https://github.com/stanfordnlp/dspy/pull/9978) — Reject an empty Evaluate devset with a descriptive ValueError before metric-summary division, with a regression test. [Case study](https://hermes-labs.ai/case-studies/fixing-dspy-empty-devset).
 
-### Integrations & Adoption
+### Selected historical integrations and adoption
 
 Working integrations accepted upstream, and independent developers building on our tools and ideas.
 
@@ -105,7 +105,7 @@ Working integrations accepted upstream, and independent developers building on o
 - **Little Canary in other projects:** [Orbit's agent adapter](https://github.com/samvitgersappa/Orbit/pull/1) and [Preflight's independently adapted inspection techniques](https://github.com/DavidMChan/preflight/commit/186ce43c1ce122aba82c1904e777517834d1bc90).
 - **zer0dex-inspired memory architecture:** [AllSource's independent implementation](https://github.com/all-source-os/all-source/blob/5d5cd154a165ee3bc1c1d95c47559f0be22ccf78/apps/web/content/from-zerodex-to-allsource.mdx).
 
-[Full record and attribution](https://hermes-labs.ai/open-source/contributions) · [Structured ledger](https://hermes-labs.ai/contributions.json). Listings and pending submissions are excluded from these totals.
+[Full record and attribution](https://hermes-labs.ai/open-source/contributions) · [Structured ledger](https://hermes-labs.ai/contributions.json).
 <!-- hermes-contributions:end -->
 
 This work may be executed through human-directed autonomous engineering infrastructure. [Rolando Bosch](https://github.com/roli-lpci) is the responsible human contributor.
