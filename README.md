@@ -51,3 +51,23 @@ contract and verifies the Registry record for the manifest version.
 Dispatch requires authorization to publish the listing under the
 [Registry Terms of Service](https://github.com/modelcontextprotocol/registry/blob/v1.8.21/docs/modelcontextprotocol-io/terms-of-service.mdx),
 including the CC0 dedication for the submitted metadata.
+
+## Gemini CLI extension
+
+The repository root is also a [Gemini CLI extension](https://geminicli.com/docs/extensions/).
+[`gemini-extension.json`](gemini-extension.json) connects Gemini CLI to the endpoint in the
+Registry listing and exposes only its three read-only tools: `get_evidence_review`,
+`check_evidence_review_brief`, and `suggest_evidence_review_scope`. The extension runs no
+local command and adds no hooks or context file.
+
+```bash
+gemini extensions install https://github.com/hermes-labs-ai/.github
+gemini mcp list
+```
+
+Read the install prompt before you accept it. It names the endpoint and the three tools.
+`gemini mcp list` should show `evidence-review` as `Connected`. In a session, Gemini CLI
+[asks for confirmation](https://geminicli.com/docs/tools/mcp-server/) before it runs MCP tools
+by default. Headless runs (`gemini -p`) deny these tools unless a
+[policy rule](https://geminicli.com/docs/reference/policy-engine/) allows them.
+To remove the extension, run `gemini extensions uninstall hermes-evidence-review`.
