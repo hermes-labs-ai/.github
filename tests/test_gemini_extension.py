@@ -13,6 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "gemini-extension.json"
+QWEN_MANIFEST = ROOT / "qwen-extension.json"
 SERVER = ROOT / "registry" / "evidence-review" / "server.json"
 PUBLISH_WORKFLOW = ROOT / ".github" / "workflows" / "publish-evidence-review.yml"
 README = ROOT / "README.md"
@@ -51,6 +52,26 @@ class GeminiExtensionTest(unittest.TestCase):
         for tool in TOOLS:
             self.assertIn(f'"{tool}"', workflow)
         self.assertIn(".annotations.readOnlyHint == true", workflow)
+
+    def test_qwen_uses_its_native_http_transport_with_the_same_read_only_scope(self) -> None:
+        manifest = json.loads(QWEN_MANIFEST.read_text(encoding="utf-8"))
+        server = self.manifest["mcpServers"]["evidence-review"]
+        self.assertEqual(
+            manifest,
+            {
+                **self.manifest,
+                "mcpServers": {
+                    "evidence-review": {
+                        "httpUrl": self.server["remotes"][0]["url"],
+                        "timeout": server["timeout"],
+                        "includeTools": TOOLS,
+                    },
+                },
+            },
+        )
+        readme = README.read_text(encoding="utf-8")
+        self.assertIn("qwen extensions install https://github.com/hermes-labs-ai/.github", readme)
+        self.assertIn(f"qwen extensions uninstall {manifest['name']}", readme)
 
     def test_no_local_execution_or_injected_context(self) -> None:
         for path in ("hooks", "commands", "skills", "agents", "policies", "GEMINI.md"):

@@ -71,3 +71,18 @@ Read the install prompt before you accept it. It names the endpoint and the thre
 by default. Headless runs (`gemini -p`) deny these tools unless a
 [policy rule](https://geminicli.com/docs/reference/policy-engine/) allows them.
 To remove the extension, run `gemini extensions uninstall hermes-evidence-review`.
+
+## Qwen Code extension
+
+[Qwen Code](https://qwenlm.github.io/qwen-code-docs/en/users/extension/introduction/) can
+install the native [Evidence Review extension](qwen-extension.json) from this repository.
+It uses the same three read-only tools over Streamable HTTP.
+
+```bash
+qwen extensions install https://github.com/hermes-labs-ai/.github
+qwen mcp list
+```
+
+Review the endpoint in the install prompt before accepting. The MCP list should show
+`evidence-review` as `Connected` over HTTP. Restart any open Qwen Code sessions after
+installing. To remove the extension, run `qwen extensions uninstall hermes-evidence-review`.
