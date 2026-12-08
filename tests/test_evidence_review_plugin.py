@@ -29,6 +29,7 @@ EXPECTED_FILES = {
     ".codex-plugin/plugin.json",
     "plugin.json",
     "README.md",
+    "LICENSE",
 }
 
 
@@ -41,9 +42,13 @@ class EvidenceReviewPluginTest(unittest.TestCase):
         self.server = load(SERVER)
         self.url = self.server["remotes"][0]["url"]
 
-    def test_bundle_contains_only_manifests_and_readme(self) -> None:
+    def test_bundle_contains_only_manifests_readme_and_license(self) -> None:
         files = {p.relative_to(BUNDLE).as_posix() for p in BUNDLE.rglob("*") if p.is_file()}
         self.assertEqual(files, EXPECTED_FILES)
+
+    def test_license_travels_with_subdirectory_installs(self) -> None:
+        # Hosts copy only the plugin subdirectory, so the repository MIT notice must be in it.
+        self.assertEqual((BUNDLE / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
 
     def test_endpoint_is_the_listed_https_remote(self) -> None:
         self.assertEqual(self.url, "https://hermes-labs.ai/api/mcp")
