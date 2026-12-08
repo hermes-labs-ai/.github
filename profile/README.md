@@ -86,14 +86,17 @@ Machine discovery for agents: [llms.txt](https://hermes-labs.ai/llms.txt) · [fu
 ## Contributions beyond Hermes Labs
 
 <!-- hermes-contributions:start -->
-**42 substantial external contributions.** [Explore the evidence](https://hermes-labs.ai/open-source/contributions#qualified).
+Hermes Labs researches AI agent failures and engineers fixes.
 
-### Selected historical upstream work
+- [Microsoft Semantic Kernel](https://github.com/microsoft/semantic-kernel/pull/13610) — Preserved the first system or developer message during chat-history truncation. [Case study](https://hermes-labs.ai/case-studies/fixing-semantic-kernel-deleted-system-prompts).
+- [LangChain](https://github.com/langchain-ai/langchain/pull/35544) — Fixed Claude tool calls with extended thinking by omitting forced tool choice. [Case study](https://hermes-labs.ai/case-studies/fixing-langchain-thinking-tools-crash).
+
+[Public evidence index](https://hermes-labs.ai/open-source/contributions#qualified).
+
+### Other historical upstream work
 
 Engineering and technical documentation accepted by external projects, plus reports that led to implemented upstream fixes.
 
-- [microsoft/semantic-kernel #13610](https://github.com/microsoft/semantic-kernel/pull/13610) — Preserve the first system/developer message during Python chat-history truncation and handle the target_count=1 boundary. [Case study](https://hermes-labs.ai/case-studies/fixing-semantic-kernel-deleted-system-prompts).
-- [langchain-ai/langchain #35544](https://github.com/langchain-ai/langchain/pull/35544) — Drop forced tool_choice with a warning when Anthropic extended thinking is enabled; preserve auto and unaffected requests. [Case study](https://hermes-labs.ai/case-studies/fixing-langchain-thinking-tools-crash).
 - [microsoft/semantic-kernel #13635](https://github.com/microsoft/semantic-kernel/pull/13635) — Use value equality to avoid duplicate null entries in strict JSON Schema type arrays, with three regression tests. [Case study](https://hermes-labs.ai/case-studies/fixing-semantic-kernel-duplicate-null-schema).
 - [stanfordnlp/dspy #9978](https://github.com/stanfordnlp/dspy/pull/9978) — Reject an empty Evaluate devset with a descriptive ValueError before metric-summary division, with a regression test. [Case study](https://hermes-labs.ai/case-studies/fixing-dspy-empty-devset).
 
