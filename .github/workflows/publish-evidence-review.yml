@@ -32,12 +32,33 @@ jobs:
           curl --fail --silent --show-error --max-time 20 \
             -H 'Content-Type: application/json' --data-binary "@$MCP_MANIFEST" \
             "$MCP_REGISTRY/v0.1/validate" | jq -e '.valid and (.issues | length == 0)'
+          endpoint="$(jq -er '.remotes[0].url' "$MCP_MANIFEST")"
           curl --fail --silent --show-error --max-time 20 \
             -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
             --data '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"hermes-registry-check","version":"1.0.0"}}}' \
-            "$(jq -er '.remotes[0].url' "$MCP_MANIFEST")" |
+            "$endpoint" |
             sed -n 's/^data: //p' |
             jq -e '.result.serverInfo.name == "hermes-labs" and .result.protocolVersion == "2025-11-25"'
+          curl --fail --silent --show-error --max-time 20 \
+            -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+            --data '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' "$endpoint" |
+            sed -n 's/^data: //p' |
+            jq -e '.result.tools as $tools |
+              ([$tools[].name] | sort) == [
+                "check_evidence_review_brief",
+                "get_evidence_review",
+                "suggest_evidence_review_scope"
+              ] and
+              all($tools[]; .annotations.readOnlyHint == true and .annotations.destructiveHint == false)'
+          curl --fail --silent --show-error --max-time 20 \
+            -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+            --data '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_evidence_review","arguments":{}}}' \
+            "$endpoint" |
+            sed -n 's/^data: //p' |
+            jq -e '.result.structuredContent |
+              (.synthetic_example_url | startswith("https://github.com/hermes-labs-ai/")) and
+              (.written_brief_url | startswith("https://hermes-labs.ai/")) and
+              (.written_brief_url | endswith("#written-brief"))'
 
       - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
 

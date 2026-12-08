@@ -2,9 +2,16 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.hermes-labs-ai/evidence-review",
   "title": "Hermes Labs Evidence Review",
-  "description": "Read the AI reliability review scope, a runnable example, and the written brief link.",
+  "description": "See an AI reliability example, check brief readiness, and scope diagnosis or engineering.",
   "version": "1.0.0",
-  "websiteUrl": "https://hermes-labs.ai/services",
+  "websiteUrl": "https://hermes-labs.ai/services?utm_source=mcp-registry&utm_medium=directory&utm_campaign=evidence-review#evidence-review-mcp",
+  "icons": [
+    {
+      "src": "https://hermes-labs.ai/icon.png",
+      "mimeType": "image/png",
+      "sizes": ["192x192"]
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",
