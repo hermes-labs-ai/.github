@@ -38,6 +38,22 @@ class N8nEvidenceReviewExampleTests(unittest.TestCase):
         self.assertNotIn("meta", self.workflow)
         self.assertEqual(self.workflow["pinData"], {})
 
+    def test_each_step_keeps_its_node_type_and_version(self) -> None:
+        steps = {
+            name: (node["type"], node["typeVersion"])
+            for name, node in self.nodes.items()
+            if node["type"] != "n8n-nodes-base.stickyNote"
+        }
+        self.assertEqual(
+            steps,
+            {
+                "When clicking 'Execute workflow'": ("n8n-nodes-base.manualTrigger", 1),
+                "Set readiness flags": ("n8n-nodes-base.set", 3.4),
+                "Check brief readiness": ("@n8n/n8n-nodes-langchain.mcpClient", 1.1),
+                "Summarize missing details": ("n8n-nodes-base.set", 3.4),
+            },
+        )
+
     def test_runs_only_from_one_manual_trigger(self) -> None:
         self.assertIs(self.workflow["active"], False)
         triggers = [n for n in self.workflow["nodes"] if n["type"].lower().endswith("trigger")]
