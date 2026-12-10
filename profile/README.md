@@ -57,8 +57,9 @@ Choose an installation route: [agent plugins](https://github.com/hermes-labs-ai/
 - [Little Canary](https://github.com/hermes-labs-ai/little-canary) — probe untrusted input for prompt-injection risk before it reaches the primary workflow.
 - [Fidelis](https://github.com/hermes-labs-ai/fidelis) — retrieve original local passages verbatim in the default memory path.
 - [Hermes Blind](https://github.com/hermes-labs-ai/hermes-blind) — recover the original goal from local Claude Code or Codex session logs. [Try the bundled demo](https://github.com/hermes-labs-ai/hermes-blind/blob/95dacbdc8a2135c6c0554f889d1a5c581451854c/README.md#quickstart) with a synthetic session.
-- [Hermes Rubric](https://github.com/hermes-labs-ai/hermes-rubric) — score agent outputs against cited evidence and inspect assessment coverage.
-- [SuperSearch](https://github.com/hermes-labs-ai/supersearch) — search public sources under one deadline and see which searches completed or failed.
+- [Hermeneutic](https://github.com/hermes-labs-ai/hermeneutic) — turn past agent corrections into guidance for similar tasks. [Try the correction-memory preview](https://github.com/hermes-labs-ai/hermeneutic#try-correction-memory).
+- [Hermes Rubric](https://github.com/hermes-labs-ai/hermes-rubric) — score agent outputs against cited evidence and inspect assessment coverage. [Create a Markdown report offline](https://github.com/hermes-labs-ai/hermes-rubric/blob/main/docs/quickstart.md#create-a-markdown-report-offline).
+- [SuperSearch](https://github.com/hermes-labs-ai/supersearch) — search public sources under one deadline and see which searches completed or failed. [Inspect a search receipt](https://github.com/hermes-labs-ai/supersearch#inspect-a-search-receipt).
 
 Use the [open-source catalog](https://hermes-labs.ai/open-source) and each repository README for current maturity, installation, limitations, and supporting evidence before adoption.
 
