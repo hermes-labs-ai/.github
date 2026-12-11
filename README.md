@@ -52,6 +52,14 @@ Dispatch requires authorization to publish the listing under the
 [Registry Terms of Service](https://github.com/modelcontextprotocol/registry/blob/v1.8.21/docs/modelcontextprotocol-io/terms-of-service.mdx),
 including the CC0 dedication for the submitted metadata.
 
+## Kiro MCP setup
+
+[Add Evidence Review to Kiro](https://kiro.dev/launch/mcp/add?name=Hermes%20Labs%20Evidence%20Review&config=%7B%22url%22%3A%22https%3A%2F%2Fhermes-labs.ai%2Fapi%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
+and review the prefilled server configuration before installing. The public Streamable HTTP
+endpoint requires no API key. The configuration leaves tool approval to Kiro.
+
+[Support](SUPPORT.md) · [Hermes Labs privacy statement](https://hermes-labs.ai/privacy)
+
 ## Gemini CLI extension
 
 The repository root is also a [Gemini CLI extension](https://geminicli.com/docs/extensions/).
