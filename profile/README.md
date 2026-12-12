@@ -50,6 +50,8 @@ That is where systems can remain technically healthy while silently doing the wr
 
 ## Open-source reliability tools
 
+Try two examples in your browser. [Reproduce DeerFlow’s skill name mismatch with LintLang](https://lintlang.ai/playground#deerflow-before) or [repair a duplicate `null` in a JSON Schema example](https://hermes-labs.ai/research/examples/strict-schema-check/index.html#nullable).
+
 Choose an installation route: [agent plugins](https://github.com/hermes-labs-ai/plugins) for Claude Code, Codex, or GitHub Copilot; [the shared Homebrew tap](https://github.com/hermes-labs-ai/homebrew-tap) for packaged command-line tools. Each catalog lists its available tools; product repositories retain their source, releases, and issue trackers.
 
 - [LintLang](https://github.com/hermes-labs-ai/lintlang) — statically check agent instructions, configuration, and tool descriptions before they ship.
