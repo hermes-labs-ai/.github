@@ -42,8 +42,8 @@ version of the file.
 ## MCP Registry
 
 The [Evidence Review listing metadata](registry/evidence-review/server.json)
-points to the [MCP setup guide](https://hermes-labs.ai/services#evidence-review-mcp)
-and the public, read-only endpoint. The tools provide a runnable example,
+points to the Services setup and public, read-only endpoint. The [MCP documentation](https://hermes-labs.ai/agentic/hermes-evidence-review/README.md)
+provides setup, a coverage example and maintenance history. The tools provide a runnable example,
 check whether a brief is ready, and suggest a diagnosis or engineering scope.
 The GitHub Actions workflow runs on demand from main. It checks the live tool
 contract and verifies the Registry record for the manifest version.
@@ -64,8 +64,8 @@ endpoint requires no API key. The configuration leaves tool approval to Kiro.
 
 The repository root is also a [Gemini CLI extension](https://geminicli.com/docs/extensions/).
 [`gemini-extension.json`](gemini-extension.json) connects Gemini CLI to the endpoint in the
-Registry listing and exposes only its three read-only tools: `get_evidence_review`,
-`check_evidence_review_brief`, and `suggest_evidence_review_scope`. The extension runs no
+Registry listing and exposes only its four read-only tools: `get_evidence_review`,
+`check_evidence_review_brief`, `suggest_evidence_review_scope`, and `assess_evidence_coverage`. The extension runs no
 local command and adds no hooks or context file.
 
 ```bash
@@ -73,7 +73,7 @@ gemini extensions install https://github.com/hermes-labs-ai/.github
 gemini mcp list
 ```
 
-Read the install prompt before you accept it. It names the endpoint and the three tools.
+Read the install prompt before you accept it. It names the endpoint and the four tools.
 `gemini mcp list` should show `evidence-review` as `Connected`. In a session, Gemini CLI
 [asks for confirmation](https://geminicli.com/docs/tools/mcp-server/) before it runs MCP tools
 by default. Headless runs (`gemini -p`) deny these tools unless a
@@ -84,7 +84,7 @@ To remove the extension, run `gemini extensions uninstall hermes-evidence-review
 
 [Qwen Code](https://qwenlm.github.io/qwen-code-docs/en/users/extension/introduction/) can
 install the native [Evidence Review extension](qwen-extension.json) from this repository.
-It uses the same three read-only tools over Streamable HTTP.
+It uses the same four read-only tools over Streamable HTTP.
 
 ```bash
 qwen extensions install https://github.com/hermes-labs-ai/.github

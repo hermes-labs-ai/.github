@@ -32,7 +32,7 @@ We build reliability infrastructure for agents and LLM applications whose behavi
 
 [Send a written brief →](https://hermes-labs.ai/#written-brief)
 
-From an MCP client, [connect to Evidence Review](https://hermes-labs.ai/services#evidence-review-mcp) to try a runnable example and check what to include in a brief. [MCP Registry listing](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.hermes-labs-ai%2Fevidence-review/versions/1.0.0)
+From an MCP client, [connect to Evidence Review](https://hermes-labs.ai/services#evidence-review-mcp) to try a runnable example and check what to include in a brief. [MCP Registry listing](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.hermes-labs-ai%2Fevidence-review/versions/latest)
 
 ---
 

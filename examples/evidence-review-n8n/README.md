@@ -84,5 +84,5 @@ assess the evidence.
 ## Related
 
 - [Evidence Review MCP setup](https://hermes-labs.ai/services#evidence-review-mcp)
-- [MCP Registry listing](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.hermes-labs-ai%2Fevidence-review/versions/1.0.0)
+- [MCP Registry listing](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.hermes-labs-ai%2Fevidence-review/versions/latest)
 - [n8n MCP Client node documentation](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.mcpclient/)

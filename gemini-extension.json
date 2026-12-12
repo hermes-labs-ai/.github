@@ -1,6 +1,6 @@
 {
   "name": "hermes-evidence-review",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Find help diagnosing an AI agent failure. See a runnable AI reliability example, check whether your brief is ready, and find the matching paid review scope. Read-only MCP.",
   "mcpServers": {
     "evidence-review": {
@@ -10,7 +10,8 @@
       "includeTools": [
         "get_evidence_review",
         "check_evidence_review_brief",
-        "suggest_evidence_review_scope"
+        "suggest_evidence_review_scope",
+        "assess_evidence_coverage"
       ]
     }
   }
