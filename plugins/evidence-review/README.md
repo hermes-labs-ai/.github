@@ -6,8 +6,9 @@ Evidence Review MCP at `https://hermes-labs.ai/api/mcp`, the same endpoint as th
 remote MCP server and nothing else: no skills, hooks, commands, agents or local
 processes.
 
-The server provides three read-only tools:
+The server provides four read-only tools:
 
+- `assess_evidence_coverage` checks supplied case counts for coverage gaps;
 - `get_evidence_review` shows a runnable AI reliability example;
 - `check_evidence_review_brief` checks whether a written brief is ready;
 - `suggest_evidence_review_scope` finds the matching Diagnosis or Engineering scope.
@@ -38,10 +39,12 @@ codex plugin add evidence-review@hermes-labs
 ```
 
 Each host reads its own manifest. Copilot CLI (`plugin.json`) and Codex
-(`.codex-plugin/plugin.json`) also restrict the connection to the three tools
+(`.codex-plugin/plugin.json`) also restrict the connection to the four tools
 above. Claude Code (`.claude-plugin/plugin.json`) has no per-tool list in this
-format, so it uses whatever the server offers, which is these three tools.
+format, so it uses whatever the server offers, which is these four tools.
 
-The tools accept only yes/no answers and fixed categories, such as whether the
+The tools accept only bounded counts, yes/no answers and fixed categories, such as whether the
 expected behavior is described or what kind of evidence exists. They take no
 free text. Keep prompts, transcripts and case records out of the tool call.
+
+[Official MCP documentation](https://hermes-labs.ai/agentic/hermes-evidence-review/README.md) includes setup and a worked coverage example.

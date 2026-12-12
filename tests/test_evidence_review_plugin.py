@@ -2,7 +2,7 @@
 
 The bundle must stay a thin client for the endpoint in
 registry/evidence-review/server.json: one remote HTTPS server per host manifest,
-the three read-only tools, and nothing that runs locally or adds model context.
+the four read-only tools, and nothing that runs locally or adds model context.
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ BUNDLE = ROOT / "plugins" / "evidence-review"
 SERVER = ROOT / "registry" / "evidence-review" / "server.json"
 GEMINI = ROOT / "gemini-extension.json"
 
-TOOLS = ["get_evidence_review", "check_evidence_review_brief", "suggest_evidence_review_scope"]
+TOOLS = ["get_evidence_review", "check_evidence_review_brief", "suggest_evidence_review_scope", "assess_evidence_coverage"]
 MANIFESTS = {
     "claude": BUNDLE / ".claude-plugin" / "plugin.json",
     "codex": BUNDLE / ".codex-plugin" / "plugin.json",

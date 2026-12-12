@@ -1,13 +1,14 @@
 """Contract tests for the root Gemini CLI extension manifest.
 
 The extension must stay a thin client for the Evidence Review endpoint listed in
-registry/evidence-review/server.json: one remote server, the three read-only tools,
+registry/evidence-review/server.json: one remote server, the four read-only tools,
 and nothing that runs locally or adds model context.
 """
 
 from __future__ import annotations
 
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -18,7 +19,7 @@ SERVER = ROOT / "registry" / "evidence-review" / "server.json"
 PUBLISH_WORKFLOW = ROOT / ".github" / "workflows" / "publish-evidence-review.yml"
 README = ROOT / "README.md"
 
-TOOLS = ["get_evidence_review", "check_evidence_review_brief", "suggest_evidence_review_scope"]
+TOOLS = ["get_evidence_review", "check_evidence_review_brief", "suggest_evidence_review_scope", "assess_evidence_coverage"]
 INSTALL = "gemini extensions install https://github.com/hermes-labs-ai/.github"
 
 
@@ -45,13 +46,22 @@ class GeminiExtensionTest(unittest.TestCase):
         self.assertEqual(config["url"], remote["url"])
         self.assertEqual(config["type"], "http")
 
-    def test_only_the_three_checked_read_only_tools_are_exposed(self) -> None:
+    def test_only_the_four_checked_read_only_tools_are_exposed(self) -> None:
         config = self.manifest["mcpServers"]["evidence-review"]
         self.assertEqual(sorted(config["includeTools"]), sorted(TOOLS))
         workflow = PUBLISH_WORKFLOW.read_text(encoding="utf-8")
         for tool in TOOLS:
             self.assertIn(f'"{tool}"', workflow)
         self.assertIn(".annotations.readOnlyHint == true", workflow)
+
+    def test_registry_guard_requires_the_same_release_and_exercises_coverage(self) -> None:
+        workflow = PUBLISH_WORKFLOW.read_text(encoding="utf-8")
+        names = re.search(r"\(\[\$tools\[\]\.name\] \| sort\) == \[(.*?)\]", workflow, re.S)
+        self.assertIsNotNone(names)
+        self.assertEqual(re.findall(r'"([a-z_]+)"', names.group(1)), sorted(TOOLS))
+        self.assertIn(".result.serverInfo.version == $manifest[0].version", workflow)
+        self.assertIn('"name":"assess_evidence_coverage"', workflow)
+        self.assertIn(".coverage == 0.2 and .missing_cases == 4", workflow)
 
     def test_qwen_uses_its_native_http_transport_with_the_same_read_only_scope(self) -> None:
         manifest = json.loads(QWEN_MANIFEST.read_text(encoding="utf-8"))
