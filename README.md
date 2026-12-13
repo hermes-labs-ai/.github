@@ -64,6 +64,10 @@ endpoint requires no API key. The configuration leaves tool approval to Kiro.
 
 [Support](SUPPORT.md) · [Hermes Labs privacy statement](https://hermes-labs.ai/privacy)
 
+## T3 Code MCP setup
+
+In [T3 Code](https://t3.codes/docs/tools), open **Settings → Tools**, add a URL server named `evidence-review` at `https://hermes-labs.ai/api/mcp`, and start a new Codex thread to try **First useful check** in the [Evidence Review guide](https://hermes-labs.ai/agentic/hermes-evidence-review/README.md).
+
 ## Gemini CLI extension
 
 The repository root is also a [Gemini CLI extension](https://geminicli.com/docs/extensions/).
