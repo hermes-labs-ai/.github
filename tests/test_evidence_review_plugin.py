@@ -57,6 +57,19 @@ class EvidenceReviewPluginTest(unittest.TestCase):
         self.assertEqual(gemini["url"], self.url)
         self.assertEqual(gemini["includeTools"], TOOLS)
 
+    def test_kimi_is_a_remote_only_adapter(self) -> None:
+        manifest = load(ROOT / "kimi.plugin.json")
+        self.assertEqual(manifest["name"], "hermes-evidence-review")
+        self.assertEqual(manifest["version"], self.server["version"])
+        self.assertEqual(manifest["mcpServers"], {"evidence-review": {"url": self.url}})
+        self.assertEqual(
+            set(manifest),
+            {"name", "version", "description", "author", "homepage", "license",
+             "keywords", "interface", "mcpServers"},
+        )
+        for path in ("SKILL.md", "agents", "skills"):
+            self.assertFalse((ROOT / path).exists(), path)
+
     def test_manifests_share_identity_and_version(self) -> None:
         manifests = {host: load(path) for host, path in MANIFESTS.items()}
         for host, manifest in manifests.items():
