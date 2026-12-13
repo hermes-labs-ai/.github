@@ -1,0 +1,17 @@
+{
+  "name": "evidence-review",
+  "version": "1.2.0",
+  "description": "Check evaluation coverage and pass rate bounds with read-only tools. See an AI reliability example, check your brief, and find the matching paid Diagnosis or Engineering review.",
+  "author": {
+    "name": "Hermes Labs",
+    "url": "https://hermes-labs.ai"
+  },
+  "homepage": "https://hermes-labs.ai/services#evidence-review-mcp",
+  "repository": "https://github.com/hermes-labs-ai/.github",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "evidence-review",
+    "ai-reliability"
+  ]
+}
