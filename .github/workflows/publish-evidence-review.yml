@@ -63,10 +63,11 @@ jobs:
 
           curl --fail --silent --show-error --max-time 20 \
             -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
-            --data '{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"assess_evidence_coverage","arguments":{"expected_cases":5,"observed_cases":1,"independent_source_available":true,"failures_inspected":true}}}' \
+            --data '{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"assess_evidence_coverage","arguments":{"expected_cases":5,"observed_cases":1,"observed_passes":1,"independent_source_available":true,"failures_inspected":true}}}' \
             "$endpoint" |
             sed -n 's/^data: //p' |
-            jq -e '.result.structuredContent | .coverage == 0.2 and .missing_cases == 4 and (.gaps | length == 1)'
+            jq -e '.result.structuredContent | .coverage == 0.2 and .missing_cases == 4 and (.gaps | length == 1) and
+              .pass_rate_bounds == {"minimum":0.2,"maximum":1}'
 
       - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
 
