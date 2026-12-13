@@ -1,0 +1,87 @@
+identity:
+  name: assess_coverage
+  author: roli-lpci
+  label:
+    en_US: Assess evaluation coverage
+description:
+  human:
+    en_US: Count missing evaluation results and calculate pass-rate bounds from equally weighted cases.
+  llm: Assess coverage and evidence gaps using supplied counts and flags.
+parameters:
+  - name: expected_cases
+    type: number
+    required: true
+    min: 1
+    max: 100000
+    label:
+      en_US: Planned cases
+    human_description:
+      en_US: Number of cases the evaluation planned to score.
+    llm_description: Whole number of all planned evaluation cases.
+    form: llm
+  - name: observed_cases
+    type: number
+    required: true
+    min: 0
+    max: 100000
+    label:
+      en_US: Scored cases
+    human_description:
+      en_US: Number of planned cases with a recorded result.
+    llm_description: Whole number of planned cases with a scored result.
+    form: llm
+  - name: observed_passes
+    type: number
+    required: false
+    min: 0
+    max: 100000
+    label:
+      en_US: Passing cases
+    human_description:
+      en_US: Optional count of passes among equally weighted scored cases.
+    llm_description: Include only when passes are known for equally weighted binary cases.
+    form: llm
+  - name: independent_source_available
+    type: boolean
+    required: true
+    label:
+      en_US: Independent evidence available
+    human_description:
+      en_US: Set true when you can check results against evidence independent of the report.
+    llm_description: Set false when independent source availability is unknown.
+    form: llm
+  - name: failures_inspected
+    type: boolean
+    required: true
+    label:
+      en_US: Failures or omissions inspected
+    human_description:
+      en_US: Set true if failures or missing cases were checked individually.
+    llm_description: Set false when inspection is unknown.
+    form: llm
+output_schema:
+  type: object
+  properties:
+    coverage:
+      type: number
+      description: Fraction of planned cases with a scored result.
+    missing_cases:
+      type: integer
+      description: Number of planned cases without a result.
+    pass_rate_bounds:
+      type: object
+      description: Bounds on the pass rate among all planned cases when a pass count is supplied.
+      properties:
+        minimum:
+          type: number
+        maximum:
+          type: number
+    gaps:
+      type: array
+      items:
+        type: string
+    limitation:
+      type: string
+extra:
+  python:
+    source: tools/assess_coverage.py

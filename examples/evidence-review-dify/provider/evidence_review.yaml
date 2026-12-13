@@ -1,0 +1,13 @@
+identity:
+  author: roli-lpci
+  name: evidence_review
+  label:
+    en_US: Evidence Review
+  description:
+    en_US: Check evaluation coverage and bound pass rates when test results are missing.
+  icon: evidence-review.png
+tools:
+  - tools/assess_coverage.yaml
+extra:
+  python:
+    source: provider/evidence_review.py

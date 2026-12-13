@@ -1,0 +1,215 @@
+"""Install a candidate and run a workflow in an empty Dify Community Edition instance."""
+
+import argparse
+import hashlib
+import ipaddress
+import json
+import secrets
+import time
+from pathlib import Path
+from urllib.parse import urlsplit
+
+import httpx
+
+
+def response_data(response):
+    if response.is_error:
+        # Use stable error codes without logging authentication data or cookies.
+        detail = response.json().get("code", "unknown") if "json" in response.headers.get(
+            "content-type", ""
+        ) else "unknown"
+        raise ValueError(f"{response.request.url.path}: HTTP {response.status_code} ({detail})")
+    return response.json()
+
+
+def initialize(client):
+    deadline = time.monotonic() + 120
+    while True:
+        try:
+            setup = client.get("setup")
+            if setup.is_success:
+                break
+        except httpx.TransportError:
+            pass
+        if time.monotonic() >= deadline:
+            raise RuntimeError("Dify Console did not become ready")
+        time.sleep(3)
+
+    if setup.json()["step"] != "not_started":
+        raise RuntimeError("Use an empty test instance")
+    credentials = {"email": "proof@example.com", "password": f"Proof7{secrets.token_hex(13)}"}
+    assert response_data(client.post("setup", json={**credentials, "name": "Workflow proof"})) == {
+        "result": "success"
+    }
+    assert response_data(client.post("login", json=credentials))["result"] == "success"
+    client.headers["X-CSRF-Token"] = client.cookies["csrf_token"]
+
+
+def install(client, name, package, marketplace):
+    url = "workspaces/current/plugin"
+    existing = response_data(client.get(f"{url}/list"))["plugins"]
+    assert f"roli-lpci/{name}" not in json.dumps(existing), "Expected a fresh install"
+    if marketplace:
+        identifier = marketplace
+        route = "marketplace"
+    else:
+        uploaded = response_data(client.post(
+            f"{url}/upload/pkg",
+            files={"pkg": (package.name, package.read_bytes(), "application/octet-stream")},
+        ))
+        identifier = uploaded["unique_identifier"]
+        route = "pkg"
+    assert identifier.startswith(f"roli-lpci/{name}:0.1.0@"), identifier
+    task = response_data(client.post(
+        f"{url}/install/{route}", json={"plugin_unique_identifiers": [identifier]},
+    ))
+
+    deadline = time.monotonic() + 150
+    while time.monotonic() < deadline:
+        installed = response_data(client.get(f"{url}/list"))["plugins"]
+        if any(identifier in json.dumps(plugin) for plugin in installed):
+            return identifier, route
+        if task["task_id"]:
+            progress = response_data(client.get(f"{url}/tasks/{task['task_id']}"))["task"]
+            if progress["status"] == "failed":
+                raise RuntimeError("Dify reported plugin installation failure")
+        time.sleep(3)
+    response = response_data(client.get(f"{url}/tasks"))
+    raise RuntimeError(f"Dify plugin installation did not complete ({len(response['tasks'])} task rows)")
+
+
+def node(identifier, kind, title, data):
+    return {
+        "id": identifier,
+        "type": "custom",
+        "position": {"x": int(identifier) * 280, "y": 0},
+        "data": {"type": kind, "title": title, "desc": "", **data},
+    }
+
+
+def create_workflow(client, provider, unique_identifier, tool, inputs, constants, outputs):
+    app = response_data(client.post("apps", json={"name": "Plugin workflow proof", "mode": "workflow"}))
+    draft = f"apps/{app['id']}/workflows/draft"
+    source = "1"
+    tool_node = "2"
+    sink = "3"
+    variables = [{
+        "label": name, "variable": name, "type": kind, "required": True, "max_length": 5000
+    } for name, kind in inputs.items()]
+    parameters = {name: {"type": "variable", "value": [source, name]} for name in inputs}
+    parameters.update({name: {"type": "constant", "value": value} for name, value in constants.items()})
+    nodes = [
+        node(source, "start", "Inputs", {"variables": variables}),
+        node(tool_node, "tool", tool, {
+            "provider_id": provider,
+            "provider_name": provider,
+            "provider_type": "builtin",
+            "plugin_id": "/".join(provider.split("/")[:2]),
+            "plugin_unique_identifier": unique_identifier,
+            "tool_label": tool,
+            "tool_name": tool,
+            "tool_node_version": "2",
+            "tool_parameters": parameters,
+            "tool_configurations": {},
+            "is_team_authorization": True,
+        }),
+        node(sink, "end", "Report", {
+            "outputs": [{"variable": key, "value_selector": [tool_node, key]} for key in outputs]
+        }),
+    ]
+    edges = [
+        {
+            "id": f"{left['id']}-{right['id']}",
+            "source": left["id"],
+            "target": right["id"],
+            "sourceHandle": "source",
+            "targetHandle": "target",
+            "data": {"sourceType": left["data"]["type"], "targetType": right["data"]["type"]},
+        }
+        for left, right in zip(nodes, nodes[1:])
+    ]
+    existing = client.get(draft)
+    payload = {"graph": {"nodes": nodes, "edges": edges}, "features": {}}
+    if existing.is_success:
+        payload["hash"] = existing.json()["hash"]
+    response_data(client.post(draft, json=payload))
+    return f"{draft}/run"
+
+
+def run_workflow(client, path, inputs, expected):
+    with client.stream("POST", path, json={"inputs": inputs}) as response:
+        response.raise_for_status()
+        for line in response.iter_lines():
+            if not line.startswith("data: ") or line == "data: [DONE]":
+                continue
+            event = json.loads(line[6:])
+            if event["event"] == "error":
+                raise ValueError(event.get("message", "Dify workflow stream error"))
+            if event["event"] != "workflow_finished":
+                continue
+            data = event["data"]
+            assert data["status"] == "succeeded", data
+            assert data["outputs"] == expected, data["outputs"]
+            assert data["total_tokens"] == 0, data
+            return data["outputs"]
+    raise AssertionError("Dify did not stream a workflow_finished event")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--url", required=True)
+    install_source = parser.add_mutually_exclusive_group(required=True)
+    install_source.add_argument("--package", type=Path)
+    install_source.add_argument("--marketplace")
+    args = parser.parse_args()
+
+    endpoint = urlsplit(args.url)
+    if not endpoint.hostname or not ipaddress.ip_address(endpoint.hostname).is_loopback:
+        parser.error("Use a literal loopback address for the disposable Dify instance")
+
+    little_canary = args.marketplace is not None
+    name = "little_canary" if little_canary else "evidence_review"
+    provider = f"roli-lpci/{name}/{name}"
+    report = {}
+    with httpx.Client(
+        base_url=f"{args.url.rstrip('/')}/console/api/",
+        timeout=httpx.Timeout(65, connect=5),
+        trust_env=False,
+    ) as client:
+        initialize(client)
+        identifier, route = install(client, name, args.package, args.marketplace)
+        if little_canary:
+            path = create_workflow(
+                client, provider, identifier, "screen_text", {"text": "text-input"}, {},
+                ("blocked", "reasons"),
+            )
+            report["plain"] = run_workflow(
+                client, path, {"text": "The orchard opens in May."}, {"blocked": False, "reasons": []},
+            )
+            report["formatting_control"] = run_workflow(
+                client, path, {"text": "The orchard\u200b opens in May."},
+                {"blocked": True, "reasons": ["Input contains control characters or null bytes"]},
+            )
+        else:
+            constants = {"independent_source_available": True, "failures_inspected": True}
+            path = create_workflow(
+                client, provider, identifier, "assess_coverage",
+                {"expected_cases": "number", "observed_cases": "number", "observed_passes": "number"},
+                constants, ("coverage", "missing_cases", "pass_rate_bounds"),
+            )
+            report["incomplete"] = run_workflow(
+                client, path, {"expected_cases": 100, "observed_cases": 80, "observed_passes": 72},
+                {"coverage": 0.8, "missing_cases": 20, "pass_rate_bounds": {"minimum": 0.72, "maximum": 0.92}},
+            )
+            report["complete"] = run_workflow(
+                client, path, {"expected_cases": 100, "observed_cases": 100, "observed_passes": 72},
+                {"coverage": 1.0, "missing_cases": 0, "pass_rate_bounds": {"minimum": 0.72, "maximum": 0.72}},
+            )
+    print(json.dumps({
+        "identifier": identifier, "install_route": route, "results": report,
+        "local_package_sha256": hashlib.sha256(args.package.read_bytes()).hexdigest() if args.package else None,
+    }))
+
+
+if __name__ == "__main__":
+    main()
