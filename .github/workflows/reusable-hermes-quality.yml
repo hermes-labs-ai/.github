@@ -4,7 +4,7 @@ on:
   workflow_call:
     inputs:
       install-command:
-        description: Shell command that installs the project and its declared gate tools.
+        description: Trusted caller-authored shell command that installs the project and its gate tools.
         required: true
         type: string
       python-version:
@@ -37,4 +37,6 @@ jobs:
         run: ${{ inputs.install-command }}
 
       - name: Run declared full gate
-        run: python3 ${{ inputs.gate-runner }} full
+        env:
+          HERMES_GATE_RUNNER: ${{ inputs.gate-runner }}
+        run: python3 -- "$HERMES_GATE_RUNNER" full
