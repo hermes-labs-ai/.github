@@ -54,6 +54,8 @@ Dispatch requires authorization to publish the listing under the
 [Registry Terms of Service](https://github.com/modelcontextprotocol/registry/blob/v1.8.21/docs/modelcontextprotocol-io/terms-of-service.mdx),
 including the CC0 dedication for the submitted metadata.
 
+In [Zed](https://zed.dev/docs/ai/mcp), open **Settings → AI → MCP Servers**, choose **Add Server → Add Remote Server**, name it `evidence-review`, and enter `https://hermes-labs.ai/api/mcp`. The server requires no API key. Verify the connection with the example under **First useful check** in the [Evidence Review guide](https://hermes-labs.ai/agentic/hermes-evidence-review/README.md).
+
 ## Kiro MCP setup
 
 [Add Evidence Review to Kiro](https://kiro.dev/launch/mcp/add?name=Hermes%20Labs%20Evidence%20Review&config=%7B%22url%22%3A%22https%3A%2F%2Fhermes-labs.ai%2Fapi%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
@@ -96,3 +98,18 @@ qwen mcp list
 Review the endpoint in the install prompt before accepting. The MCP list should show
 `evidence-review` as `Connected` over HTTP. Restart any open Qwen Code sessions after
 installing. To remove the extension, run `qwen extensions uninstall hermes-evidence-review`.
+
+## Kimi Code plugin
+
+In [Kimi Code](https://moonshotai.github.io/kimi-code/), install the native plugin and reload the session.
+
+```text
+/plugins install https://github.com/hermes-labs-ai/.github
+/reload
+/plugins info hermes-evidence-review
+```
+
+The plugin declares one read-only HTTPS MCP server and requires no API key for that server.
+Use the [worked coverage example](https://hermes-labs.ai/agentic/hermes-evidence-review/README.md#first-useful-check)
+to see how 20 missing cases can change a reported evaluation. Send only counts and flags.
+To remove the plugin, run `/plugins remove hermes-evidence-review` and reload.
