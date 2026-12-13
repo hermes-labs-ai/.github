@@ -96,3 +96,18 @@ qwen mcp list
 Review the endpoint in the install prompt before accepting. The MCP list should show
 `evidence-review` as `Connected` over HTTP. Restart any open Qwen Code sessions after
 installing. To remove the extension, run `qwen extensions uninstall hermes-evidence-review`.
+
+## Kimi Code plugin
+
+In [Kimi Code](https://moonshotai.github.io/kimi-code/), install the native plugin and reload the session.
+
+```text
+/plugins install https://github.com/hermes-labs-ai/.github
+/reload
+/plugins info hermes-evidence-review
+```
+
+The plugin declares one read-only HTTPS MCP server and requires no API key for that server.
+Use the [worked coverage example](https://hermes-labs.ai/agentic/hermes-evidence-review/README.md#first-useful-check)
+to see how 20 missing cases can change a reported evaluation. Send only counts and flags.
+To remove the plugin, run `/plugins remove hermes-evidence-review` and reload.
