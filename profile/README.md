@@ -57,7 +57,7 @@ Choose an installation route: [agent plugins](https://github.com/hermes-labs-ai/
 - [LintLang](https://github.com/hermes-labs-ai/lintlang) — statically check agent instructions, configuration, and tool descriptions before they ship.
 - [zer0dex](https://github.com/hermes-labs-ai/zer0dex) — explore a readable local memory index alongside vector retrieval.
 - [Little Canary](https://github.com/hermes-labs-ai/little-canary) — probe untrusted input for prompt-injection risk before it reaches the primary workflow.
-- [Fidelis](https://github.com/hermes-labs-ai/fidelis) — retrieve original local passages verbatim in the default memory path.
+- [Fidelis](https://github.com/hermes-labs-ai/fidelis) — retrieve original local passages verbatim in the default memory path. [Try a saved retrieval question in your browser](https://hermes-labs.ai/fidelis#trace).
 - [Hermes Blind](https://github.com/hermes-labs-ai/hermes-blind) — recover the original goal from local Claude Code or Codex session logs. [Try the bundled demo](https://github.com/hermes-labs-ai/hermes-blind/blob/95dacbdc8a2135c6c0554f889d1a5c581451854c/README.md#quickstart) with a synthetic session.
 - [Hermeneutic](https://github.com/hermes-labs-ai/hermeneutic) — turn past agent corrections into guidance for similar tasks. [Try the correction-memory preview](https://github.com/hermes-labs-ai/hermeneutic#try-correction-memory).
 - [Hermes Rubric](https://github.com/hermes-labs-ai/hermes-rubric) — score agent outputs against cited evidence or [rescore an Inspect AI log](https://github.com/hermes-labs-ai/hermes-rubric/blob/main/docs/ADAPTERS.md#inspect-ai-scorer). [Create a Markdown report offline](https://github.com/hermes-labs-ai/hermes-rubric/blob/main/docs/quickstart.md#create-a-markdown-report-offline).
