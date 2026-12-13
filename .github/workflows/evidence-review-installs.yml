@@ -1,0 +1,44 @@
+name: Verify public Evidence Review installs
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/evidence-review-installs.yml'
+      - 'scripts/check_public_install.py'
+      - 'tests/test_public_install.py'
+      - 'gemini-extension.json'
+      - 'qwen-extension.json'
+      - 'registry/evidence-review/server.json'
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        client: [gemini, qwen]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: "24.x"
+      - name: Check connected and disconnected status parsing
+        run: python3 -m unittest discover -s tests -p test_public_install.py
+      - name: Check out the published reference for the default install
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          path: published
+          persist-credentials: false
+      - name: Check both remote-only manifests before consenting in a temporary profile
+        working-directory: published
+        run: python3 -m unittest discover -s tests -p test_gemini_extension.py
+      - name: Install from the public URL and check the connection
+        run: python3 scripts/check_public_install.py ${{ matrix.client }} published
