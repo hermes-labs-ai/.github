@@ -26,6 +26,14 @@ CLIENTS = {
 }
 
 
+def connected(output: str) -> bool:
+    status = re.compile(
+        r"✓ evidence-review(?: \(from hermes-evidence-review\))?: "
+        r"https://hermes-labs\.ai/api/mcp \(http\) - Connected"
+    )
+    return any(status.fullmatch(line.strip()) for line in output.splitlines())
+
+
 def verify(client: str, published: Path, home: Path) -> None:
     package, integrity, entry = CLIENTS[client]
     with urllib.request.urlopen("https://registry.npmjs.org/" + package, timeout=30) as reply:
@@ -40,6 +48,7 @@ def verify(client: str, published: Path, home: Path) -> None:
         result = subprocess.run(
             ["node", str(home / "package" / entry), *args],
             cwd=work, timeout=90, check=True, text=True, stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,  # Gemini writes its MCP listing to stderr.
             env={"HOME": str(home), "PATH": os.environ["PATH"], "NO_COLOR": "1", "CI": "true"},
         )
         return re.sub(r"\x1b\[[0-9;]*m", "", result.stdout)
@@ -59,9 +68,7 @@ def verify(client: str, published: Path, home: Path) -> None:
     print(f"Matched {len(files)} files at {rev.strip()} for {manifest['version']}", flush=True)
     servers = run("mcp", "list")
     print(servers)
-    if not any("evidence-review" in line and re.search(r"\bconnected\b", line, re.I)
-               and not re.search(r"\bnot\s+connected\b", line, re.I)
-               for line in servers.splitlines()):
+    if not connected(servers):
         raise ValueError("Expected a connected Evidence Review server")
 
 

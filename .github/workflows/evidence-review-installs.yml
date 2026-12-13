@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/evidence-review-installs.yml'
       - 'scripts/check_public_install.py'
+      - 'tests/test_public_install.py'
       - 'gemini-extension.json'
       - 'qwen-extension.json'
       - 'registry/evidence-review/server.json'
@@ -28,6 +29,8 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: "24.x"
+      - name: Check connected and disconnected status parsing
+        run: python3 -m unittest discover -s tests -p test_public_install.py
       - name: Check out the published reference for the default install
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
