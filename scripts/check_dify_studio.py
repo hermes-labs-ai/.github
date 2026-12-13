@@ -6,6 +6,7 @@ import ipaddress
 import json
 import secrets
 import time
+from base64 import b64encode
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -41,8 +42,11 @@ def initialize(client):
     assert response_data(client.post("setup", json={**credentials, "name": "Workflow proof"})) == {
         "result": "success"
     }
-    assert response_data(client.post("login", json=credentials))["result"] == "success"
+    # The Console sign-in form encodes this field. Initial setup uses the plain value.
+    login = {**credentials, "password": b64encode(credentials["password"].encode()).decode()}
+    assert response_data(client.post("login", json=login))["result"] == "success"
     client.headers["X-CSRF-Token"] = client.cookies["csrf_token"]
+    print("Dify Console authenticated in the disposable workspace", flush=True)
 
 
 def install(client, name, package, marketplace):
@@ -68,6 +72,7 @@ def install(client, name, package, marketplace):
     while time.monotonic() < deadline:
         installed = response_data(client.get(f"{url}/list"))["plugins"]
         if any(identifier in json.dumps(plugin) for plugin in installed):
+            print(f"Dify installed {identifier} via {route}", flush=True)
             return identifier, route
         if task["task_id"]:
             progress = response_data(client.get(f"{url}/tasks/{task['task_id']}"))["task"]

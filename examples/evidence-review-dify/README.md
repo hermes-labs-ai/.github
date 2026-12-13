@@ -5,8 +5,9 @@ test set was scored. The tool reports missing cases and, for equally weighted
 pass/fail tests, the lowest and highest pass rates consistent with the results
 you have.
 
-1. Install Evidence Review in Dify 1.20.0 or later. The tool runs locally inside
-   Dify with zero credentials or external API calls.
+1. Install Evidence Review in Dify 1.20.0 or later. The package requires normal
+   Marketplace and Python package access at install time. The tool runs inside
+   Dify with zero credentials and zero external network connections at runtime.
 2. Add **Assess evaluation coverage** as a Tool node. Map the planned case
    count, scored case count, and the two evidence flags. Map the passing case
    count if you measured it.
