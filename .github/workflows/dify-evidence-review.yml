@@ -1,0 +1,110 @@
+name: Verify Evidence Review on Dify
+
+on:
+  workflow_dispatch:
+    inputs:
+      marketplace_canary:
+        description: Verify the published Little Canary package instead of the Evidence Review candidate
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - '.github/workflows/dify-evidence-review.yml'
+      - 'examples/evidence-review-dify/**'
+      - 'scripts/check_dify_*.py'
+
+permissions:
+  contents: read
+
+jobs:
+  studio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - version: "1.20.0"
+            ref: aa5160211d1c337c09c07f6933fdb248e7fae6c9
+          - version: "1.21.0"
+            ref: 2f409bc90a333987e460be51f9a14b4953d8cb43
+    env:
+      DIFY_REF: ${{ matrix.ref }}
+      DIFY_HOST: http://127.0.0.1:15001
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+      - name: Run the pinned Dify SDK check
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          python -m pip install -r examples/evidence-review-dify/requirements.txt
+          python scripts/check_dify_evidence_review.py
+      - name: Package and sign the candidate for the test instance
+        if: inputs.marketplace_canary != true
+        run: |
+          cli="$RUNNER_TEMP/dify-plugin"
+          curl --fail --silent --show-error --location --retry 2 \
+            https://github.com/langgenius/dify-plugin-daemon/releases/download/0.6.17/dify-plugin-linux-amd64 \
+            -o "$cli"
+          printf '%s  %s\n' bde32d4cc8fccd44b516012596b074f1d93dafdf883458db83b7ffd1fbe6697d "$cli" | sha256sum -c -
+          chmod 755 "$cli"
+          package="$RUNNER_TEMP/evidence_review-0.1.0.difypkg"
+          "$cli" plugin package examples/evidence-review-dify -o "$package"
+          sha256sum "$package"
+          umask 077
+          "$cli" signature generate -f "$RUNNER_TEMP/dify-proof"
+          "$cli" signature sign "$package" -p "$RUNNER_TEMP/dify-proof.private.pem" -c community
+      - name: Start disposable Dify Community Edition ${{ matrix.version }}
+        env:
+          MARKETPLACE_CANARY: ${{ inputs.marketplace_canary == true }}
+        run: |
+          install -d "$RUNNER_TEMP/dify"
+          curl --fail --silent --show-error --location --retry 2 \
+            "https://codeload.github.com/langgenius/dify/tar.gz/$DIFY_REF" |
+            tar xzf - -C "$RUNNER_TEMP/dify" --strip-components=1 --wildcards '*/docker/*'
+          cd "$RUNNER_TEMP/dify/docker"
+          cp .env.example .env
+          sed -i 's/^COMPOSE_PROFILES=.*/COMPOSE_PROFILES=postgresql/' .env
+          cat > docker-compose.override.yaml <<'EOF'
+          services:
+            api:
+              ports:
+                - "127.0.0.1:15001:5001"
+            plugin_daemon:
+              ports: !reset []
+              environment:
+                FORCE_VERIFYING_SIGNATURE: "true"
+          EOF
+          if [ "$MARKETPLACE_CANARY" != true ]; then
+            install -d volumes/plugin_daemon/public_keys
+            install -m 644 "$RUNNER_TEMP/dify-proof.public.pem" volumes/plugin_daemon/public_keys/fixture.pem
+            cat >> docker-compose.override.yaml <<'EOF'
+                THIRD_PARTY_SIGNATURE_VERIFICATION_ENABLED: "true"
+                THIRD_PARTY_SIGNATURE_VERIFICATION_PUBLIC_KEYS: /app/storage/public_keys/fixture.pem
+          EOF
+          fi
+          docker compose up -d api worker plugin_daemon
+      - name: Install the tool and exercise it in a Dify workflow
+        env:
+          MARKETPLACE_CANARY: ${{ inputs.marketplace_canary == true }}
+        run: |
+          if [ "$MARKETPLACE_CANARY" = true ]; then
+            python scripts/check_dify_studio.py --url "$DIFY_HOST" --marketplace \
+              'roli-lpci/little_canary:0.1.0@60f8dc2d33b2f2f87be3c73f9c8c921ef53897ee72c7cb83cc92c68586657614'
+          else
+            python scripts/check_dify_studio.py --url "$DIFY_HOST" --package \
+              "$RUNNER_TEMP/evidence_review-0.1.0.signed.difypkg"
+          fi
+      - name: Dispose of the test instance
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/dify/docker/docker-compose.yaml" ]; then
+            cd "$RUNNER_TEMP/dify/docker"
+            docker compose ps -a
+            docker compose down --volumes
+          fi
