@@ -8,7 +8,7 @@ processes.
 
 The server provides four read-only tools:
 
-- `assess_evidence_coverage` checks supplied case counts for coverage gaps;
+- `assess_evidence_coverage` checks supplied case counts for coverage gaps. For equally weighted pass/fail cases, include `observed_passes` to see the lowest and highest possible pass rates across all planned cases. Omit it when unknown.
 - `get_evidence_review` shows a runnable AI reliability example;
 - `check_evidence_review_brief` checks whether a written brief is ready;
 - `suggest_evidence_review_scope` finds the matching Diagnosis or Engineering scope.

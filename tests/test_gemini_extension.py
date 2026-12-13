@@ -61,6 +61,8 @@ class GeminiExtensionTest(unittest.TestCase):
         self.assertEqual(re.findall(r'"([a-z_]+)"', names.group(1)), sorted(TOOLS))
         self.assertIn(".result.serverInfo.version == $manifest[0].version", workflow)
         self.assertIn('"name":"assess_evidence_coverage"', workflow)
+        self.assertIn('"observed_passes":1', workflow)
+        self.assertIn('.pass_rate_bounds == {"minimum":0.2,"maximum":1}', workflow)
         self.assertIn(".coverage == 0.2 and .missing_cases == 4", workflow)
 
     def test_qwen_uses_its_native_http_transport_with_the_same_read_only_scope(self) -> None:
