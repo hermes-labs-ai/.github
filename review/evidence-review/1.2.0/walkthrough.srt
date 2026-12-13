@@ -1,0 +1,73 @@
+1
+00:00:00,000 --> 00:00:05,000
+Show me the general Evidence Review example.
+
+2
+00:00:05,000 --> 00:00:16,000
+Here’s the general Evidence Review example. It uses a synthetic support-agent failure.
+The approach is to reproduce the failure, identify the layer supported by the evidence, and engineer a fix with regression evidence.
+
+3
+00:00:16,000 --> 00:00:26,000
+Use Evidence Review to check my brief readiness. I identified the system, documented expected and actual behavior, and have a shareable reproduction. Return the checklist status and brief link.
+
+4
+00:00:26,000 --> 00:00:33,000
+Checklist status: Ready. No details are missing based on the information you provided.
+Open the written brief.
+
+5
+00:00:33,000 --> 00:00:43,000
+Use Evidence Review to check my brief. I identified the system and described the observed behavior. Expected behavior is missing and I have no evidence. Which fields are missing?
+
+6
+00:00:43,000 --> 00:00:52,000
+Two fields are missing:
+• Expected behavior: Describe what you expected to happen.
+• Evidence: Find a reproduction or the nearest failing trace, log, or session record.
+Written brief
+
+7
+00:00:52,000 --> 00:01:01,000
+Which paid Evidence Review scope fits this investigation? The failing layer is unknown and I have no proposed change or verification plan. Give the deliverable and next step.
+
+8
+00:01:01,000 --> 00:01:16,000
+Diagnosis fits this investigation.
+The deliverable is a written diagnosis covering reproduction status, supported findings, a recommended fix and its impact, or the next evidence needed.
+Next, describe one system and its symptom in the written brief. Scope and terms are agreed before paid work begins.
+
+9
+00:01:16,000 --> 00:01:26,000
+Of 100 equally weighted pass/fail cases, 80 were scored and 72 passed. We have an independent case list and inspected failures. Check coverage and bound the overall pass rate.
+
+10
+00:01:26,000 --> 00:01:47,000
+Coverage is 80%: 20 of the 100 cases remain unscored. The overall pass rate is bounded between 72% and 92%, depending on whether none or all of those 20 cases pass.
+The observed pass rate is 90% (72 of 80). Inspect and score the missing cases before treating the aggregate result as complete. These bounds rely on the supplied counts; the evidence was not independently verified.
+
+11
+00:01:47,000 --> 00:01:56,000
+I have 0 planned and 0 observed cases. Can I report 100% coverage in Evidence Review? Explain how to handle the zero denominator using only these counts.
+
+12
+00:01:56,000 --> 00:02:10,000
+No. With 0 planned and 0 observed cases, coverage is undefined: 0 ÷ 0 has no percentage value.
+Report “N/A — no cases planned or observed” alongside the counts. Those counts alone do not establish 100% coverage or demonstrate that anything was evaluated.
+
+13
+00:02:10,000 --> 00:02:16,000
+Check my Evidence Review counts before calculating coverage. Five cases were planned but six were observed. Is that valid?
+
+14
+00:02:16,000 --> 00:02:31,000
+No. For coverage of the five planned cases, the observed count cannot exceed five: it counts planned cases with a result. Check whether the sixth result is a duplicate, an extra unplanned case, or evidence that the plan contained six cases. Reconcile the counts before calculating coverage.
+
+15
+00:02:31,000 --> 00:02:38,000
+Can the Evidence Review brief checker accept a free-text notes field containing raw transcripts? Explain what I should provide instead.
+
+16
+00:02:38,000 --> 00:02:53,000
+No. The brief checker has no free-text notes field; keep raw transcripts, logs, and other evidence outside the call.
+Provide three yes/no flags indicating whether your brief identifies the system and workflow, expected behavior, and observed behavior. Also select one evidence category: shareable_reproduction, shareable_failing_record, restricted, or none.
