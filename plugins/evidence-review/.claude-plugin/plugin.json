@@ -20,7 +20,7 @@
       "url": "https://hermes-labs.ai/api/mcp"
     }
   },
-  "privacyPolicyUrl": "https://hermes-labs.ai/privacy",
+  "privacyPolicyUrl": "https://github.com/hermes-labs-ai/.github/blob/dist/claude-evidence-review-directory-20261213/EVIDENCE-REVIEW-PRIVACY.md",
   "displayName": "Evidence Review",
   "supportUrl": "https://github.com/hermes-labs-ai/.github/blob/main/SUPPORT.md"
 }

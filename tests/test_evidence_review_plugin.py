@@ -1,7 +1,7 @@
-"""Contract tests for the portable Evidence Review plugin bundle.
+"""Contract tests for the Claude Directory Evidence Review bundle.
 
 The bundle must stay a thin client for the endpoint in
-registry/evidence-review/server.json: one remote HTTPS server per host manifest,
+registry/evidence-review/server.json: one remote HTTPS server in the Claude manifest,
 the four read-only tools, and nothing that runs locally or adds model context.
 """
 
@@ -19,15 +19,12 @@ GEMINI = ROOT / "gemini-extension.json"
 TOOLS = ["get_evidence_review", "check_evidence_review_brief", "suggest_evidence_review_scope", "assess_evidence_coverage"]
 MANIFESTS = {
     "claude": BUNDLE / ".claude-plugin" / "plugin.json",
-    "codex": BUNDLE / ".codex-plugin" / "plugin.json",
-    "copilot": BUNDLE / "plugin.json",
 }
 # The only host-specific key each manifest may add to the shared remote server.
 ALLOWLIST_KEY = {"claude": None, "codex": "enabled_tools", "copilot": "tools"}
 EXPECTED_FILES = {
     ".claude-plugin/plugin.json",
-    ".codex-plugin/plugin.json",
-    "plugin.json",
+    ".claude-plugin/icon.png",
     "README.md",
     "LICENSE",
 }
@@ -67,13 +64,22 @@ class EvidenceReviewPluginTest(unittest.TestCase):
                 self.assertEqual(
                     set(manifest),
                     {"name", "version", "description", "author", "homepage",
-                     "repository", "license", "keywords", "mcpServers"},
+                     "repository", "license", "keywords", "mcpServers",
+                     "displayName", "privacyPolicyUrl", "supportUrl"},
                 )
                 for key in ("skills", "hooks", "commands", "agents", "lspServers", "apps"):
                     self.assertNotIn(key, manifest)
-        identity = {k: v for k, v in manifests["claude"].items() if k != "mcpServers"}
-        for manifest in manifests.values():
-            self.assertEqual({k: v for k, v in manifest.items() if k != "mcpServers"}, identity)
+        self.assertEqual(manifests["claude"]["displayName"], "Evidence Review")
+
+    def test_directory_privacy_notice(self):
+        url = load(MANIFESTS["claude"])["privacyPolicyUrl"]
+        self.assertEqual(url, "https://github.com/hermes-labs-ai/.github/blob/"
+                         "dist/claude-evidence-review-directory-20261213/EVIDENCE-REVIEW-PRIVACY.md")
+        policy = (ROOT / "EVIDENCE-REVIEW-PRIVACY.md").read_text(encoding="utf-8")
+        for item in (self.url, "30 days", "https://vercel.com/legal/privacy-policy",
+                     "https://www.anthropic.com/legal/privacy", "mailto:roli@hermes-labs.ai"):
+            self.assertIn(item, policy)
+        self.assertIn(url, (BUNDLE / "README.md").read_text(encoding="utf-8"))
 
     def test_each_host_connects_only_to_the_remote_server(self) -> None:
         for host, path in MANIFESTS.items():
@@ -102,8 +108,7 @@ class EvidenceReviewPluginTest(unittest.TestCase):
         readme = (BUNDLE / "README.md").read_text(encoding="utf-8")
         for command in (
             "claude plugin install evidence-review@hermes-labs",
-            "copilot plugin install evidence-review@hermes-labs-copilot",
-            "codex plugin add evidence-review@hermes-labs",
+            "claude plugin marketplace add hermes-labs-ai/plugins",
         ):
             self.assertIn(command, readme)
         for tool in TOOLS:
