@@ -20,8 +20,16 @@ jobs:
   studio:
     runs-on: ubuntu-latest
     timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - version: "1.20.0"
+            ref: aa5160211d1c337c09c07f6933fdb248e7fae6c9
+          - version: "1.21.0"
+            ref: 2f409bc90a333987e460be51f9a14b4953d8cb43
     env:
-      DIFY_REF: 2f409bc90a333987e460be51f9a14b4953d8cb43
+      DIFY_REF: ${{ matrix.ref }}
       DIFY_HOST: http://127.0.0.1:15001
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
@@ -51,7 +59,7 @@ jobs:
           umask 077
           "$cli" signature generate -f "$RUNNER_TEMP/dify-proof"
           "$cli" signature sign "$package" -p "$RUNNER_TEMP/dify-proof.private.pem" -c community
-      - name: Start disposable Dify Community Edition 1.21.0
+      - name: Start disposable Dify Community Edition ${{ matrix.version }}
         env:
           MARKETPLACE_CANARY: ${{ inputs.marketplace_canary == true }}
         run: |
