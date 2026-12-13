@@ -19,5 +19,7 @@
       "type": "http",
       "url": "https://hermes-labs.ai/api/mcp"
     }
-  }
+  },
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://hermes-labs.ai/agentic/hermes-evidence-review/README.md"
 }
