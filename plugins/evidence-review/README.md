@@ -1,6 +1,6 @@
 # Evidence Review plugin
 
-Connects Claude Code, GitHub Copilot CLI or Codex to the read-only Hermes Labs
+Connects Claude Code, GitHub Copilot CLI, Codex, or Factory Droid to the read-only Hermes Labs
 Evidence Review MCP at `https://hermes-labs.ai/api/mcp`, the same endpoint as the
 [MCP Registry listing](../../registry/evidence-review/server.json). It adds one
 remote MCP server and nothing else: no skills, hooks, commands, agents or local
@@ -37,6 +37,17 @@ Codex:
 codex plugin marketplace add hermes-labs-ai/plugins
 codex plugin add evidence-review@hermes-labs
 ```
+
+### Factory Droid
+
+```bash
+droid plugin marketplace add hermes-labs-ai/plugins
+droid plugin install evidence-review@plugins --scope user
+droid mcp list
+```
+
+Droid uses the repository name `plugins` as its marketplace ID. Confirm
+`evidence-review` is connected with four tools before opening a new session.
 
 Each host reads its own manifest. Copilot CLI (`plugin.json`) and Codex
 (`.codex-plugin/plugin.json`) also restrict the connection to the four tools
