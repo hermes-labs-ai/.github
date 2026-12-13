@@ -28,6 +28,7 @@ EXPECTED_FILES = {
     ".claude-plugin/plugin.json",
     ".codex-plugin/plugin.json",
     "plugin.json",
+    "mcp.json",
     "README.md",
     "LICENSE",
 }
@@ -56,6 +57,19 @@ class EvidenceReviewPluginTest(unittest.TestCase):
         gemini = load(GEMINI)["mcpServers"]["evidence-review"]
         self.assertEqual(gemini["url"], self.url)
         self.assertEqual(gemini["includeTools"], TOOLS)
+
+    def test_kimi_is_a_remote_only_adapter(self) -> None:
+        manifest = load(ROOT / "kimi.plugin.json")
+        self.assertEqual(manifest["name"], "hermes-evidence-review")
+        self.assertEqual(manifest["version"], self.server["version"])
+        self.assertEqual(manifest["mcpServers"], {"evidence-review": {"url": self.url}})
+        self.assertEqual(
+            set(manifest),
+            {"name", "version", "description", "author", "homepage", "license",
+             "keywords", "interface", "mcpServers"},
+        )
+        for path in ("SKILL.md", "agents", "skills"):
+            self.assertFalse((ROOT / path).exists(), path)
 
     def test_manifests_share_identity_and_version(self) -> None:
         manifests = {host: load(path) for host, path in MANIFESTS.items()}
@@ -90,6 +104,12 @@ class EvidenceReviewPluginTest(unittest.TestCase):
                 if key:
                     self.assertEqual(server[key], TOOLS)
 
+    def test_droid_uses_same_public_read_only_endpoint(self) -> None:
+        config = load(BUNDLE / "mcp.json")
+        self.assertEqual(config, {"mcpServers": {"evidence-review": {
+            "type": "http", "url": self.url,
+        }}})
+
     def test_no_auto_loaded_config_or_executables(self) -> None:
         # Copilot CLI auto-loads .mcp.json and would override its tool list.
         for name in (".mcp.json", "hooks", "skills", "commands", "agents", "scripts"):
@@ -104,6 +124,7 @@ class EvidenceReviewPluginTest(unittest.TestCase):
             "claude plugin install evidence-review@hermes-labs",
             "copilot plugin install evidence-review@hermes-labs-copilot",
             "codex plugin add evidence-review@hermes-labs",
+            "droid plugin install evidence-review@plugins --scope user",
         ):
             self.assertIn(command, readme)
         for tool in TOOLS:

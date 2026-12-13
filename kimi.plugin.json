@@ -1,0 +1,19 @@
+{
+  "name": "hermes-evidence-review",
+  "version": "1.2.0",
+  "description": "Check evaluation coverage and pass rate bounds with the read-only Hermes Labs Evidence Review server.",
+  "author": "Hermes Labs",
+  "homepage": "https://hermes-labs.ai/services#evidence-review-mcp",
+  "license": "MIT",
+  "keywords": ["mcp", "evaluation", "ai-reliability"],
+  "interface": {
+    "displayName": "Evidence Review",
+    "shortDescription": "Check how missing evaluation cases affect the reported pass rate",
+    "developerName": "Hermes Labs"
+  },
+  "mcpServers": {
+    "evidence-review": {
+      "url": "https://hermes-labs.ai/api/mcp"
+    }
+  }
+}
