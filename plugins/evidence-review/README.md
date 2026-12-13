@@ -15,13 +15,6 @@ Ask “Of 100 planned pass/fail cases, 80 were scored and 72 passed. We have an 
 
 The observed pass rate is 90%. Across the whole plan, the pass rate is between 72% and 92%, depending on the 20 missing results. Supply `observed_passes` only for equally weighted pass/fail cases. Omit it when unknown.
 
-## Install
-
-```sh
-claude plugin marketplace add hermes-labs-ai/plugins
-claude plugin install evidence-review@hermes-labs
-```
-
 ## Data handling
 
 Send only counts, flags and fixed categories. Keep prompts, transcripts, traces, logs, raw evidence, personal information and credentials out of tool arguments. The application computes responses without writing inputs to a database. The hosting provider maintains [runtime logs](https://vercel.com/docs/logs/runtime) for 30 days under the current plan. This is a hosted service and requires network access.

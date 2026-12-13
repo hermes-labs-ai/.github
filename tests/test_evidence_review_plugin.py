@@ -104,13 +104,10 @@ class EvidenceReviewPluginTest(unittest.TestCase):
             if path.is_file():
                 self.assertFalse(path.stat().st_mode & 0o111, path)
 
-    def test_readme_names_the_native_install_routes(self) -> None:
+    def test_readme_lists_tools_without_install_commands(self) -> None:
         readme = (BUNDLE / "README.md").read_text(encoding="utf-8")
-        for command in (
-            "claude plugin install evidence-review@hermes-labs",
-            "claude plugin marketplace add hermes-labs-ai/plugins",
-        ):
-            self.assertIn(command, readme)
+        self.assertNotIn("install", readme.lower())
+        self.assertNotIn("claude plugin", readme.lower())
         for tool in TOOLS:
             self.assertIn(f"`{tool}`", readme)
 
