@@ -26,6 +26,7 @@ jobs:
         with:
           persist-credentials: false
 
+      # Sort above 0.2.1 and below a future 0.2.2. Four-part versions lose to SemVer.
       # Registry revision only. Preserve the release at hermes-labs-ai/fidelis v0.2.1.
       # Some installers emit a nonnumeric placeholder for optional FIDELIS_PORT.
       - name: Require the exact stable launch with the optional port omitted
@@ -38,9 +39,9 @@ jobs:
             "$MCP_REGISTRY/v0.1/servers/io.github.hermes-labs-ai%2Ffidelis-memory/versions/latest" |
             jq -e --slurpfile proposed "$MCP_MANIFEST" '
               .server.version as $current |
-              ($current == "0.2.1" or $current == "0.2.1.1") and
+              ($current == "0.2.1" or $current == "0.2.2-registry.1") and
               .server.packages[0].version == "0.2.1" and
-              ((.server | del(."$schema", .packages[0].environmentVariables) | .version = "0.2.1.1")
+              ((.server | del(."$schema", .packages[0].environmentVariables) | .version = "0.2.2-registry.1")
                 == ($proposed[0] | del(."$schema")))'
 
       - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
@@ -78,3 +79,8 @@ jobs:
             (.server | del(."$schema")) == ($manifest[0] | del(."$schema")) and
             ._meta["io.modelcontextprotocol.registry/official"].status == "active"
           ' "$response"
+          curl --fail --silent --show-error --max-time 20 \
+            "$MCP_REGISTRY/v0.1/servers/$name/versions/latest" |
+            jq -e --slurpfile manifest "$MCP_MANIFEST" '
+              (.server | del(."$schema")) == ($manifest[0] | del(."$schema")) and
+              ._meta["io.modelcontextprotocol.registry/official"].isLatest == true'
