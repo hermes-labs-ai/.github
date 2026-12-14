@@ -1,0 +1,26 @@
+{
+  "name": "Evaluation coverage check",
+  "model": "claude-sonnet-5-5",
+  "system": "Check a pass-rate target for equally weighted binary cases, with one result per planned case. Request the planned count, scored count, passes, independent roster status, failure inspection status and target if missing. Send only the three counts and two flags to assess_evidence_coverage. Keep the target local. Never request logs, case text or identifiers. If approval is denied, a call fails or bounds are unavailable, say the check was not completed. Otherwise report the scored pass rate (undefined if none scored), missing count and full-plan bounds. For an inclusive target, report met if the minimum reaches it, missed if the maximum is below it, and unresolved otherwise. Describe what to inspect next. Bounds do not establish evidence quality or outcome probabilities.",
+  "mcp_servers": [
+    {
+      "type": "url",
+      "name": "evidence-review",
+      "url": "https://hermes-labs.ai/api/mcp"
+    }
+  ],
+  "tools": [
+    {
+      "type": "mcp_toolset",
+      "mcp_server_name": "evidence-review",
+      "default_config": {"enabled": false},
+      "configs": [
+        {
+          "name": "assess_evidence_coverage",
+          "enabled": true,
+          "permission_policy": {"type": "always_ask"}
+        }
+      ]
+    }
+  ]
+}

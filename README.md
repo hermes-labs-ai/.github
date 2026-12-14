@@ -56,6 +56,12 @@ including the CC0 dedication for the submitted metadata.
 
 In [Zed](https://zed.dev/docs/ai/mcp), open **Settings → AI → MCP Servers**, choose **Add Server → Add Remote Server**, name it `evidence-review`, and enter `https://hermes-labs.ai/api/mcp`. The server requires no API key. Verify the connection with the example under **First useful check** in the [Evidence Review guide](https://hermes-labs.ai/agentic/hermes-evidence-review/README.md).
 
+## Claude Managed Agents
+
+[Check an 85% target with 20 results missing](examples/evidence-review-claude-managed-agents).
+Run the synthetic case without a model or create a managed agent that requests
+approval before sending counts and flags to Evidence Review.
+
 ## Kiro MCP setup
 
 [Add Evidence Review to Kiro](https://kiro.dev/launch/mcp/add?name=Hermes%20Labs%20Evidence%20Review&config=%7B%22url%22%3A%22https%3A%2F%2Fhermes-labs.ai%2Fapi%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
