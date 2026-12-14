@@ -31,3 +31,10 @@ before rounding the display. It treats independent evidence and failure
 inspection as unconfirmed. Verify both and inspect missing cases before
 making a release decision. Enter counts only. Your Dify instance may retain run
 history.
+
+## When missing results could change a release decision
+
+Record why the missing cases have no score and whether they share a tool,
+input type or failure mode. For a paid investigation,
+[check what to include in a Hermes Labs review brief](https://hermes-labs.ai/services#evidence-review-mcp).
+Keep raw traces and customer data out of the initial brief.
