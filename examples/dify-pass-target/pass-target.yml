@@ -1,0 +1,266 @@
+kind: app
+version: 0.7.0
+app:
+  mode: workflow
+  name: Evaluation pass target check
+  description: Check whether missing results can change a pass-rate decision. Enter planned, scored and
+    passing case counts plus a whole percentage target. Use equally weighted binary outcomes.
+  icon: 📊
+  icon_background: '#D5EDFF'
+  use_icon_as_answer_icon: false
+dependencies:
+- type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: roli-lpci/evidence_review:0.1.0@233b4df8aa450f00c500d996de44f05a2f3c55b6ad3a05fa66e6bb3a38f4fda0
+workflow:
+  environment_variables: []
+  conversation_variables: []
+  features: {}
+  graph:
+    edges:
+    - id: 1-source-2-target
+      source: '1'
+      target: '2'
+      sourceHandle: source
+      targetHandle: target
+      type: custom
+      data:
+        sourceType: start
+        targetType: tool
+        isInIteration: false
+        isInLoop: false
+    - id: 2-source-3-target
+      source: '2'
+      target: '3'
+      sourceHandle: source
+      targetHandle: target
+      type: custom
+      data:
+        sourceType: tool
+        targetType: code
+        isInIteration: false
+        isInLoop: false
+    - id: 3-source-4-target
+      source: '3'
+      target: '4'
+      sourceHandle: source
+      targetHandle: target
+      type: custom
+      data:
+        sourceType: code
+        targetType: end
+        isInIteration: false
+        isInLoop: false
+    - id: 2-fail-branch-5-target
+      source: '2'
+      target: '5'
+      sourceHandle: fail-branch
+      targetHandle: target
+      type: custom
+      data:
+        sourceType: tool
+        targetType: end
+        isInIteration: false
+        isInLoop: false
+    nodes:
+    - id: '1'
+      type: custom
+      position:
+        x: 30
+        y: 100
+      width: 244
+      height: 200
+      sourcePosition: right
+      targetPosition: left
+      data:
+        type: start
+        title: Evaluation counts
+        desc: ''
+        variables:
+        - variable: planned
+          label: Planned cases
+          type: number
+          required: true
+          max_length: 10
+        - variable: scored
+          label: Scored cases
+          type: number
+          required: true
+          max_length: 10
+        - variable: passed
+          label: Passing cases
+          type: number
+          required: true
+          max_length: 10
+        - variable: target
+          label: Pass target (%)
+          type: number
+          required: true
+          max_length: 10
+    - id: '2'
+      type: custom
+      position:
+        x: 340
+        y: 100
+      width: 244
+      height: 200
+      sourcePosition: right
+      targetPosition: left
+      data:
+        type: tool
+        title: Assess evaluation coverage
+        desc: ''
+        provider_id: roli-lpci/evidence_review/evidence_review
+        provider_name: roli-lpci/evidence_review/evidence_review
+        provider_type: builtin
+        plugin_id: roli-lpci/evidence_review
+        plugin_unique_identifier: roli-lpci/evidence_review:0.1.0@233b4df8aa450f00c500d996de44f05a2f3c55b6ad3a05fa66e6bb3a38f4fda0
+        tool_name: assess_coverage
+        tool_label: Assess evaluation coverage
+        tool_configurations: {}
+        tool_node_version: '2'
+        error_strategy: fail-branch
+        tool_parameters:
+          expected_cases:
+            type: variable
+            value:
+            - '1'
+            - planned
+          observed_cases:
+            type: variable
+            value:
+            - '1'
+            - scored
+          observed_passes:
+            type: variable
+            value:
+            - '1'
+            - passed
+          independent_source_available:
+            type: constant
+            value: false
+          failures_inspected:
+            type: constant
+            value: false
+    - id: '3'
+      type: custom
+      position:
+        x: 650
+        y: 100
+      width: 244
+      height: 200
+      sourcePosition: right
+      targetPosition: left
+      data:
+        type: code
+        title: Compare with the target
+        desc: ''
+        code_language: python3
+        code: |
+          def main(planned, scored, passed, target, missing, bounds):
+              values = (planned, scored, passed, target, missing)
+              if not all(type(v) in (int, float) and 0 <= v <= 100000 and int(v) == v for v in values):
+                  return {"summary": "Input error. Use whole counts and a whole percentage."}
+              planned, scored, passed, target, missing = map(int, values)
+              if not (planned >= 1 and passed <= scored <= planned and 1 <= target <= 100):
+                  return {"summary": "Input error. Check counts and enter a target from 1 to 100."}
+              maximum = passed + missing
+              if (missing != planned - scored or not isinstance(bounds, dict)
+                      or abs(bounds["minimum"] - passed / planned) > 0.000001
+                      or abs(bounds["maximum"] - maximum / planned) > 0.000001):
+                  return {"summary": "Review required. The tool output conflicts with the inputs."}
+
+              required = (planned * target + 99) // 100
+              if passed >= required:
+                  outcome = "Target met"
+                  reason = f"The {passed} known passes already reach the {required} required."
+              elif maximum < required:
+                  outcome = "Target missed"
+                  reason = f"Even {maximum} passes would fall short of the {required} required."
+              else:
+                  outcome = "Unresolved"
+                  reason = f"At least {required - passed} of the {missing} missing results must pass."
+              return {"summary": (
+                  f"{outcome} at {target}%. {reason}\n"
+                  f"{scored} of {planned} cases scored. Possible pass rate across all cases "
+                  f"(rounded): {bounds['minimum']:.4%} to {bounds['maximum']:.4%}.\n"
+                  "Assumes equally weighted pass/fail cases. Check the case list, failures "
+                  "and missing results before a release decision."
+              )}
+        variables:
+        - variable: planned
+          value_selector:
+          - '1'
+          - planned
+          value_type: number
+        - variable: scored
+          value_selector:
+          - '1'
+          - scored
+          value_type: number
+        - variable: passed
+          value_selector:
+          - '1'
+          - passed
+          value_type: number
+        - variable: target
+          value_selector:
+          - '1'
+          - target
+          value_type: number
+        - variable: missing
+          value_selector:
+          - '2'
+          - missing_cases
+          value_type: number
+        - variable: bounds
+          value_selector:
+          - '2'
+          - pass_rate_bounds
+          value_type: object
+        outputs:
+          summary:
+            type: string
+            children: null
+    - id: '4'
+      type: custom
+      position:
+        x: 960
+        y: 100
+      width: 244
+      height: 200
+      sourcePosition: right
+      targetPosition: left
+      data:
+        type: end
+        title: Read the decision
+        desc: ''
+        outputs:
+        - variable: decision
+          value_type: string
+          value_selector:
+          - '3'
+          - summary
+    - id: '5'
+      type: custom
+      position:
+        x: 650
+        y: 440
+      width: 244
+      height: 200
+      sourcePosition: right
+      targetPosition: left
+      data:
+        type: end
+        title: Stop on tool error
+        desc: ''
+        outputs:
+        - variable: input_or_tool_error
+          value_type: string
+          value_selector:
+          - '2'
+          - error_message
+    viewport:
+      x: 10
+      y: 30
+      zoom: 0.76
