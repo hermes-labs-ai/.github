@@ -1,0 +1,34 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.hermes-labs-ai/fidelis-memory",
+  "title": "Fidelis Memory",
+  "description": "Recall locally stored agent memories through an MCP-compatible host.",
+  "websiteUrl": "https://github.com/hermes-labs-ai/fidelis",
+  "repository": {
+    "url": "https://github.com/hermes-labs-ai/fidelis",
+    "source": "github"
+  },
+  "version": "0.2.1.1",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "fidelis-memory",
+      "version": "0.2.1",
+      "runtimeHint": "uvx",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        },
+        {
+          "type": "positional",
+          "value": "serve"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
