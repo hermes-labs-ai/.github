@@ -11,7 +11,7 @@ aligned with their public sources.
 
 Edit `profile/README.md` to change what visitors see on the organization page.
 
-**Try Evidence Review.** Check how missing results affect a pass rate with [Claude Managed Agents](examples/evidence-review-claude-managed-agents/) or [install Evidence Review from the Dify Marketplace](https://marketplace.dify.ai/plugin/roli-lpci/evidence_review) and follow the [Dify tool guide](examples/evidence-review-dify/). Use four readiness fields to [check a Hermes Labs brief in n8n](examples/evidence-review-n8n/) or [suggest next steps by role in Activepieces](examples/evidence-review-activepieces/).
+**Try Evidence Review.** Check how missing results affect a pass rate with [Claude Managed Agents](examples/evidence-review-claude-managed-agents/) or [install Evidence Review from the Dify Marketplace](https://marketplace.dify.ai/plugin/roli-lpci/evidence_review) and follow the [Dify tool guide](examples/evidence-review-dify/). [Try the 85% target example](examples/dify-pass-target/) with sample counts. Use four readiness fields to [check a Hermes Labs brief in n8n](examples/evidence-review-n8n/) or [suggest next steps by role in Activepieces](examples/evidence-review-activepieces/).
 
 ## Shared defaults
 
