@@ -1,0 +1,228 @@
+[
+  {
+    "id": "5c1ff3b7c7001000",
+    "type": "tab",
+    "label": "Incident review readiness",
+    "disabled": false,
+    "info": "Check three boolean flags and one evidence category before handing off an automation incident. Evidence categories are none, restricted, shareable_reproduction and shareable_failing_record. Use flags only. No logs, identifiers, tickets, credentials, or event text. Requires outbound HTTPS to hermes-labs.ai. No model, API key, background schedule, or ticket action.",
+    "env": []
+  },
+  {
+    "id": "5c1ff3b7c7001001",
+    "type": "comment",
+    "z": "5c1ff3b7c7001000",
+    "name": "Readiness before incident review",
+    "info": "Check three boolean flags and one evidence category before handing off an automation incident. Evidence categories are none, restricted, shareable_reproduction and shareable_failing_record. Use flags only. No logs, identifiers, tickets, credentials, or event text. Requires outbound HTTPS to hermes-labs.ai. No model, API key, background schedule, or ticket action.",
+    "x": 200,
+    "y": 40,
+    "wires": []
+  },
+  {
+    "id": "5c1ff3b7c7001002",
+    "type": "inject",
+    "z": "5c1ff3b7c7001000",
+    "name": "Missing details",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"system_identified\":true,\"expected_behavior_described\":true,\"observed_behavior_described\":false,\"evidence\":\"none\"}",
+    "payloadType": "json",
+    "x": 170,
+    "y": 100,
+    "wires": [
+      [
+        "5c1ff3b7c7001005"
+      ]
+    ]
+  },
+  {
+    "id": "5c1ff3b7c7001003",
+    "type": "inject",
+    "z": "5c1ff3b7c7001000",
+    "name": "Restricted evidence",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"system_identified\":true,\"expected_behavior_described\":true,\"observed_behavior_described\":true,\"evidence\":\"restricted\"}",
+    "payloadType": "json",
+    "x": 170,
+    "y": 160,
+    "wires": [
+      [
+        "5c1ff3b7c7001005"
+      ]
+    ]
+  },
+  {
+    "id": "5c1ff3b7c7001004",
+    "type": "inject",
+    "z": "5c1ff3b7c7001000",
+    "name": "Shareable reproduction",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"system_identified\":true,\"expected_behavior_described\":true,\"observed_behavior_described\":true,\"evidence\":\"shareable_reproduction\"}",
+    "payloadType": "json",
+    "x": 170,
+    "y": 220,
+    "wires": [
+      [
+        "5c1ff3b7c7001005"
+      ]
+    ]
+  },
+  {
+    "id": "5c1ff3b7c7001005",
+    "type": "function",
+    "z": "5c1ff3b7c7001000",
+    "name": "Validate readiness answers",
+    "func": "const values = msg.payload;\nconst flags = ['system_identified', 'expected_behavior_described', 'observed_behavior_described'];\nconst categories = ['none', 'restricted', 'shareable_reproduction', 'shareable_failing_record'];\nif (!values || typeof values !== 'object' || Object.keys(values).length !== 4 ||\n    !flags.every(key => Object.hasOwn(values, key) && typeof values[key] === 'boolean') ||\n    !Object.hasOwn(values, 'evidence') || !categories.includes(values.evidence)) {\n    node.error('Enter three boolean flags and one evidence category. Never enter logs.', msg);\n    return null;\n}\nreturn {\n    payload: {\n        jsonrpc: '2.0', id: 1, method: 'tools/call',\n        params: { name: 'check_evidence_review_brief', arguments: {\n            system_identified: values.system_identified,\n            expected_behavior_described: values.expected_behavior_described,\n            observed_behavior_described: values.observed_behavior_described,\n            evidence: values.evidence\n        } }\n    },\n    requestTimeout: 15000,\n    followRedirects: false\n};",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 410,
+    "y": 160,
+    "wires": [
+      [
+        "5c1ff3b7c7001006"
+      ]
+    ]
+  },
+  {
+    "id": "5c1ff3b7c7001006",
+    "type": "http request",
+    "z": "5c1ff3b7c7001000",
+    "name": "Fetch readiness checklist",
+    "method": "POST",
+    "ret": "txt",
+    "paytoqs": "ignore",
+    "url": "https://hermes-labs.ai/api/mcp",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": true,
+    "headers": [
+      {
+        "keyType": "other",
+        "keyValue": "Content-Type",
+        "valueType": "other",
+        "valueValue": "application/json"
+      },
+      {
+        "keyType": "other",
+        "keyValue": "Accept",
+        "valueType": "other",
+        "valueValue": "application/json, text/event-stream"
+      }
+    ],
+    "x": 670,
+    "y": 160,
+    "wires": [
+      [
+        "5c1ff3b7c7001007"
+      ]
+    ]
+  },
+  {
+    "id": "5c1ff3b7c7001007",
+    "type": "function",
+    "z": "5c1ff3b7c7001000",
+    "name": "Assign checklist owners",
+    "func": "const owners = {\n    system_identified: 'Service owner', expected_behavior_described: 'Service owner',\n    observed_behavior_described: 'Incident lead', evidence: 'Record owner'\n};\ntry {\n    if (msg.statusCode !== 200 || typeof msg.payload !== 'string') throw Error();\n    const body = msg.payload.trim();\n    const messages = body.startsWith('{') ? [JSON.parse(body)] : body.split(/\\r?\\n/)\n        .filter(line => line.startsWith('data:')).map(line => JSON.parse(line.slice(5)));\n    const reply = messages.length === 1 && messages[0];\n    const check = reply?.result?.structuredContent;\n    const ready = check?.status === 'checklist_ready';\n    if (reply?.jsonrpc !== '2.0' || reply?.id !== 1 || reply.error || reply.result?.isError ||\n        (!ready && check?.status !== 'details_needed') || !Array.isArray(check?.missing) ||\n        ready !== (check.missing.length === 0)) throw Error();\n    const tasks = check.missing.map(item => {\n        if (!Object.hasOwn(owners, item.field) || typeof item.next_step !== 'string' ||\n            !item.next_step.trim()) throw Error();\n        return { owner: owners[item.field], task: item.next_step };\n    });\n    if (ready) tasks.push({ owner: 'Incident lead',\n        task: 'Check sharing permission and review the draft with the service owner.' });\n    return { payload: { status: check.status, tasks } };\n} catch {\n    node.error('No usable checklist returned. Check the service and try again.', msg);\n    return null;\n}",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 910,
+    "y": 160,
+    "wires": [
+      [
+        "5c1ff3b7c700100a"
+      ]
+    ]
+  },
+  {
+    "id": "5c1ff3b7c7001008",
+    "type": "catch",
+    "z": "5c1ff3b7c7001000",
+    "name": "Catch a failed check",
+    "scope": [
+      "5c1ff3b7c7001005",
+      "5c1ff3b7c7001006",
+      "5c1ff3b7c7001007"
+    ],
+    "uncaught": false,
+    "x": 660,
+    "y": 240,
+    "wires": [
+      [
+        "5c1ff3b7c7001009"
+      ]
+    ]
+  },
+  {
+    "id": "5c1ff3b7c7001009",
+    "type": "function",
+    "z": "5c1ff3b7c7001000",
+    "name": "Return no verdict",
+    "func": "return { payload: { status: 'check_failed', message: 'No readiness verdict. Check the three flags, the evidence category and service availability.' } };",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 910,
+    "y": 240,
+    "wires": [
+      [
+        "5c1ff3b7c700100a"
+      ]
+    ]
+  },
+  {
+    "id": "5c1ff3b7c700100a",
+    "type": "debug",
+    "z": "5c1ff3b7c7001000",
+    "name": "Readiness or failure",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 1150,
+    "y": 160,
+    "wires": []
+  }
+]

@@ -23,6 +23,7 @@ With equal weights, at least **13 of the 20** unscored cases must pass to reach 
 - [Check the threshold with Claude Managed Agents](examples/evidence-review-claude-managed-agents/) or [try the Dify example](examples/dify-pass-target/).
 - [Install Evidence Review from the Dify Marketplace](https://marketplace.dify.ai/plugin/roli-lpci/evidence_review) and follow the [Dify tool guide](examples/evidence-review-dify/).
 - [Check a Hermes Labs brief in n8n](examples/evidence-review-n8n/) or [identify who can supply missing details in Activepieces](examples/evidence-review-activepieces/).
+- [Check incident readiness in Node-RED](examples/evidence-review-node-red/).
 
 ## Gemini CLI extension
 
