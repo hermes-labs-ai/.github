@@ -10,7 +10,7 @@ evaluation data out of the hosted example.
 
 ## Import into your own Dify workspace
 
-[Open the template in Dify Marketplace](https://marketplace.dify.ai/template/roli-lpci/8b417ab4-1465-41be-9481-7b1d28c925fc) to copy it into your workspace. For a manual import, follow the steps below.
+[Open the template in Dify Marketplace](https://marketplace.dify.ai/template/roli-lpci/8b417ab4-1465-41be-9481-7b1d28c925fc) to copy it into your workspace. Install the Evidence Review plugin in step 1 if it is missing. For a manual import, follow all the steps below.
 
 1. Install [Evidence Review](https://marketplace.dify.ai/plugins/roli-lpci/evidence_review)
    from the Marketplace. See the [tool guide](../evidence-review-dify/).
