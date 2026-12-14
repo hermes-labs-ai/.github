@@ -1,4 +1,80 @@
-# hermes-labs-ai/.github
+# Hermes Labs
+
+[Organization profile](profile/README.md) · [Shared GitHub defaults](#shared-defaults) · [Research](https://hermes-labs.ai/research)
+
+## Evidence Review
+
+**Does a 90% pass rate clear an 85% release threshold?** If 72 of 80 scored cases passed but the plan called for 100, the missing results could change the decision.
+
+Connect the read-only Evidence Review MCP server in [Kimi Code](#kimi-code-plugin), [Gemini CLI](#gemini-cli-extension), [Qwen Code](#qwen-code-extension), [Claude Code](plugins/evidence-review/), [Kiro](#kiro-mcp-setup) or [T3 Code](#t3-code-mcp-setup). For other clients, see the [setup guide](https://hermes-labs.ai/agentic/hermes-evidence-review/README.md).
+
+### Verify the connection
+
+Paste this example into a connected session. For this check, the hosted tool receives only counts and flags. Keep logs, prompts and credentials out of the arguments.
+
+> Use the Evidence Review tool assess_evidence_coverage. Of 100 planned pass/fail cases, 80 were scored and 72 passed. We have an independent case list and inspected failures. What pass rates are possible across all planned cases?
+
+Look for a completed `assess_evidence_coverage` call in your client. A model can get the arithmetic right on its own. The tool should report **20 missing cases** and **72% to 92%** across the full plan.
+
+With equal weights, at least **13 of the 20** unscored cases must pass to reach 85% (72 + 13 = 85). The tool cannot verify the supplied counts.
+
+### Use it in a workflow
+
+- [Check the threshold with Claude Managed Agents](examples/evidence-review-claude-managed-agents/) or [try the Dify example](examples/dify-pass-target/).
+- [Install Evidence Review from the Dify Marketplace](https://marketplace.dify.ai/plugin/roli-lpci/evidence_review) and follow the [Dify tool guide](examples/evidence-review-dify/).
+- [Check a brief in n8n](examples/evidence-review-n8n/) or [route missing details by role in Activepieces](examples/evidence-review-activepieces/).
+
+## Gemini CLI extension
+
+The repository root is also a [Gemini CLI extension](https://geminicli.com/docs/extensions/).
+[`gemini-extension.json`](gemini-extension.json) connects Gemini CLI to the endpoint in the
+Registry listing and exposes only its four read-only tools: `get_evidence_review`,
+`check_evidence_review_brief`, `suggest_evidence_review_scope`, and `assess_evidence_coverage`. The extension runs no
+local command and adds no hooks or context file.
+
+```bash
+gemini extensions install https://github.com/hermes-labs-ai/.github
+gemini mcp list
+```
+
+Read the install prompt before you accept it. It names the endpoint and the four tools.
+`gemini mcp list` should show `evidence-review` as `Connected`. In a session, Gemini CLI
+[asks for confirmation](https://geminicli.com/docs/tools/mcp-server/) before it runs MCP tools
+by default. Headless runs (`gemini -p`) deny these tools unless a
+[policy rule](https://geminicli.com/docs/reference/policy-engine/) allows them.
+To remove the extension, run `gemini extensions uninstall hermes-evidence-review`.
+
+## Qwen Code extension
+
+[Qwen Code](https://qwenlm.github.io/qwen-code-docs/en/users/extension/introduction/) can
+install the native [Evidence Review extension](qwen-extension.json) from this repository.
+It uses the same four read-only tools over Streamable HTTP.
+
+```bash
+qwen extensions install https://github.com/hermes-labs-ai/.github
+qwen mcp list
+```
+
+Review the endpoint in the install prompt before accepting. The MCP list should show
+`evidence-review` as `Connected` over HTTP. Restart any open Qwen Code sessions after
+installing. To remove the extension, run `qwen extensions uninstall hermes-evidence-review`.
+
+## Kimi Code plugin
+
+In [Kimi Code](https://moonshotai.github.io/kimi-code/), install the native plugin and reload the session.
+
+```text
+/plugins install https://github.com/hermes-labs-ai/.github
+/reload
+/plugins info hermes-evidence-review
+```
+
+The plugin declares one read-only HTTPS MCP server and requires no API key for that server.
+Use the [worked coverage example](https://hermes-labs.ai/agentic/hermes-evidence-review/README.md#first-useful-check)
+to see how 20 missing cases can change a reported evaluation. Send only counts and flags.
+To remove the plugin, run `/plugins remove hermes-evidence-review` and reload.
+
+## Shared defaults
 
 This is the organization-level meta repository for [Hermes Labs](https://hermes-labs.ai).
 It holds the public profile that renders at
@@ -10,10 +86,6 @@ aligned with their public sources.
 - Hermes Labs is an agentic infrastructure company building the reliability layer for autonomous systems.
 
 Edit `profile/README.md` to change what visitors see on the organization page.
-
-**Try Evidence Review.** Check how missing results affect a pass rate with [Claude Managed Agents](examples/evidence-review-claude-managed-agents/) or [install Evidence Review from the Dify Marketplace](https://marketplace.dify.ai/plugin/roli-lpci/evidence_review) and follow the [Dify tool guide](examples/evidence-review-dify/). [Try the 85% target example](examples/dify-pass-target/) with sample counts. Use four readiness fields to [check a Hermes Labs brief in n8n](examples/evidence-review-n8n/) or [suggest next steps by role in Activepieces](examples/evidence-review-activepieces/).
-
-## Shared defaults
 
 GitHub applies these to every repository in the organization that does not publish its own
 version of the file.
@@ -75,53 +147,3 @@ endpoint requires no API key. The configuration leaves tool approval to Kiro.
 ## T3 Code MCP setup
 
 In [T3 Code](https://t3.codes/docs/tools), open **Settings → Tools**, add a URL server named `evidence-review` at `https://hermes-labs.ai/api/mcp`, and start a new Codex thread to try **First useful check** in the [Evidence Review guide](https://hermes-labs.ai/agentic/hermes-evidence-review/README.md).
-
-## Gemini CLI extension
-
-The repository root is also a [Gemini CLI extension](https://geminicli.com/docs/extensions/).
-[`gemini-extension.json`](gemini-extension.json) connects Gemini CLI to the endpoint in the
-Registry listing and exposes only its four read-only tools: `get_evidence_review`,
-`check_evidence_review_brief`, `suggest_evidence_review_scope`, and `assess_evidence_coverage`. The extension runs no
-local command and adds no hooks or context file.
-
-```bash
-gemini extensions install https://github.com/hermes-labs-ai/.github
-gemini mcp list
-```
-
-Read the install prompt before you accept it. It names the endpoint and the four tools.
-`gemini mcp list` should show `evidence-review` as `Connected`. In a session, Gemini CLI
-[asks for confirmation](https://geminicli.com/docs/tools/mcp-server/) before it runs MCP tools
-by default. Headless runs (`gemini -p`) deny these tools unless a
-[policy rule](https://geminicli.com/docs/reference/policy-engine/) allows them.
-To remove the extension, run `gemini extensions uninstall hermes-evidence-review`.
-
-## Qwen Code extension
-
-[Qwen Code](https://qwenlm.github.io/qwen-code-docs/en/users/extension/introduction/) can
-install the native [Evidence Review extension](qwen-extension.json) from this repository.
-It uses the same four read-only tools over Streamable HTTP.
-
-```bash
-qwen extensions install https://github.com/hermes-labs-ai/.github
-qwen mcp list
-```
-
-Review the endpoint in the install prompt before accepting. The MCP list should show
-`evidence-review` as `Connected` over HTTP. Restart any open Qwen Code sessions after
-installing. To remove the extension, run `qwen extensions uninstall hermes-evidence-review`.
-
-## Kimi Code plugin
-
-In [Kimi Code](https://moonshotai.github.io/kimi-code/), install the native plugin and reload the session.
-
-```text
-/plugins install https://github.com/hermes-labs-ai/.github
-/reload
-/plugins info hermes-evidence-review
-```
-
-The plugin declares one read-only HTTPS MCP server and requires no API key for that server.
-Use the [worked coverage example](https://hermes-labs.ai/agentic/hermes-evidence-review/README.md#first-useful-check)
-to see how 20 missing cases can change a reported evaluation. Send only counts and flags.
-To remove the plugin, run `/plugins remove hermes-evidence-review` and reload.
