@@ -48,7 +48,7 @@ jobs:
         if: failure()
         run: |
           docker inspect --format '{{.State.ExitCode}} {{.State.OOMKilled}}' handoff-ce
-          docker logs handoff-ce 2>&1 | grep -Eo 'AP_[A-Z_]+|ERR_[A-Z_]+|[A-Za-z]+Error|EACCES|ENOENT|ECONNREFUSED|EADDRINUSE|MODULE_NOT_FOUND|PGLITE|[A-Za-z0-9]+[0-9]{13}' | sort -u || true
+          docker logs handoff-ce 2>&1 | grep -Eo 'AP_[A-Z_]+|ERR_[A-Z_]+|[A-Za-z]+Error|EACCES|ENOENT|ECONNREFUSED|EADDRINUSE|MODULE_NOT_FOUND|PGLITE' | sort -u || true
       - name: Remove the test instance and its anonymous volumes
         if: always()
         run: docker rm -fv handoff-ce

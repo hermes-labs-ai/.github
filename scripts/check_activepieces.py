@@ -44,6 +44,25 @@ def request(client, path, body=None):
 
 
 def import_example(client, project_id, template):
+    # The health endpoint becomes available before the piece catalog finishes syncing.
+    print("Waiting for the exact manual trigger in the Studio catalog", flush=True)
+    endpoint = ORIGIN + "/api/v1/pieces/@activepieces/piece-manual-trigger"
+    for _ in range(45):
+        response = client.get(
+            endpoint,
+            params={"version": "0.0.13", "projectId": project_id},
+            allow_redirects=False,
+            timeout=10,
+        )
+        if response.status_code == 200:
+            if "manual_trigger" not in response.json()["triggers"]:
+                raise SystemExit("Manual trigger missing from piece metadata")
+            break
+        if response.status_code != 404:
+            raise SystemExit(f"Piece metadata returned HTTP {response.status_code}")
+        time.sleep(2)
+    else:
+        raise SystemExit("Manual trigger 0.0.13 unavailable after catalog sync wait")
     print("Creating a new disabled flow", flush=True)
     flow = request(
         client,
@@ -120,6 +139,7 @@ def run_example(client, auth, flow):
     ):
         raise SystemExit("Persisted run did not match the imported draft")
     steps = result.get("steps") or {}
+    print("Engine status", result["status"], flush=True)
     for name in ("step_1", "step_2", "step_3"):
         if steps.get(name, {}).get("status") != "SUCCEEDED":
             raise SystemExit(f"Engine did not complete {name} successfully")
