@@ -36,6 +36,8 @@ We build reliability infrastructure for agents and LLM applications whose behavi
 
 From an MCP client, [connect to Evidence Review](https://hermes-labs.ai/services#evidence-review-mcp) to try a runnable example and check what to include in a brief. [MCP Registry listing](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.hermes-labs-ai%2Fevidence-review/versions/latest)
 
+> **Example prompt**<br>Use Evidence Review’s `assess_evidence_coverage` tool. Of 100 equally weighted pass/fail cases, 80 were scored and 72 passed. We have an independent case list and inspected the failures. What range is possible across all 100? How many of the missing cases must pass to reach 85%? If the tool is unavailable, say so.
+
 ---
 
 ## The operational layer
