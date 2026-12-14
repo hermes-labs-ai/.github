@@ -11,6 +11,8 @@ aligned with their public sources.
 
 Edit `profile/README.md` to change what visitors see on the organization page.
 
+**Try Evidence Review.** Check how missing results affect a pass rate with [Claude Managed Agents](examples/evidence-review-claude-managed-agents/) or the [Dify tool source](examples/evidence-review-dify/). Use four readiness fields to [check a Hermes Labs brief in n8n](examples/evidence-review-n8n/) or [suggest next steps by role in Activepieces](examples/evidence-review-activepieces/).
+
 ## Shared defaults
 
 GitHub applies these to every repository in the organization that does not publish its own
