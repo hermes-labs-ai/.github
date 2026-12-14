@@ -72,6 +72,8 @@ The last row is a hypothetical failure. These rows measure routing.
 If your contract requires a successful tool result on every ticket,
 a confirmed tool error counts as a failure even when the workflow held it.
 
+A correct hold still needs a reviewer. [Compare two arrival schedules in your browser](https://molab.marimo.io/github/hermes-labs-ai/research-replay-labs/blob/main/examples/review-queue/review_queue.py/wasm) and see how 20 flagged tickets can leave 15 waiting despite 25 weekly review slots. The exercise uses fictional counts and keeps tool errors separate.
+
 ## When missing results could change a release decision
 
 Record why the missing cases have no score and whether they share a tool,
