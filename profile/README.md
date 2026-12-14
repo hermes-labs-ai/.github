@@ -38,6 +38,8 @@ From an MCP client, [connect to Evidence Review](https://hermes-labs.ai/services
 
 > **Example prompt**<br>Use Evidence Review’s `assess_evidence_coverage` tool. Of 100 equally weighted pass/fail cases, 80 were scored and 72 passed. We have an independent case list and inspected the failures. What range is possible across all 100? How many of the missing cases must pass to reach 85%? If the tool is unavailable, say so.
 
+[Verify the 72–92% range with curl](https://github.com/hermes-labs-ai/.github/tree/main/examples/evidence-review-claude-managed-agents#check-the-arithmetic-without-a-model) without a model or API key. If the pass count is unknown, omit `observed_passes`. A zero means none of the 80 scored cases passed.
+
 ---
 
 ## The operational layer
