@@ -32,6 +32,8 @@ We build reliability infrastructure for agents and LLM applications whose behavi
 
 [Send a written brief →](https://hermes-labs.ai/#written-brief)
 
+**Can you clear an 85% release threshold?** Of 100 planned tests, 72 passed and 20 remain unscored. [Try the Dify example](https://github.com/hermes-labs-ai/.github/tree/main/examples/dify-pass-target) to see why a 90% pass rate on scored tests leaves the decision open.
+
 From an MCP client, [connect to Evidence Review](https://hermes-labs.ai/services#evidence-review-mcp) to try a runnable example and check what to include in a brief. [MCP Registry listing](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.hermes-labs-ai%2Fevidence-review/versions/latest)
 
 ---
