@@ -4,10 +4,15 @@ A team requires an 85% pass rate. Of 100 planned cases, 80 have scores and
 72 passed. The scored subset reached 90%, but the full result is **unresolved**.
 At least 13 of the 20 missing outcomes must pass to reach 85%.
 
-## Try it in Dify
+[Run the example on Dify Cloud](https://udify.app/workflow/DAO4wRRyDHMKQftM)
+with the sample counts above. Dify may retain run history. Keep private
+evaluation data out of the hosted example.
+
+## Import into your own Dify workspace
 
 1. Install [Evidence Review](https://marketplace.dify.ai/plugins/roli-lpci/evidence_review)
-   from the Marketplace. The workflow uses the signed 0.1.0 tool and a Python
+   from the Marketplace. See the [tool guide](../evidence-review-dify/).
+   The workflow uses the signed 0.1.0 tool and a Python
    Code node. No model, credentials or outbound calls are needed at runtime.
 2. In Studio, choose **Import App** and import [pass-target.yml](pass-target.yml).
    For a URL import, use the raw file link.
