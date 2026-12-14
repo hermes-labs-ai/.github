@@ -14,7 +14,7 @@ Paste this example into a connected session. For this check, the hosted tool rec
 
 > Use the Evidence Review tool assess_evidence_coverage. Of 100 planned pass/fail cases, 80 were scored and 72 passed. We have an independent case list and inspected failures. What pass rates are possible across all planned cases?
 
-Look for a completed `assess_evidence_coverage` call in your client. A model can get the arithmetic right on its own. The tool should report **20 missing cases** and **72% to 92%** across the full plan.
+Look for a completed `assess_evidence_coverage` call in your client. A model can get the arithmetic right on its own. The result should include `missing_cases: 20` and pass-rate bounds of `0.72` and `0.92` (**72% to 92%** across the full plan).
 
 With equal weights, at least **13 of the 20** unscored cases must pass to reach 85% (72 + 13 = 85). The tool cannot verify the supplied counts.
 
@@ -22,13 +22,13 @@ With equal weights, at least **13 of the 20** unscored cases must pass to reach 
 
 - [Check the threshold with Claude Managed Agents](examples/evidence-review-claude-managed-agents/) or [try the Dify example](examples/dify-pass-target/).
 - [Install Evidence Review from the Dify Marketplace](https://marketplace.dify.ai/plugin/roli-lpci/evidence_review) and follow the [Dify tool guide](examples/evidence-review-dify/).
-- [Check a brief in n8n](examples/evidence-review-n8n/) or [route missing details by role in Activepieces](examples/evidence-review-activepieces/).
+- [Check a brief in n8n](examples/evidence-review-n8n/) or [identify who can supply missing details in Activepieces](examples/evidence-review-activepieces/).
 
 ## Gemini CLI extension
 
 The repository root is also a [Gemini CLI extension](https://geminicli.com/docs/extensions/).
-[`gemini-extension.json`](gemini-extension.json) connects Gemini CLI to the endpoint in the
-Registry listing and exposes only its four read-only tools: `get_evidence_review`,
+[`gemini-extension.json`](gemini-extension.json) connects Gemini CLI to
+`https://hermes-labs.ai/api/mcp` and exposes only its four read-only tools: `get_evidence_review`,
 `check_evidence_review_brief`, `suggest_evidence_review_scope`, and `assess_evidence_coverage`. The extension runs no
 local command and adds no hooks or context file.
 
@@ -42,6 +42,7 @@ Read the install prompt before you accept it. It names the endpoint and the four
 [asks for confirmation](https://geminicli.com/docs/tools/mcp-server/) before it runs MCP tools
 by default. Headless runs (`gemini -p`) deny these tools unless a
 [policy rule](https://geminicli.com/docs/reference/policy-engine/) allows them.
+After connecting, [verify the tool call](#verify-the-connection).
 To remove the extension, run `gemini extensions uninstall hermes-evidence-review`.
 
 ## Qwen Code extension
@@ -57,7 +58,8 @@ qwen mcp list
 
 Review the endpoint in the install prompt before accepting. The MCP list should show
 `evidence-review` as `Connected` over HTTP. Restart any open Qwen Code sessions after
-installing. To remove the extension, run `qwen extensions uninstall hermes-evidence-review`.
+installing, then [verify the tool call](#verify-the-connection).
+To remove the extension, run `qwen extensions uninstall hermes-evidence-review`.
 
 ## Kimi Code plugin
 
@@ -70,7 +72,7 @@ In [Kimi Code](https://moonshotai.github.io/kimi-code/), install the native plug
 ```
 
 The plugin declares one read-only HTTPS MCP server and requires no API key for that server.
-Use the [worked coverage example](https://hermes-labs.ai/agentic/hermes-evidence-review/README.md#first-useful-check)
+[Verify the tool call](#verify-the-connection) or use the [worked coverage example](https://hermes-labs.ai/agentic/hermes-evidence-review/README.md#first-useful-check)
 to see how 20 missing cases can change a reported evaluation. Send only counts and flags.
 To remove the plugin, run `/plugins remove hermes-evidence-review` and reload.
 
@@ -87,7 +89,7 @@ aligned with their public sources.
 
 Edit `profile/README.md` to change what visitors see on the organization page.
 
-GitHub applies these to every repository in the organization that does not publish its own
+GitHub applies the files below to every repository in the organization that does not publish its own
 version of the file.
 
 - [`SECURITY.md`](./SECURITY.md) — how to report a vulnerability privately
