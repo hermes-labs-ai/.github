@@ -1,4 +1,4 @@
-"""Install a candidate and run a workflow in an empty Dify Community Edition instance."""
+"""Install a candidate or Marketplace release and run a workflow in an empty Dify Community Edition instance."""
 
 import argparse
 import hashlib
@@ -7,6 +7,7 @@ import json
 import secrets
 import time
 from base64 import b64encode
+from itertools import pairwise
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -131,7 +132,7 @@ def create_workflow(client, provider, unique_identifier, tool, inputs, constants
             "targetHandle": "target",
             "data": {"sourceType": left["data"]["type"], "targetType": right["data"]["type"]},
         }
-        for left, right in zip(nodes, nodes[1:])
+        for left, right in pairwise(nodes)
     ]
     existing = client.get(draft)
     payload = {"graph": {"nodes": nodes, "edges": edges}, "features": {}}
@@ -172,7 +173,7 @@ def main():
     if not endpoint.hostname or not ipaddress.ip_address(endpoint.hostname).is_loopback:
         parser.error("Use a literal loopback address for the disposable Dify instance")
 
-    little_canary = args.marketplace is not None
+    little_canary = (args.marketplace or "").startswith("roli-lpci/little_canary:")
     name = "little_canary" if little_canary else "evidence_review"
     provider = f"roli-lpci/{name}/{name}"
     report = {}

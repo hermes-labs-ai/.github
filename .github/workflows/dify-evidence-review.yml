@@ -3,6 +3,10 @@ name: Verify Evidence Review on Dify
 on:
   workflow_dispatch:
     inputs:
+      marketplace_evidence_review:
+        description: Verify the published Evidence Review package instead of the candidate
+        type: boolean
+        default: false
       marketplace_canary:
         description: Verify the published Little Canary package instead of the Evidence Review candidate
         type: boolean
@@ -29,9 +33,13 @@ jobs:
           - version: "1.21.0"
             ref: 2f409bc90a333987e460be51f9a14b4953d8cb43
     env:
+      MARKETPLACE: ${{ inputs.marketplace_canary == true || inputs.marketplace_evidence_review == true }}
       DIFY_REF: ${{ matrix.ref }}
       DIFY_HOST: http://127.0.0.1:15001
     steps:
+      - name: Require a single install source
+        if: inputs.marketplace_evidence_review && inputs.marketplace_canary
+        run: exit 1
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           persist-credentials: false
@@ -45,7 +53,7 @@ jobs:
           python -m pip install -r examples/evidence-review-dify/requirements.txt
           python scripts/check_dify_evidence_review.py
       - name: Package and sign the candidate for the test instance
-        if: inputs.marketplace_canary != true
+        if: env.MARKETPLACE != 'true'
         run: |
           cli="$RUNNER_TEMP/dify-plugin"
           curl --fail --silent --show-error --location --retry 2 \
@@ -60,8 +68,6 @@ jobs:
           "$cli" signature generate -f "$RUNNER_TEMP/dify-proof"
           "$cli" signature sign "$package" -p "$RUNNER_TEMP/dify-proof.private.pem" -c community
       - name: Start disposable Dify Community Edition ${{ matrix.version }}
-        env:
-          MARKETPLACE_CANARY: ${{ inputs.marketplace_canary == true }}
         run: |
           install -d "$RUNNER_TEMP/dify"
           curl --fail --silent --show-error --location --retry 2 \
@@ -80,7 +86,7 @@ jobs:
               environment:
                 FORCE_VERIFYING_SIGNATURE: "true"
           EOF
-          if [ "$MARKETPLACE_CANARY" != true ]; then
+          if [ "$MARKETPLACE" != true ]; then
             install -d volumes/plugin_daemon/public_keys
             install -m 644 "$RUNNER_TEMP/dify-proof.public.pem" volumes/plugin_daemon/public_keys/fixture.pem
             cat >> docker-compose.override.yaml <<'EOF'
@@ -96,6 +102,9 @@ jobs:
           if [ "$MARKETPLACE_CANARY" = true ]; then
             python scripts/check_dify_studio.py --url "$DIFY_HOST" --marketplace \
               'roli-lpci/little_canary:0.1.0@60f8dc2d33b2f2f87be3c73f9c8c921ef53897ee72c7cb83cc92c68586657614'
+          elif [ "$MARKETPLACE" = true ]; then
+            python scripts/check_dify_studio.py --url "$DIFY_HOST" --marketplace \
+              'roli-lpci/evidence_review:0.1.0@233b4df8aa450f00c500d996de44f05a2f3c55b6ad3a05fa66e6bb3a38f4fda0'
           else
             python scripts/check_dify_studio.py --url "$DIFY_HOST" --package \
               "$RUNNER_TEMP/evidence_review-0.1.0.signed.difypkg"
