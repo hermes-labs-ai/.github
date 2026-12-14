@@ -22,7 +22,7 @@ With equal weights, at least **13 of the 20** unscored cases must pass to reach 
 
 - [Check the threshold with Claude Managed Agents](examples/evidence-review-claude-managed-agents/) or [try the Dify example](examples/dify-pass-target/).
 - [Install Evidence Review from the Dify Marketplace](https://marketplace.dify.ai/plugin/roli-lpci/evidence_review) and follow the [Dify tool guide](examples/evidence-review-dify/).
-- [Check a brief in n8n](examples/evidence-review-n8n/) or [identify who can supply missing details in Activepieces](examples/evidence-review-activepieces/).
+- [Check a Hermes Labs brief in n8n](examples/evidence-review-n8n/) or [identify who can supply missing details in Activepieces](examples/evidence-review-activepieces/).
 
 ## Gemini CLI extension
 
@@ -89,8 +89,8 @@ aligned with their public sources.
 
 Edit `profile/README.md` to change what visitors see on the organization page.
 
-GitHub applies the files below to every repository in the organization that does not publish its own
-version of the file.
+This repository holds shared community guidelines, templates and reusable workflows.
+Check each project for its own contribution and release instructions.
 
 - [`SECURITY.md`](./SECURITY.md) — how to report a vulnerability privately
 - [`CONTRIBUTING.md`](./CONTRIBUTING.md) — contribution expectations
@@ -143,9 +143,10 @@ approval before sending counts and flags to Evidence Review.
 [Add Evidence Review to Kiro](https://kiro.dev/launch/mcp/add?name=Hermes%20Labs%20Evidence%20Review&config=%7B%22url%22%3A%22https%3A%2F%2Fhermes-labs.ai%2Fapi%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
 and review the prefilled server configuration before installing. The public Streamable HTTP
 endpoint requires no API key. The configuration leaves tool approval to Kiro.
+After connecting, [verify the tool call](#verify-the-connection).
 
 [Support](SUPPORT.md) · [Hermes Labs privacy statement](https://hermes-labs.ai/privacy)
 
 ## T3 Code MCP setup
 
-In [T3 Code](https://t3.codes/docs/tools), open **Settings → Tools**, add a URL server named `evidence-review` at `https://hermes-labs.ai/api/mcp`, and start a new Codex thread to try **First useful check** in the [Evidence Review guide](https://hermes-labs.ai/agentic/hermes-evidence-review/README.md).
+In [T3 Code](https://t3.codes/docs/tools), open **Settings → Tools**, add a URL server named `evidence-review` at `https://hermes-labs.ai/api/mcp`, and start a new Codex thread. [Verify the tool call](#verify-the-connection) or try **First useful check** in the [Evidence Review guide](https://hermes-labs.ai/agentic/hermes-evidence-review/README.md).
