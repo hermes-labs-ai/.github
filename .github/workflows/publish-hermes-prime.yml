@@ -34,7 +34,7 @@ jobs:
             "$MCP_REGISTRY/v0.1/validate" | jq -e '.valid and (.issues | length == 0)'
           # Registry clients compose: uvx <runtimeArguments> <identifier>==<version> <packageArguments>.
           jq -e '.packages | length == 1 and (.[0] | .registryType == "pypi" and .runtimeHint == "uvx" and
-            (has("runtimeArguments") or has("packageArguments") | not))' "$MCP_MANIFEST"
+            (has("runtimeArguments") or has("packageArguments") or has("environmentVariables") | not))' "$MCP_MANIFEST"
           identifier="$(jq -er '.packages[0].identifier' "$MCP_MANIFEST")"
           package="$identifier==$(jq -er '.packages[0].version' "$MCP_MANIFEST")"
           python3 -m venv "$RUNNER_TEMP/replay"
