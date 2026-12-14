@@ -59,7 +59,7 @@
             "displayName": "Check the flags with Hermes Labs",
             "settings": {
               "input": {
-                "request": "{{step_1['output']}}"
+                "request": "{{step_1}}"
               },
               "sourceCode": {
                 "code": "export const code = async ({ request }) => {\n  const response = await fetch('https://hermes-labs.ai/api/mcp', {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' },\n    body: JSON.stringify(request),\n    redirect: 'error',\n    signal: AbortSignal.timeout(15000)\n  });\n  if (!response.ok) throw new Error('Checklist unavailable');\n  const body = await response.text();\n  return { body: body.trimStart().startsWith('{') ? JSON.parse(body) : body };\n};",
@@ -83,7 +83,7 @@
               "displayName": "Assign missing details to the incident team",
               "settings": {
                 "input": {
-                  "body": "{{step_2['output']['body']}}"
+                  "body": "{{step_2['body']}}"
                 },
                 "sourceCode": {
                   "code": "export const code = async ({ body }) => {\n  const messages = typeof body === 'string'\n    ? body.split(/\\r?\\n/).filter(line => line.startsWith('data:')).map(line => JSON.parse(line.slice(5)))\n    : [body];\n  const reply = messages.length === 1 && messages[0];\n  const check = reply?.result?.structuredContent;\n  const ready = check?.status === 'checklist_ready';\n  if (reply?.id !== 1 || reply?.jsonrpc !== '2.0' || reply.error || reply.result?.isError ||\n      (!ready && check?.status !== 'details_needed') || !Array.isArray(check?.missing) ||\n      ready !== (check.missing.length === 0)) throw new Error('No usable checklist result');\n  const owners = {\n    system_identified: 'Service owner',\n    expected_behavior_described: 'Service owner',\n    observed_behavior_described: 'Incident lead',\n    evidence: 'Record owner'\n  };\n  const tasks = check.missing.map(item => {\n    if (!Object.hasOwn(owners, item.field) || typeof item.next_step !== 'string' || !item.next_step.trim()) {\n      throw new Error('Unknown checklist task');\n    }\n    return { owner: owners[item.field], task: item.next_step };\n  });\n  if (ready) tasks.push({ owner: 'Incident lead', task: 'Check sharing permission and review the draft with the service owner.' });\n  return { status: check.status, tasks };\n};",

@@ -23,5 +23,5 @@ class ActivepiecesExampleTests(unittest.TestCase):
             self.assertFalse(settings["errorHandlingOptions"]["continueOnFailure"]["value"])
         self.assertNotIn("nextAction", step)
         check = trigger["nextAction"]["nextAction"]
-        self.assertEqual(check["settings"]["input"], {"request": "{{step_1['output']}}"})
-        self.assertEqual(step["settings"]["input"], {"body": "{{step_2['output']['body']}}"})
+        self.assertEqual(check["settings"]["input"], {"request": "{{step_1}}"})
+        self.assertEqual(step["settings"]["input"], {"body": "{{step_2['body']}}"})
