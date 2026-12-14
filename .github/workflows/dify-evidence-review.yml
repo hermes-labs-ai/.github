@@ -15,6 +15,8 @@ on:
     paths:
       - '.github/workflows/dify-evidence-review.yml'
       - 'examples/evidence-review-dify/**'
+      - 'examples/dify-pass-target/*.yml'
+      - 'examples/dify-pass-target/*.py'
       - 'scripts/check_dify_*.py'
 
 permissions:
@@ -52,6 +54,7 @@ jobs:
         run: |
           python -m pip install -r examples/evidence-review-dify/requirements.txt
           python scripts/check_dify_evidence_review.py
+          python examples/dify-pass-target/check.py
       - name: Package and sign the candidate for the test instance
         if: env.MARKETPLACE != 'true'
         run: |

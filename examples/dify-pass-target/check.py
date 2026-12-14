@@ -72,4 +72,8 @@ for inputs in [(10, 6, 7, 80), (10, 11, 9, 80), (0, 0, 0, 80), (10, 4.5, 2, 80)]
     except ValueError:
         continue
     raise AssertionError(inputs)
-print("Passed 13 Dify decision and error cases")
+partial = run(3, 2, 2, 100)
+assert partial.startswith("Unresolved") and "66.6667% to 100.0000%" in partial
+assert run(3, 3, 3, 100).startswith("Target met")
+assert run(3, 3, 2, 100).startswith("Target missed")
+print("Passed 16 Dify decision and error cases")
