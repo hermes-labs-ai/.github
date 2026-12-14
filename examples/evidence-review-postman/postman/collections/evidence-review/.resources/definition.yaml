@@ -1,0 +1,15 @@
+$kind: collection
+name: Hermes Labs Evidence Review
+description: |-
+  Check how missing cases affect the reported pass rate of an AI evaluation.
+  Run the saved request with the synthetic example of 100 planned cases,
+  80 scored cases, and 72 passes. Expect 80% coverage, 20 missing cases, and
+  a possible overall pass rate of 72–92%. Whether the full set clears 85%
+  remains unresolved.
+
+  Use equally weighted pass/fail cases. For your evaluation, change the
+  aggregate case counts and set both evidence flags to match your review.
+  Set an unknown flag to false. Keep prompts, logs, and case records local.
+  The hosted tool requires no API key.
+
+  [Worked guide](https://hermes-labs.ai/agentic/hermes-evidence-review/README.md#first-useful-check)
