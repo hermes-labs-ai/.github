@@ -138,7 +138,7 @@ def main():
         flags = request(client, "flags")
         if (
             flags["EDITION"] != "ce"
-            or flags["CURRENT_VERSION"] != "0.94.0"
+            or flags["CURRENT_VERSION"] not in ("0.94.0", "0.94.0-hotfix.1")
             or flags.get("USER_CREATED")
         ):
             raise SystemExit(
