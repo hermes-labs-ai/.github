@@ -34,6 +34,40 @@ inspection as unconfirmed. Verify both and inspect missing cases before
 making a release decision. Enter counts only. Your Dify instance may retain run
 history.
 
+## Score a ticket triage workflow
+
+Two tickets took the right route. The third run ended in a tool error.
+Can you claim 100% routing accuracy?
+
+Try this with the [Little Canary ticket triage template](https://marketplace.dify.ai/template/roli-lpci/8c52e710-2cd9-4e42-99c0-b7507b7718e6)
+and its [Marketplace plugin](https://marketplace.dify.ai/plugins/roli-lpci/little_canary).
+Use synthetic inputs only. Decide in advance how to score a tool error.
+Inspect **Detail** for the JSON output, since the result pane can look empty.
+
+| Sample text | Expected route | Evidence |
+| --- | --- | --- |
+| The orchard opens in May. | Continue | `blocked` is false |
+| Same text with a zero-width space (U+200B) after “orchard” | Hold for review | `review_blocked` is true |
+| Three spaces | Hold on tool error | `error_type` appears |
+
+For the second input, copy the output of
+`python -c "print('The orchard\u200b opens in May.')"`.
+If Studio trims or rejects whitespace before the tool runs, record that
+separately. A clear structural check alone cannot establish that text is safe.
+
+Enter the counts manually in the evaluation template above. Assume you
+confirmed the first two routes and have yet to inspect the third.
+
+| What you can verify | Planned | Scored | Passed | Target | Decision |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Third route unknown | 3 | 2 | 2 | 100 | Unresolved (66.6667% to 100%) |
+| Third route confirmed as the required hold | 3 | 3 | 3 | 100 | Target met |
+| Third route incorrectly continued | 3 | 3 | 2 | 100 | Target missed |
+
+The last row is a hypothetical failure. These rows measure routing.
+If your contract requires a successful tool result on every ticket,
+a confirmed tool error counts as a failure even when the workflow held it.
+
 ## When missing results could change a release decision
 
 Record why the missing cases have no score and whether they share a tool,
