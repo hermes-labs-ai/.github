@@ -13,6 +13,9 @@ The server provides four read-only tools:
 - `check_evidence_review_brief` checks whether a written brief is ready;
 - `suggest_evidence_review_scope` finds the matching Diagnosis or Engineering scope.
 
+For incident handoffs, [try the Activepieces checklist](../../examples/evidence-review-activepieces/)
+to see who should fill in missing details before a review.
+
 ## Install
 
 Install it from the [Hermes Labs plugin catalog](https://github.com/hermes-labs-ai/plugins).
