@@ -1,5 +1,6 @@
 """Run the repository flow in a disposable Activepieces CE 0.94.0 Studio instance."""
 
+import copy
 import hashlib
 import json
 import secrets
@@ -15,7 +16,7 @@ EXAMPLE = (
     Path(__file__).resolve().parents[1]
     / "examples/evidence-review-activepieces/incident-handoff.json"
 )
-EXPECTED = {
+DEFAULT = {
     "status": "details_needed",
     "tasks": [
         {"owner": "Incident lead", "task": "Describe what actually happened."},
@@ -47,7 +48,7 @@ def import_example(client, project_id, template):
     # The health endpoint becomes available before the piece catalog finishes syncing.
     print("Waiting for the exact manual trigger in the Studio catalog", flush=True)
     endpoint = ORIGIN + "/api/v1/pieces/@activepieces/piece-manual-trigger"
-    for _ in range(45):
+    for _ in range(90):
         response = client.get(
             endpoint,
             params={"version": "0.0.13", "projectId": project_id},
@@ -96,7 +97,7 @@ def import_example(client, project_id, template):
     return saved
 
 
-def run_example(client, auth, flow):
+def run_example(client, auth, flow, expected):
     # Studio starts test runs over Socket.IO. GET flow-runs/:id reads the persisted step logs.
     version_id = flow["version"]["id"]
     started = Queue()
@@ -143,8 +144,8 @@ def run_example(client, auth, flow):
     for name in ("step_1", "step_2", "step_3"):
         if steps.get(name, {}).get("status") != "SUCCEEDED":
             raise SystemExit(f"Engine did not complete {name} successfully")
-    if result["status"] != "SUCCEEDED" or steps["step_3"]["output"] != EXPECTED:
-        raise SystemExit("Expected a successful run with the two missing-detail tasks")
+    if result["status"] != "SUCCEEDED" or steps["step_3"]["output"] != expected:
+        raise SystemExit("Unexpected final status or handoff tasks")
 
 
 def main():
@@ -182,8 +183,30 @@ def main():
         auth = {"projectId": user["projectId"], "token": user["token"]}
         client.headers["Authorization"] = "Bearer " + user["token"]
         flow = import_example(client, user["projectId"], template)
-        run_example(client, auth, flow)
-    print("PASS Activepieces CE 0.94.0: details_needed, Incident lead and Record owner")
+        run_example(client, auth, flow, DEFAULT)
+        print("PASS default: details_needed, Incident lead and Record owner")
+        for evidence, status, owner, task in (
+            (
+                "restricted",
+                "details_needed",
+                "Record owner",
+                "Prepare a redacted reproduction or failing record that you have permission to share.",
+            ),
+            (
+                "shareable_reproduction",
+                "checklist_ready",
+                "Incident lead",
+                "Check sharing permission and review the draft with the service owner.",
+            ),
+        ):
+            variant = copy.deepcopy(template)
+            variant["trigger"]["nextAction"]["settings"]["input"].update(
+                observed_behavior_described="yes", evidence=evidence
+            )
+            flow = import_example(client, user["projectId"], variant)
+            expected = {"status": status, "tasks": [{"owner": owner, "task": task}]}
+            run_example(client, auth, flow, expected)
+            print(f"PASS {evidence}: {status}, {owner}")
 
 
 if __name__ == "__main__":
