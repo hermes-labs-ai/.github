@@ -20,6 +20,18 @@ before handing the incident to a reviewer.
    `yes`, expect `checklist_ready`. The incident lead still needs to check
    permission and review the draft. No message or ticket is sent.
 
+## If an earlier import stops at the second step
+
+The original download at `d4784f16` can import successfully and still fail
+when it sends the checklist. Download the current JSON above and import it
+into a new flow. If you have customized the flow, keep your copy and set the
+second step's `request` to `{{step_1['output']}}` and the final step's `body`
+to `{{step_2['output']['body']}}`. Schema 22 stores each result under `output`.
+
+On a new self-hosted instance, wait for the manual trigger to appear in
+the catalog before testing. The [Community Edition check](https://github.com/hermes-labs-ai/.github/actions/workflows/activepieces-ce.yml)
+imports the flow into a disposable instance and reads the saved test results.
+
 ## Inputs and boundaries
 
 Use only `yes` or `no` for `system_identified`, `expected_behavior_described`

@@ -1,0 +1,54 @@
+name: Verify incident handoff on Activepieces CE
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/activepieces-ce.yml'
+      - 'examples/evidence-review-activepieces/incident-handoff.json'
+      - 'scripts/check_activepieces.py'
+
+permissions:
+  contents: read
+
+jobs:
+  import-and-run:
+    # The example contains executable Code steps. Run only on trusted branches.
+    if: github.repository == 'hermes-labs-ai/.github' && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - name: Install the Studio test client
+        run: python3 -m pip install 'python-socketio[client]==5.19.1'
+      - name: Start an ephemeral Activepieces 0.94.0-hotfix.1 instance
+        run: |
+          set -euo pipefail
+          AP_ENCRYPTION_KEY=$(openssl rand -hex 16)
+          AP_JWT_SECRET=$(openssl rand -hex 32)
+          export AP_ENCRYPTION_KEY AP_JWT_SECRET
+          docker run -d --name handoff-ce -p 127.0.0.1:18080:80 \
+            -e AP_ENCRYPTION_KEY -e AP_JWT_SECRET -e AP_DB_TYPE=PGLITE -e AP_REDIS_TYPE=MEMORY \
+            -e AP_FRONTEND_URL=http://127.0.0.1:18080 -e AP_TELEMETRY_ENABLED=false \
+            activepieces/activepieces:0.94.0-hotfix.1@sha256:a5c27a6de7f3de4ba0192f43a0e6860f83254fb43b2bf5ab83965c44cc97d132
+          for _ in {1..90}; do
+            if curl -fs --max-time 3 -o /dev/null http://127.0.0.1:18080/api/v1/health; then
+              exit 0
+            fi
+            test "$(docker inspect --format '{{.State.Running}}' handoff-ce)" = true
+            sleep 2
+          done
+          echo 'Activepieces did not become ready' >&2
+          exit 1
+      - name: Import and run the public incident handoff
+        run: python3 scripts/check_activepieces.py
+      - name: Identify startup failures without printing container logs
+        if: failure()
+        run: |
+          docker inspect --format '{{.State.ExitCode}} {{.State.OOMKilled}}' handoff-ce
+          docker logs handoff-ce 2>&1 | grep -Eo 'AP_[A-Z_]+|ERR_[A-Z_]+|[A-Za-z]+Error|EACCES|ENOENT|ECONNREFUSED|EADDRINUSE|MODULE_NOT_FOUND|PGLITE' | sort -u || true
+      - name: Remove the test instance and its anonymous volumes
+        if: always()
+        run: docker rm -fv handoff-ce
