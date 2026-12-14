@@ -1,0 +1,95 @@
+{
+  "name": "Check an AI evaluation pass rate with missing cases",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://hermes-labs.ai/api/mcp",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Accept",
+            "value": "application/json, text/event-stream"
+          },
+          {
+            "name": "MCP-Protocol-Version",
+            "value": "2025-06-18"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"assess_evidence_coverage\",\n    \"arguments\": {\n      \"expected_cases\": 100,\n      \"observed_cases\": 80,\n      \"observed_passes\": 72,\n      \"independent_source_available\": true,\n      \"failures_inspected\": false\n    }\n  }\n}",
+        "serializeUrl": false,
+        "parseResponse": false,
+        "shareCookies": false,
+        "rejectUnauthorized": true,
+        "followRedirect": false,
+        "followAllRedirects": false,
+        "useQuerystring": false,
+        "gzip": true,
+        "useMtls": false,
+        "timeout": 20,
+        "authUser": "",
+        "authPass": "",
+        "ca": ""
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0,
+          "name": "Check evaluation coverage"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "json:ParseJSON",
+      "version": 1,
+      "parameters": {
+        "type": null
+      },
+      "mapper": {
+        "json": "{{trim(replace(toString(1.data); \"/^[\\s\\S]*?^data: (.*)[\\s\\S]*$/m\"; \"$1\"))}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0,
+          "name": "Read coverage and pass-rate bounds"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "util:SetVariable2",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "name": "evidence_review",
+        "scope": "roundtrip",
+        "value": "{{ifempty(2.result.structuredContent; ifempty(2.error; 2.result.content))}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0,
+          "name": "Expose the Evidence Review result"
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1
+    }
+  }
+}
