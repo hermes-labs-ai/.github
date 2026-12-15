@@ -63,9 +63,9 @@ Try two examples in your browser.
 
 Choose an installation route: [agent plugins](https://github.com/hermes-labs-ai/plugins) for Claude Code, Codex, or GitHub Copilot; [the shared Homebrew tap](https://github.com/hermes-labs-ai/homebrew-tap) for packaged command-line tools. Each catalog lists its available tools; product repositories retain their source, releases, and issue trackers.
 
-- [LintLang](https://github.com/hermes-labs-ai/lintlang) — statically check agent instructions, configuration, and tool descriptions before they ship.
+- [LintLang](https://github.com/hermes-labs-ai/lintlang) — statically check agent instructions, configuration, and tool descriptions before they ship. [Scan two similar tools](https://huggingface.co/spaces/hermes-labs-ai/lintlang-playground), then load the example fix and scan again.
 - [zer0dex](https://github.com/hermes-labs-ai/zer0dex) — explore a readable local memory index alongside vector retrieval.
-- [Little Canary](https://github.com/hermes-labs-ai/little-canary) — probe untrusted input for prompt-injection risk before it reaches the primary workflow.
+- [Little Canary](https://github.com/hermes-labs-ai/little-canary) — probe untrusted input for prompt-injection risk before it reaches the primary workflow. [Change the review schedule in marimo](https://molab.marimo.io/github/hermes-labs-ai/research-replay-labs/blob/main/examples/review-queue/review_queue.py/wasm) to see how a Friday spike can leave flagged tickets waiting. The simulation uses fictional tickets.
 - [Fidelis](https://github.com/hermes-labs-ai/fidelis) — retrieve original local passages verbatim in the default memory path. [Try a saved retrieval question in your browser](https://hermes-labs.ai/fidelis#trace).
 - [Hermes Blind](https://github.com/hermes-labs-ai/hermes-blind) — recover the original goal from local Claude Code or Codex session logs. [Try the bundled demo](https://github.com/hermes-labs-ai/hermes-blind/blob/95dacbdc8a2135c6c0554f889d1a5c581451854c/README.md#quickstart) with a synthetic session.
 - [Hermeneutic](https://github.com/hermes-labs-ai/hermeneutic) — turn past agent corrections into guidance for similar tasks. [Try the correction-memory preview](https://github.com/hermes-labs-ai/hermeneutic#try-correction-memory).
@@ -79,7 +79,7 @@ Use the [open-source catalog](https://hermes-labs.ai/open-source) and each repos
 
 ## Research behind the engineering
 
-Our public research examines distinct reliability problems from empirical, measurement, and conceptual perspectives. Each paper addresses a different question and should be evaluated on its own evidence.
+How much can one vignette change a result? [Replay the Gemini follow-up](https://huggingface.co/spaces/hermes-labs-ai/gemini-null-result-replay) and omit Compound QX-7. Compare the new mean with the original estimate, then [open the teaching notebooks](https://github.com/hermes-labs-ai/research-replay-labs) to check which responses formed complete pairs.
 
 - **[Tool Differentia: Relational Static Analysis for AI Agent Tool Descriptions](https://doi.org/10.5281/zenodo.21817243).** A bounded deterministic analysis of the distinguishing information neighboring AI-agent tool descriptions do or do not provide; it documents LintLang H1.6 and does not establish semantic distinguishability or runtime-selection correctness.
 - **[Behavioral Canarying for Prompt Injection: Powerless Model Probes with Explicit Coverage Semantics](https://doi.org/10.5281/zenodo.21818564).** A technical note on pre-execution prompt-injection sensing that separates routing disposition from evidence that inspection ran; it does not claim universal detection, formal security, or aggregate accuracy for the current release.
