@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "evidence": {
+      "serverUrl": "https://hermes-labs.ai/api/mcp",
+      "enabledTools": [
+        "get_evidence_review",
+        "check_evidence_review_brief",
+        "suggest_evidence_review_scope",
+        "assess_evidence_coverage"
+      ]
+    }
+  }
+}
