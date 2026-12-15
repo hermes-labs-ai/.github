@@ -69,7 +69,7 @@ jobs:
             -o "$cli"
           printf '%s  %s\n' bde32d4cc8fccd44b516012596b074f1d93dafdf883458db83b7ffd1fbe6697d "$cli" | sha256sum -c -
           chmod 755 "$cli"
-          package="$RUNNER_TEMP/evidence_review-0.1.0.difypkg"
+          package="$RUNNER_TEMP/evidence_review-0.2.0.difypkg"
           "$cli" plugin package examples/evidence-review-dify -o "$package"
           sha256sum "$package"
           umask 077
@@ -121,7 +121,7 @@ jobs:
               'roli-lpci/evidence_review:0.1.0@233b4df8aa450f00c500d996de44f05a2f3c55b6ad3a05fa66e6bb3a38f4fda0'
           else
             python scripts/check_dify_studio.py --url "$DIFY_HOST" --package \
-              "$RUNNER_TEMP/evidence_review-0.1.0.signed.difypkg"
+              "$RUNNER_TEMP/evidence_review-0.2.0.signed.difypkg"
           fi
       - name: Dispose of the test instance
         if: always()

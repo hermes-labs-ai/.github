@@ -1,0 +1,57 @@
+identity:
+  name: coverage_workbook
+  author: roli-lpci
+  label:
+    en_US: Export evaluation coverage workbook
+description:
+  human:
+    en_US: Create an editable Excel workbook to check pass-rate bounds and test a release target offline.
+  llm: Only when a workbook is requested, create an XLSX with the supplied counts and target. Use equally weighted binary outcomes. The file contains the inputs.
+parameters:
+  - name: expected_cases
+    type: number
+    required: true
+    min: 1
+    max: 100000
+    label:
+      en_US: Planned cases
+    human_description:
+      en_US: Whole number of equally weighted cases on the original plan.
+    llm_description: Number of cases in the fixed plan.
+    form: llm
+  - name: observed_cases
+    type: number
+    required: true
+    min: 0
+    max: 100000
+    label:
+      en_US: Scored cases
+    human_description:
+      en_US: Number with a known pass or fail. Count each case once.
+    llm_description: Planned cases with a known pass or fail.
+    form: llm
+  - name: observed_passes
+    type: number
+    required: true
+    min: 0
+    max: 100000
+    label:
+      en_US: Passing cases
+    human_description:
+      en_US: Passes among the scored cases. Use zero only for a known count of zero.
+    llm_description: Known number of passing cases. Do not infer missing scores.
+    form: llm
+  - name: target_percent
+    type: number
+    required: true
+    min: 1
+    max: 100
+    label:
+      en_US: Target in percent
+    human_description:
+      en_US: Whole percent required to pass. Enter 85 for 85%.
+    llm_description: Required whole percentage from 1 to 100.
+    form: llm
+extra:
+  python:
+    source: tools/coverage_workbook.py

@@ -64,7 +64,8 @@ def install(client, name, package, marketplace):
         ))
         identifier = uploaded["unique_identifier"]
         route = "pkg"
-    assert identifier.startswith(f"roli-lpci/{name}:0.1.0@"), identifier
+    version = "0.1.0" if marketplace else "0.2.0"
+    assert identifier.startswith(f"roli-lpci/{name}:{version}@"), identifier
     task = response_data(client.post(
         f"{url}/install/{route}", json={"plugin_unique_identifiers": [identifier]},
     ))
@@ -154,6 +155,13 @@ def run_workflow(client, path, inputs, expected, *, expected_status="succeeded")
             if event["event"] != "workflow_finished":
                 continue
             data = event["data"]
+            if expected == "workbook":
+                # Never print signed file references, including on a failed check.
+                assert data["status"] == "succeeded" and data["total_tokens"] == 0
+                files = data["outputs"]["files"]
+                assert len(files) == 1
+                assert files[0]["mime_type"] == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                return {"workbooks": 1}
             assert data["status"] == expected_status, data
             assert data["outputs"] == expected, data["outputs"]
             assert data["total_tokens"] == 0, data
@@ -211,6 +219,17 @@ def main():
                 client, path, {"expected_cases": 100, "observed_cases": 100, "observed_passes": 72},
                 {"coverage": 1.0, "missing_cases": 0, "pass_rate_bounds": {"minimum": 0.72, "maximum": 0.72}},
             )
+            if args.package:
+                sheet_path = create_workflow(
+                    client, provider, identifier, "coverage_workbook",
+                    dict.fromkeys(("expected_cases", "observed_cases", "observed_passes", "target_percent"), "number"),
+                    {}, ("files",),
+                )
+                report["export"] = run_workflow(
+                    client, sheet_path,
+                    {"expected_cases": 100, "observed_cases": 80, "observed_passes": 72, "target_percent": 85},
+                    "workbook",
+                )
     print(json.dumps({
         "identifier": identifier, "install_route": route, "results": report,
         "local_package_sha256": hashlib.sha256(args.package.read_bytes()).hexdigest() if args.package else None,
