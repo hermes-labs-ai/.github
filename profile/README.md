@@ -15,7 +15,9 @@ Hermes Labs is an agentic infrastructure company building the reliability layer 
 
 **[Browse the open-source catalog](https://hermes-labs.ai/open-source)** · **[Try LintLang](https://hermes-labs.ai/lintlang)** · **[See contributions & integrations](https://hermes-labs.ai/open-source/contributions)** · **[Get help with a production failure](https://hermes-labs.ai/services)**
 
-These systems can pass conventional evaluations and still fail silently in production. Instructions get dropped. Tools report success they did not achieve. Retrieved context changes meaning. Memory drifts. Policies weaken across long workflows. Evidence no longer explains why an action happened.
+Can two runs get the same score and fail on different cases? [Compare two synthetic runs in Research Playground](https://hermes-labs.ai/research/playground).
+
+Agent systems can pass conventional evaluations and still fail silently in production. Instructions get dropped. Tools report success they did not achieve. Retrieved context changes meaning. Memory drifts. Policies weaken across long workflows. Evidence no longer explains why an action happened.
 
 Hermes Labs provides engineering services to diagnose these failures and harden the operational layers where they occur: prompts, tool interfaces, retrieval, memory, policies, runtime controls, and evidence.
 
@@ -79,7 +81,7 @@ Use the [open-source catalog](https://hermes-labs.ai/open-source) and each repos
 
 ## Research behind the engineering
 
-How much can one vignette change a result? [Replay the Gemini follow-up](https://huggingface.co/spaces/hermes-labs-ai/gemini-null-result-replay) and omit Compound QX-7. Compare the new mean with the original estimate, then [open the teaching notebooks](https://github.com/hermes-labs-ai/research-replay-labs) to check which responses formed complete pairs.
+How much can one vignette change a result? [Replay the Gemini follow-up](https://huggingface.co/spaces/hermes-labs-ai/gemini-null-result-replay) and omit Compound QX-7. Compare the new mean with the original estimate. Use the Asymmetric Burden notebook in our [teaching materials](https://github.com/hermes-labs-ai/research-replay-labs) to count complete pairs.
 
 - **[Tool Differentia: Relational Static Analysis for AI Agent Tool Descriptions](https://doi.org/10.5281/zenodo.21817243).** A bounded deterministic analysis of the distinguishing information neighboring AI-agent tool descriptions do or do not provide; it documents LintLang H1.6 and does not establish semantic distinguishability or runtime-selection correctness.
 - **[Behavioral Canarying for Prompt Injection: Powerless Model Probes with Explicit Coverage Semantics](https://doi.org/10.5281/zenodo.21818564).** A technical note on pre-execution prompt-injection sensing that separates routing disposition from evidence that inspection ran; it does not claim universal detection, formal security, or aggregate accuracy for the current release.
