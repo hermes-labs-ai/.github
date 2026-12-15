@@ -1,0 +1,44 @@
+{
+  "name": "evidence-review",
+  "displayName": "Hermes Labs Evidence Review",
+  "description": "Check how many evaluation cases were scored and how missing results change the possible pass rate with four read-only MCP tools.",
+  "version": "1.2.0",
+  "publisher": "hermes-labs-ai",
+  "license": "MIT",
+  "icon": "evidence-review.png",
+  "homepage": "https://hermes-labs.ai/services#evidence-review-mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hermes-labs-ai/.github.git",
+    "directory": "plugins/evidence-review-vscode"
+  },
+  "engines": {
+    "vscode": "^1.101.0"
+  },
+  "categories": [
+    "AI"
+  ],
+  "keywords": [
+    "mcp",
+    "evidence-review",
+    "ai-reliability"
+  ],
+  "activationEvents": [
+    "onMcpCollection:evidence-review"
+  ],
+  "main": "./extension.js",
+  "files": [
+    "extension.js",
+    "evidence-review.png",
+    "LICENSE",
+    "README.md"
+  ],
+  "contributes": {
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "evidence-review",
+        "label": "Hermes Labs Evidence Review"
+      }
+    ]
+  }
+}
