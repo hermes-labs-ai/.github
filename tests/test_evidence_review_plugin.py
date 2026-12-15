@@ -13,6 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BUNDLE = ROOT / "plugins" / "evidence-review"
+ANTIGRAVITY = ROOT / "plugins" / "evidence-review-antigravity"
 SERVER = ROOT / "registry" / "evidence-review" / "server.json"
 GEMINI = ROOT / "gemini-extension.json"
 
@@ -70,6 +71,25 @@ class EvidenceReviewPluginTest(unittest.TestCase):
         )
         for path in ("SKILL.md", "agents", "skills"):
             self.assertFalse((ROOT / path).exists(), path)
+
+    def test_antigravity_is_a_remote_only_adapter(self) -> None:
+        manifest = load(ANTIGRAVITY / "plugin.json")
+        self.assertEqual(manifest["version"], self.server["version"])
+        self.assertEqual(manifest["name"], "evidence-review")
+        self.assertEqual(manifest["author"]["name"], "Hermes Labs")
+        self.assertEqual(
+            load(ANTIGRAVITY / "mcp_config.json"),
+            {"mcpServers": {"evidence": {"serverUrl": self.url, "enabledTools": TOOLS}}},
+        )
+        files = [path for path in ANTIGRAVITY.rglob("*") if path.is_file()]
+        self.assertEqual(
+            {path.relative_to(ANTIGRAVITY).as_posix() for path in files},
+            {"plugin.json", "mcp_config.json", "README.md", "LICENSE", "assets/evidence-review.png"},
+        )
+        self.assertFalse(any(path.stat().st_mode & 0o111 for path in files))
+        self.assertEqual((ANTIGRAVITY / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
+        approved_logo = ROOT / "examples" / "evidence-review-dify" / "_assets" / "evidence-review.png"
+        self.assertEqual((ANTIGRAVITY / manifest["logo"]).read_bytes(), approved_logo.read_bytes())
 
     def test_manifests_share_identity_and_version(self) -> None:
         manifests = {host: load(path) for host, path in MANIFESTS.items()}
