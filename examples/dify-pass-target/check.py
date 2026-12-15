@@ -77,3 +77,33 @@ assert partial.startswith("Unresolved") and "66.6667% to 100.0000%" in partial
 assert run(3, 3, 3, 100).startswith("Target met")
 assert run(3, 3, 2, 100).startswith("Target missed")
 print("Passed 16 Dify decision and error cases")
+
+# Check the exact workflow a reader imports, including the destination of each count.
+export_dsl = yaml.safe_load((HERE / "coverage-workbook.yml").read_text(encoding="utf-8"))
+dependency, = export_dsl["dependencies"]
+identifier = dependency["value"]["marketplace_plugin_unique_identifier"]
+assert dependency["type"] == "marketplace"
+assert identifier.startswith("roli-lpci/evidence_review:0.2.0@")
+workflow_file = HERE.parents[1] / ".github/workflows/dify-evidence-review.yml"
+assert identifier in workflow_file.read_text(encoding="utf-8")
+export_graph = export_dsl["workflow"]["graph"]
+entry, exporter, download = export_graph["nodes"]
+assert [node["data"]["type"] for node in (entry, exporter, download)] == ["start", "tool", "end"]
+assert [(edge["source"], edge["target"]) for edge in export_graph["edges"]] == [
+    (entry["id"], exporter["id"]), (exporter["id"], download["id"])
+]
+assert entry["data"]["variables"] == start["variables"]
+settings = exporter["data"]
+assert settings["plugin_unique_identifier"] == identifier
+assert settings["tool_name"] == "coverage_workbook"
+assert settings["tool_parameters"] == {
+    name: {"type": "variable", "value": [entry["id"], key]}
+    for name, key in (
+        ("expected_cases", "planned"), ("observed_cases", "scored"),
+        ("observed_passes", "passed"), ("target_percent", "target"),
+    )
+}
+assert download["data"]["outputs"] == [
+    {"variable": "files", "value_type": "array[file]", "value_selector": [exporter["id"], "files"]}
+]
+print("Verified the signed workbook tool, all four input mappings and file output")
