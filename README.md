@@ -24,7 +24,7 @@ With equal weights, at least **13 of the 20** unscored cases must pass to reach 
 - [Install Evidence Review from the Dify Marketplace](https://marketplace.dify.ai/plugin/roli-lpci/evidence_review) and follow the [Dify tool guide](examples/evidence-review-dify/).
 - [Check a Hermes Labs brief in n8n](examples/evidence-review-n8n/) or [identify who can supply missing details in Activepieces](examples/evidence-review-activepieces/).
 - [Check incident readiness in Node-RED](examples/evidence-review-node-red/) or [check evaluation coverage in Make](examples/evidence-review-make/).
-- [Run the evaluation coverage request with the Postman CLI](examples/evidence-review-postman/).
+- [Run the evaluation coverage request with the Postman CLI](examples/evidence-review-postman/) or [check an evaluation release target in Windmill](examples/evidence-review-windmill/).
 
 ## Gemini CLI extension
 
