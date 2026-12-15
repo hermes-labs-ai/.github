@@ -118,7 +118,7 @@ jobs:
               'roli-lpci/little_canary:0.1.0@60f8dc2d33b2f2f87be3c73f9c8c921ef53897ee72c7cb83cc92c68586657614'
           elif [ "$MARKETPLACE" = true ]; then
             python scripts/check_dify_studio.py --url "$DIFY_HOST" --marketplace \
-              'roli-lpci/evidence_review:0.1.0@233b4df8aa450f00c500d996de44f05a2f3c55b6ad3a05fa66e6bb3a38f4fda0'
+              'roli-lpci/evidence_review:0.2.0@8a26aeee0ef2fdbb6cfb518a048ea5441452a36d6c012d317f9c3094d101d952'
           else
             python scripts/check_dify_studio.py --url "$DIFY_HOST" --package \
               "$RUNNER_TEMP/evidence_review-0.2.0.signed.difypkg"

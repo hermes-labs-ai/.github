@@ -14,6 +14,26 @@ You can save a copy with your own counts. Check them before sharing the file.
 with the sample counts above. Dify may retain run history. Keep private
 evaluation data out of the hosted example.
 
+## Export a workbook
+
+Use this workflow to give a reviewer an editable spreadsheet. It takes three
+counts and a target. The existing pass-target template below returns text.
+
+1. In Dify 1.20.0 or later, install [Evidence Review 0.2.0](https://marketplace.dify.ai/plugin/roli-lpci/evidence_review).
+2. Review [coverage-workbook.yml](coverage-workbook.yml). In Studio, choose
+   **Import App** and import the file or paste its [raw URL](https://raw.githubusercontent.com/hermes-labs-ai/.github/main/examples/dify-pass-target/coverage-workbook.yml).
+3. Enter **100** planned, **80** scored, **72** passing and **85** for the
+   target. Run the workflow. Download the spreadsheet from **files**.
+4. Open it with automatic recalculation enabled. Check for **Unresolved**,
+   a 72% to 92% range and 13 more passes needed. A reviewer can change the
+   target to 93 to see **Target missed**, then save a new copy offline.
+
+Use whole counts for equally weighted binary outcomes. See the
+[tool guide](../evidence-review-dify/#export-an-editable-review-020) for input
+limits. The workflow needs no model or API key. Dify may retain the counts
+and file. Review the inputs and scenario before sharing. Keep the underlying
+case records separate.
+
 ## Import into your own Dify workspace
 
 Use Dify 1.20.0 or later to run the Evidence Review plugin. The Marketplace

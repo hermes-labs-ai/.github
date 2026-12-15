@@ -1,0 +1,143 @@
+kind: app
+version: 0.7.0
+app:
+  mode: workflow
+  name: Evaluation coverage workbook
+  description: Export a workbook from planned, scored and passing case counts and a whole percentage
+    target. Use equally weighted pass/fail cases. Review the file before sharing.
+  icon: 📊
+  icon_background: '#D5EDFF'
+  use_icon_as_answer_icon: false
+dependencies:
+- type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: roli-lpci/evidence_review:0.2.0@8a26aeee0ef2fdbb6cfb518a048ea5441452a36d6c012d317f9c3094d101d952
+workflow:
+  environment_variables: []
+  conversation_variables: []
+  features: {}
+  graph:
+    edges:
+    - id: 1-source-2-target
+      source: '1'
+      target: '2'
+      sourceHandle: source
+      targetHandle: target
+      type: custom
+      data:
+        sourceType: start
+        targetType: tool
+        isInIteration: false
+        isInLoop: false
+    - id: 2-source-3-target
+      source: '2'
+      target: '3'
+      sourceHandle: source
+      targetHandle: target
+      type: custom
+      data:
+        sourceType: tool
+        targetType: end
+        isInIteration: false
+        isInLoop: false
+    nodes:
+    - id: '1'
+      type: custom
+      position:
+        x: 30
+        y: 100
+      width: 244
+      height: 200
+      sourcePosition: right
+      targetPosition: left
+      data:
+        type: start
+        title: Evaluation counts
+        desc: ''
+        variables:
+        - variable: planned
+          label: Planned cases
+          type: number
+          required: true
+          max_length: 10
+        - variable: scored
+          label: Scored cases
+          type: number
+          required: true
+          max_length: 10
+        - variable: passed
+          label: Passing cases
+          type: number
+          required: true
+          max_length: 10
+        - variable: target
+          label: Pass target (%)
+          type: number
+          required: true
+          max_length: 10
+    - id: '2'
+      type: custom
+      position:
+        x: 340
+        y: 100
+      width: 244
+      height: 200
+      sourcePosition: right
+      targetPosition: left
+      data:
+        type: tool
+        title: Export evaluation coverage workbook
+        desc: ''
+        provider_id: roli-lpci/evidence_review/evidence_review
+        provider_name: roli-lpci/evidence_review/evidence_review
+        provider_type: builtin
+        plugin_id: roli-lpci/evidence_review
+        plugin_unique_identifier: roli-lpci/evidence_review:0.2.0@8a26aeee0ef2fdbb6cfb518a048ea5441452a36d6c012d317f9c3094d101d952
+        tool_name: coverage_workbook
+        tool_label: Export evaluation coverage workbook
+        tool_configurations: {}
+        tool_node_version: '2'
+        tool_parameters:
+          expected_cases:
+            type: variable
+            value:
+            - '1'
+            - planned
+          observed_cases:
+            type: variable
+            value:
+            - '1'
+            - scored
+          observed_passes:
+            type: variable
+            value:
+            - '1'
+            - passed
+          target_percent:
+            type: variable
+            value:
+            - '1'
+            - target
+    - id: '3'
+      type: custom
+      position:
+        x: 650
+        y: 100
+      width: 244
+      height: 200
+      sourcePosition: right
+      targetPosition: left
+      data:
+        type: end
+        title: Download the workbook
+        desc: ''
+        outputs:
+        - variable: files
+          value_type: array[file]
+          value_selector:
+          - '2'
+          - files
+    viewport:
+      x: 10
+      y: 30
+      zoom: 0.76
