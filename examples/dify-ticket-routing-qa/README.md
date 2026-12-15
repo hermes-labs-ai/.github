@@ -17,8 +17,9 @@ and missing results.
 4. Open the result and inspect both case lists. Use the run's node details to
    diagnose the failed or missing checks.
 
-Expect case **3** to have a different route than its label and case **4** to
-have no score. Two of the three scored cases pass. Across all four planned
+Expect **Partial Success** in Dify because case **4** intentionally triggers
+a tool error and has no score. Case **3** takes a different route than its
+label. Two of the three scored cases pass. Across all four planned
 cases, the pass rate is bounded by **50% and 75%**, so a 75% target is
 unresolved. Case 4 must pass to meet it. A 50% target is met and a 76% target
 is missed.

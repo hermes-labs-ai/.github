@@ -142,7 +142,7 @@ def create_workflow(client, provider, unique_identifier, tool, inputs, constants
     return f"{draft}/run"
 
 
-def run_workflow(client, path, inputs, expected):
+def run_workflow(client, path, inputs, expected, *, expected_status="succeeded"):
     with client.stream("POST", path, json={"inputs": inputs}) as response:
         response.raise_for_status()
         for line in response.iter_lines():
@@ -154,7 +154,7 @@ def run_workflow(client, path, inputs, expected):
             if event["event"] != "workflow_finished":
                 continue
             data = event["data"]
-            assert data["status"] == "succeeded", data
+            assert data["status"] == expected_status, data
             assert data["outputs"] == expected, data["outputs"]
             assert data["total_tokens"] == 0, data
             return data["outputs"]

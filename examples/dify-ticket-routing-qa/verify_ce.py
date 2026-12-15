@@ -72,9 +72,12 @@ def main():
 
         for target, headline in DECISIONS.items():
             expected = {"decision": headline + REPORT_DETAILS, "failed_cases": [3], "unscored_cases": [4]}
-            outputs = run_workflow(client, f"apps/{app_id}/workflows/draft/run",
-                                   {"cases_json": cases.decode("utf-8"), "target": target}, expected)
-            runs[target] = {"outputs": outputs, "total_tokens": 0}
+            outputs = run_workflow(
+                client, f"apps/{app_id}/workflows/draft/run",
+                {"cases_json": cases.decode("utf-8"), "target": target}, expected,
+                expected_status="partial-succeeded",
+            )
+            runs[target] = {"status": "partial-succeeded", "outputs": outputs, "total_tokens": 0}
 
     print(json.dumps({
         "dsl_sha256": hashlib.sha256(dsl).hexdigest(),
