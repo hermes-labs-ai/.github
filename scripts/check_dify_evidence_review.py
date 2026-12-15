@@ -1,6 +1,9 @@
 """Check the Dify adapter through the pinned SDK without network or Dify credentials."""
 
 import json
+from io import BytesIO
+from xml.etree import ElementTree
+from zipfile import ZipFile
 import os
 import socket
 import sys
@@ -30,7 +33,7 @@ def main():
         registration = PluginRegistration(DifyPluginEnv())
         assert list(registration.tools_mapping) == ["evidence_review"]
         _, _, tools = registration.tools_mapping["evidence_review"]
-        assert list(tools) == ["assess_coverage"]
+        assert set(tools) == {"assess_coverage", "coverage_workbook"}
         definition, tool_class = tools["assess_coverage"]
         assert set(definition.output_schema["properties"]) == {
             "coverage", "missing_cases", "pass_rate_bounds", "gaps", "limitation"
@@ -83,8 +86,50 @@ def main():
                 assert message in str(error), error
             else:
                 raise AssertionError(f"Invalid input succeeded: {message}")
+        _, export_class = tools["coverage_workbook"]
+        exporter = export_class(
+            runtime=ToolRuntime(credentials={}, user_id=None, session_id=None), session=session
+        )
+
+        def export(n, s, p, t):
+            messages = list(exporter.invoke({
+                "expected_cases": n, "observed_cases": s, "observed_passes": p, "target_percent": t,
+            }))
+            assert len(messages) == 1
+            doc = messages[0]
+            assert doc.type.value == "blob" and doc.meta["filename"] == "coverage.xlsx"
+            assert doc.meta["mime_type"] == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+            with ZipFile(BytesIO(doc.message.blob)) as package:
+                assert not any("vba" in f.lower() or "externalLinks" in f for f in package.namelist())
+                sheet = ElementTree.fromstring(package.read("xl/worksheets/sheet1.xml"))
+                links = ElementTree.fromstring(package.read("xl/worksheets/_rels/sheet1.xml.rels"))
+                assert {item.get("Target") for item in links} == {
+                    "https://marketplace.dify.ai/plugin/roli-lpci/evidence_review",
+                    "https://hermes-labs-ai.github.io/eval-coverage-check-action/",
+                }
+                assert len(sheet.findall(".//{*}dataValidation")) == 5
+                assert len(sheet.findall(".//{*}f")) == 10
+                return {c.get("r"): c.findtext("{*}v") for c in sheet.findall(".//{*}c")}
+
+        display = export(100.0, 80, 72, 85)
+        assert display["C20"] == "Unresolved" and display["C19"] == "13"
+        assert float(display["C16"]) == 0.72 and float(display["C17"]) == 0.92
+        assert export(100, 80, 72, 72)["C20"] == "Target met"
+        assert export(100, 80, 72, 92)["C20"] == "Unresolved"
+        assert export(100, 80, 72, 93)["C20"] == "Target missed"
+        assert export(1, 0, 0, 100)["C14"] == "Undefined"
+        assert export(3, 3, 2, 67)["C20"] == "Target missed"
+        assert export(99999, 99999, 84999, 85)["C20"] == "Target missed"
+        for args in [(1, 2, 1, 90), (1, 1, 2, 1), (0, 0, 0, 1), (10, 6, 1, 0),
+                     (10, 6, 1, 101), (10, 6, None, 50), (10, 5, 1, 2.5), (10, 5, 1, "=A1")]:
+            try:
+                export(*args)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError(f"Invalid workbook values succeeded: {args}")
         assert not session.mock_calls, session.mock_calls
-        print(json.dumps({"dify_sdk": version("dify-plugin"), "cases": 11, "example": incomplete}))
+        print(json.dumps({"dify_sdk": version("dify-plugin"), "assessment_cases": 11, "workbook_cases": 15, "example": incomplete}))
 
 
 if __name__ == "__main__":

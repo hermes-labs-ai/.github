@@ -1,1 +1,2 @@
 dify-plugin==0.11.1
+XlsxWriter==3.3.6

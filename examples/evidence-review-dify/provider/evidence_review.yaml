@@ -8,6 +8,7 @@ identity:
   icon: evidence-review.png
 tools:
   - tools/assess_coverage.yaml
+  - tools/coverage_workbook.yaml
 extra:
   python:
     source: provider/evidence_review.py

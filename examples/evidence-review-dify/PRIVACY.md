@@ -1,9 +1,13 @@
-# Evidence Review for Dify privacy statement
+The assessment tool reads three case counts and two evidence flags. The
+optional workbook tool reads three counts and a whole percentage target.
+It creates an editable XLSX in memory and returns it to your Dify instance.
+The file contains the supplied numbers and a hypothetical scenario. Neither
+tool accepts raw evaluation records or needs credentials.
 
-The tool reads three case counts and two evidence flags inside your Dify
-plugin runner. Hermes Labs collects, stores, logs, and transmits zero data
-through this plugin. The tool uses zero external services at runtime and
-returns the computed assessment to Dify.
+Hermes Labs collects, stores, logs and transmits no user data through this
+plugin. The tools call no external services. Two fixed reference links in
+the workbook open the marketplace and a synthetic browser exercise only
+when followed. Neither link includes input values.
 
-Dify handles workflow inputs, outputs, and run logs according to your
-deployment settings. Check those settings before mapping workflow data.
+Dify handles inputs, outputs, files and run history under your deployment
+settings. Review those settings and the workbook before sharing any copy.
