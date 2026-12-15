@@ -6,7 +6,7 @@
 
 **Does a 90% pass rate clear an 85% release threshold?** If 72 of 80 scored cases passed but the plan called for 100, the missing results could change the decision.
 
-[Try the example in a spreadsheet (XLSX)](https://github.com/hermes-labs-ai/.github/releases/download/evidence-review-dify-v0.2.0/coverage.xlsx) or [preview the worksheet (PDF)](https://github.com/hermes-labs-ai/.github/releases/download/evidence-review-dify-v0.2.0/coverage.pdf). Enter **13** in **New passes to try**. The scenario reaches 85%, but the decision stays unresolved until the missing cases are scored.
+[Try the example in a spreadsheet (XLSX)](https://github.com/hermes-labs-ai/.github/releases/download/evidence-review-dify-v0.2.0/coverage.xlsx) or [preview the worksheet (PDF)](https://github.com/hermes-labs-ai/.github/releases/download/evidence-review-dify-v0.2.0/coverage.pdf). Enter **13** in **New passes to try**. The scenario reaches 85%. The actual decision stays unresolved because the scenario adds no scores.
 
 Connect the read-only Evidence Review MCP server in [Kimi Code](#kimi-code-plugin), [Gemini CLI](#gemini-cli-extension), [Google Antigravity](plugins/evidence-review-antigravity/), [Qwen Code](#qwen-code-extension), [Claude Code](plugins/evidence-review/), [Kiro](#kiro-mcp-setup), [T3 Code](#t3-code-mcp-setup) or [OpenClaw](plugins/evidence-review-openclaw/). For other clients, see the [setup guide](https://hermes-labs.ai/agentic/hermes-evidence-review/README.md).
 
