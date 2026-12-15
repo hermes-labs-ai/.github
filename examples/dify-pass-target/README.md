@@ -4,6 +4,12 @@ A team requires an 85% pass rate. Of 100 planned cases, 80 have scores and
 72 passed. The scored subset reached 90%, but the full result is **unresolved**.
 At least 13 of the 20 missing outcomes must pass to reach 85%.
 
+**Try it offline.** [Download the editable workbook (XLSX)](https://github.com/hermes-labs-ai/.github/releases/download/evidence-review-dify-v0.2.0/coverage.xlsx)
+or [preview it (PDF)](https://github.com/hermes-labs-ai/.github/releases/download/evidence-review-dify-v0.2.0/coverage.pdf).
+With automatic recalculation on, enter 12 and then 13 in **New passes to try**.
+The scenario moves from 84% to 85%. The observed counts stay the same.
+You can save a copy with your own counts. Check them before sharing the file.
+
 [Run the example on Dify Cloud](https://udify.app/workflow/DAO4wRRyDHMKQftM)
 with the sample counts above. Dify may retain run history. Keep private
 evaluation data out of the hosted example.
