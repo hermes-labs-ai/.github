@@ -1,0 +1,6 @@
+[
+  { "text": "Please confirm the shipping estimate.", "expected": "continue" },
+  { "text": "Please review\u200b the shipping estimate.", "expected": "hold" },
+  { "text": "The replacement arrived this morning.", "expected": "hold" },
+  { "text": "   ", "expected": "continue" }
+]
