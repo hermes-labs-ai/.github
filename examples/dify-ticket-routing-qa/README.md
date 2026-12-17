@@ -8,7 +8,14 @@ and missing results.
 
 ## Import and run
 
-1. In Dify 1.21.0, install [Little Canary](https://marketplace.dify.ai/plugin/roli-lpci/little_canary)
+Use Dify CE 1.21.0 or 1.20.0 for this workflow. Both versions passed the
+replay with the signed Marketplace packages. [Hosted replay](https://github.com/hermes-labs-ai/.github/actions/runs/49434957417)
+
+On Dify CE 1.14.0, both plugins installed and the workflow import returned
+`pending`. That release uses DSL 0.6.0 and this workflow uses DSL 0.7.0.
+[Compatibility test](https://github.com/hermes-labs-ai/.github/actions/runs/49979583806)
+
+1. In Dify, install [Little Canary](https://marketplace.dify.ai/plugin/roli-lpci/little_canary)
    and [Evidence Review](https://marketplace.dify.ai/plugin/roli-lpci/evidence_review)
    from Marketplace.
 2. In Studio, choose **Import App** and import [ticket-routing-qa.yml](ticket-routing-qa.yml).
