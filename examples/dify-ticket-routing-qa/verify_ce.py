@@ -64,7 +64,12 @@ def main():
             "mode": "yaml-content", "yaml_content": dsl.decode("utf-8"),
         }))
         if imported.get("status") != "completed":
-            raise RuntimeError("The exact Dify DSL did not import cleanly.")
+            summary = {
+                "status": imported.get("status"),
+                "current_dsl_version": imported.get("current_dsl_version"),
+                "imported_dsl_version": imported.get("imported_dsl_version"),
+            }
+            raise RuntimeError(f"The exact Dify DSL did not import cleanly: {json.dumps(summary)}")
         app_id = UUID(imported["app_id"])
         deps = response_data(client.get(f"apps/imports/{app_id}/check-dependencies"))
         if deps["leaked_dependencies"]:
