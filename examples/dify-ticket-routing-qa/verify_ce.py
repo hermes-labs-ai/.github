@@ -30,6 +30,11 @@ REPORT_DETAILS = (
     "Assumes equally weighted pass/fail cases. Check the case list, failures and missing results "
     "before a release decision."
 )
+LEGACY_FEATURE_DEFAULTS = {
+    "file_upload": {},
+    "text_to_speech": {"enabled": False, "voice": "", "language": ""},
+    "sensitive_word_avoidance": {"enabled": False},
+}
 
 
 def loopback_origin(value):
@@ -96,9 +101,12 @@ def export_legacy_workflow(client, app_id, original):
         raise RuntimeError("Dify did not produce a native DSL 0.6.0 app export.")
     if exported["app"]["mode"] != "workflow":
         raise RuntimeError("Dify changed the app mode during export.")
-    for key in ("graph", "features", "environment_variables", "conversation_variables"):
+    for key in ("graph", "environment_variables", "conversation_variables"):
         if exported["workflow"][key] != source["workflow"][key]:
             raise RuntimeError(f"Dify changed workflow {key} during export.")
+    expected_features = LEGACY_FEATURE_DEFAULTS | source["workflow"]["features"]
+    if exported["workflow"]["features"] != expected_features:
+        raise RuntimeError("Dify changed features beyond its documented disabled defaults during export.")
     dependencies = {
         entry["value"]["marketplace_plugin_unique_identifier"]
         for entry in exported["dependencies"]
@@ -107,6 +115,27 @@ def export_legacy_workflow(client, app_id, original):
     if dependencies != set(PLUGINS.values()) or len(exported["dependencies"]) != len(PLUGINS):
         raise RuntimeError("The native export did not preserve both exact Marketplace dependencies.")
     return content
+
+
+def verify_coverage_error(client, native):
+    control = yaml.safe_load(native)
+    coverage, = [node for node in control["workflow"]["graph"]["nodes"] if node["id"] == "coverage"]
+    coverage["data"]["tool_parameters"]["expected_cases"] = {"type": "constant", "value": 0}
+    app_id, _ = import_workflow(client, yaml.safe_dump(control).encode("utf-8"))
+
+    def blocked_only(outputs):
+        return (set(outputs) == {"assessment_error"}
+                and isinstance(outputs["assessment_error"], str)
+                and bool(outputs["assessment_error"].strip()))
+
+    sample = [{"text": "Please route this routine request.", "expected": "continue"}]
+    run = run_workflow(
+        client, f"apps/{app_id}/workflows/draft/run",
+        {"cases_json": json.dumps(sample), "target": 50}, blocked_only,
+        expected_status=("succeeded", "partial-succeeded"), return_run=True,
+    )
+    return {"status": run["status"], "output_keys": sorted(run["outputs"]),
+            "total_tokens": run["total_tokens"]}
 
 
 def main():
@@ -138,7 +167,7 @@ def main():
             if native_id == app_id or native_runs != runs:
                 raise RuntimeError("The reimported native DSL did not reproduce the confirmed workflow.")
             round_trip = {"dsl_sha256": hashlib.sha256(native).hexdigest(), "import": native_import,
-                          "runs": native_runs}
+                          "runs": native_runs, "coverage_error_control": verify_coverage_error(client, native)}
 
     print(json.dumps({
         "dsl_sha256": hashlib.sha256(dsl).hexdigest(),

@@ -172,7 +172,8 @@ def run_workflow(client, path, inputs, expected, *, expected_status="succeeded",
                 assert files[0]["size"] > 0
                 return {"workbooks": 1}
             assert data["status"] in allowed_statuses, data
-            assert data["outputs"] == expected, data["outputs"]
+            outputs = data["outputs"]
+            assert (expected(outputs) if callable(expected) else outputs == expected), outputs
             assert data["total_tokens"] == 0, data
             if return_run:
                 return {key: data[key] for key in ("status", "outputs", "total_tokens")}
