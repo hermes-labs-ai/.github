@@ -111,7 +111,7 @@ jobs:
           MARKETPLACE_CANARY: ${{ inputs.marketplace_canary == true }}
         run: |
           if [ "$MARKETPLACE_TICKET_ROUTING_QA" = true ]; then
-            python -B examples/dify-ticket-routing-qa/verify_ce.py --url "$DIFY_HOST"
+            python -B examples/dify-ticket-routing-qa/verify_ce.py --url "$DIFY_HOST" --confirm-legacy-import
           elif [ "$MARKETPLACE_CANARY" = true ]; then
             python scripts/check_dify_studio.py --url "$DIFY_HOST" --marketplace \
               'roli-lpci/little_canary:0.1.0@60f8dc2d33b2f2f87be3c73f9c8c921ef53897ee72c7cb83cc92c68586657614'
