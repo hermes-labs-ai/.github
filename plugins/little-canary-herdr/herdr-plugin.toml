@@ -1,0 +1,14 @@
+id = "hermes-labs.little-canary"
+name = "Little Canary recorded replay"
+version = "0.1.0"
+min_herdr_version = "0.9.5"
+description = "Inspect two recorded Little Canary screening decisions in a Herdr popup."
+platforms = ["linux", "macos"]
+
+[[panes]]
+id = "replay"
+title = "Little Canary recorded replay"
+placement = "popup"
+width = "80%"
+height = "70%"
+command = ["python3", "-I", "replay.py"]

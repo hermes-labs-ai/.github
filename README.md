@@ -123,6 +123,7 @@ Check each project for its own contribution and release instructions.
 - Website: https://hermes-labs.ai
 - Open-source catalog: https://hermes-labs.ai/open-source
 - Research: https://hermes-labs.ai/research
+- [Run Little Canary's recorded screening replay in Herdr](plugins/little-canary-herdr/)
 
 ## MCP Registry
 
