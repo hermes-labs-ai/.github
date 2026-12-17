@@ -150,7 +150,7 @@ def create_workflow(client, provider, unique_identifier, tool, inputs, constants
     return f"{draft}/run"
 
 
-def run_workflow(client, path, inputs, expected, *, expected_status="succeeded"):
+def run_workflow(client, path, inputs, expected, *, expected_status="succeeded", return_run=False):
     with client.stream("POST", path, json={"inputs": inputs}) as response:
         response.raise_for_status()
         for line in response.iter_lines():
@@ -171,8 +171,11 @@ def run_workflow(client, path, inputs, expected, *, expected_status="succeeded")
                 assert files[0]["size"] > 0
                 return {"workbooks": 1}
             assert data["status"] == expected_status, data
-            assert data["outputs"] == expected, data["outputs"]
+            outputs = data["outputs"]
+            assert (expected(outputs) if callable(expected) else outputs == expected), outputs
             assert data["total_tokens"] == 0, data
+            if return_run:
+                return {key: data[key] for key in ("status", "outputs", "total_tokens")}
             return data["outputs"]
     raise AssertionError("Dify did not stream a workflow_finished event")
 

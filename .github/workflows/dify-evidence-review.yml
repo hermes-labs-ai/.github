@@ -12,7 +12,7 @@ on:
         type: boolean
         default: false
       marketplace_ticket_routing_qa:
-        description: Verify the batch ticket-routing workflow with both Marketplace packages
+        description: Verify ticket routing on Dify CE 1.14, 1.20, and 1.21 with both Marketplace packages
         type: boolean
         default: false
   pull_request:
@@ -33,15 +33,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - version: "1.20.0"
-            ref: aa5160211d1c337c09c07f6933fdb248e7fae6c9
-          - version: "1.21.0"
-            ref: 2f409bc90a333987e460be51f9a14b4953d8cb43
+        version: ${{ fromJSON(inputs.marketplace_ticket_routing_qa == true && '["1.14.0", "1.20.0", "1.21.0"]' || '["1.20.0", "1.21.0"]') }}
     env:
       MARKETPLACE: ${{ inputs.marketplace_canary == true || inputs.marketplace_evidence_review == true || inputs.marketplace_ticket_routing_qa == true }}
       MARKETPLACE_TICKET_ROUTING_QA: ${{ inputs.marketplace_ticket_routing_qa == true }}
-      DIFY_REF: ${{ matrix.ref }}
+      DIFY_REF: ${{ fromJSON('{"1.14.0":"6fafeec41502152ec3552d1851aaeb3c22db1f02","1.20.0":"aa5160211d1c337c09c07f6933fdb248e7fae6c9","1.21.0":"2f409bc90a333987e460be51f9a14b4953d8cb43"}')[matrix.version] }}
+      DIFY_CE_VERSION: ${{ matrix.version }}
       DIFY_HOST: http://127.0.0.1:15001
     steps:
       - name: Require a single install source
@@ -112,7 +109,11 @@ jobs:
           MARKETPLACE_CANARY: ${{ inputs.marketplace_canary == true }}
         run: |
           if [ "$MARKETPLACE_TICKET_ROUTING_QA" = true ]; then
-            python -B examples/dify-ticket-routing-qa/verify_ce.py --url "$DIFY_HOST"
+            verify_args=(--url "$DIFY_HOST")
+            if [ "$DIFY_CE_VERSION" = 1.14.0 ]; then
+              verify_args+=(--confirm-legacy-import)
+            fi
+            python -B examples/dify-ticket-routing-qa/verify_ce.py "${verify_args[@]}"
           elif [ "$MARKETPLACE_CANARY" = true ]; then
             python scripts/check_dify_studio.py --url "$DIFY_HOST" --marketplace \
               'roli-lpci/little_canary:0.1.0@60f8dc2d33b2f2f87be3c73f9c8c921ef53897ee72c7cb83cc92c68586657614'
