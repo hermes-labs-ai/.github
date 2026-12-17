@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="2" failures="0" errors="0" skipped="1">
+  <testsuite name="Hermes Rubric policy" tests="2" failures="0" errors="0" skipped="1">
+    <testcase classname="Hermes Rubric policy" name="candidate">
+      <system-out>assessment_sha256=fb05ecf6b8bed7c7e3f2348357502d0a4753ed402bdb8cff513f1edb32ecd690</system-out>
+    </testcase>
+    <testcase classname="Hermes Rubric policy" name="fallback">
+      <skipped message="Assessment held because source coverage was partial.">Assessment held because source coverage was partial.</skipped>
+      <system-out>assessment_sha256=2271d6b130e71515b32046f87d5765209f56e898b1dfdf3721403fc1a98b362e</system-out>
+    </testcase>
+  </testsuite>
+</testsuites>
