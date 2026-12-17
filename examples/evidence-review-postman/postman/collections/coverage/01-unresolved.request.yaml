@@ -1,0 +1,20 @@
+$kind: mcp-request
+name: Check evaluation pass-rate bounds
+transport: sse
+url: https://hermes-labs.ai/api/mcp
+auth:
+  type: noauth
+message: |-
+  {
+    "method": "tools/call",
+    "params": {
+      "name": "assess_evidence_coverage",
+      "arguments": {
+        "expected_cases": 100,
+        "observed_cases": 80,
+        "observed_passes": 72,
+        "independent_source_available": true,
+        "failures_inspected": false
+      }
+    }
+  }

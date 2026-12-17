@@ -4,6 +4,8 @@ Run one saved MCP request to check how missing cases could affect the pass
 rate of an AI evaluation. The read-only Evidence Review tool receives only
 aggregate case counts and evidence flags.
 
+[Try two ways to settle the same 85% target](../evaluation-threshold/).
+
 Install the [Postman CLI](https://learning.postman.com/docs/postman-cli/postman-cli-installation/).
 This example was tested with 1.99.0 and needs no Postman sign-in or API key.
 Run the collection from the repository root.

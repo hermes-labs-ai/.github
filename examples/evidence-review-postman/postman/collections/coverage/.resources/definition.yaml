@@ -1,0 +1,6 @@
+$kind: collection
+name: Can this evaluation reach 85%?
+description: |-
+  Start with the unresolved run. Two possible follow-ups recover 15 missing outcomes from the same 100-case plan. Compare the minimum and maximum pass rates to an inclusive 85% target. Only the aggregates and two evidence flags reach the public Hermes Labs Evidence Review MCP server. Use one equally weighted outcome per case. Never count retries as extra cases.
+
+  [Method](https://hermes-labs.ai/agentic/hermes-evidence-review/README.md#first-useful-check)
