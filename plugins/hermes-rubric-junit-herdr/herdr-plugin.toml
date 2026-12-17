@@ -1,0 +1,14 @@
+id = "hermes-labs.rubric-junit"
+name = "Hermes Rubric JUnit policy replay"
+version = "0.1.0"
+min_herdr_version = "0.9.5"
+description = "Inspect a recorded policy hold and its JUnit report in an offline Herdr popup."
+platforms = ["linux", "macos"]
+
+[[panes]]
+id = "replay"
+title = "Hermes Rubric JUnit policy replay"
+placement = "popup"
+width = "80%"
+height = "70%"
+command = ["python3", "-I", "replay.py"]
