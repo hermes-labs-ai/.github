@@ -1,6 +1,6 @@
 # Hermes Labs
 
-[Organization profile](profile/README.md) · [Shared GitHub defaults](#shared-defaults) · [Research](https://hermes-labs.ai/research)
+[Organization profile](profile/README.md) · [Shared GitHub defaults](#shared-defaults) · [Research](https://hermes-labs.ai/research) · [Herdr replays](#herdr-replays)
 
 ## Evidence Review
 
@@ -30,6 +30,11 @@ With equal weights, at least **13 of the 20** unscored cases must pass to reach 
 - [Check a Hermes Labs brief in n8n](examples/evidence-review-n8n/) or [identify who can supply missing details in Activepieces](examples/evidence-review-activepieces/).
 - [Check incident readiness in Node-RED](examples/evidence-review-node-red/) or [check evaluation coverage in Make](examples/evidence-review-make/).
 - [Run the evaluation coverage request with the Postman CLI](examples/evidence-review-postman/) or [check an evaluation release target in Windmill](examples/evidence-review-windmill/).
+
+## Herdr replays
+
+- [Hermes Rubric JUnit policy replay](plugins/hermes-rubric-junit-herdr/) shows why a policy check can hold on partial coverage while the JUnit reporter succeeds.
+- [Little Canary recorded replay](plugins/little-canary-herdr/) shows two saved screening decisions and the replay verification status.
 
 ## Gemini CLI extension
 
@@ -123,7 +128,6 @@ Check each project for its own contribution and release instructions.
 - Website: https://hermes-labs.ai
 - Open-source catalog: https://hermes-labs.ai/open-source
 - Research: https://hermes-labs.ai/research
-- [Run Little Canary's recorded screening replay in Herdr](plugins/little-canary-herdr/)
 
 ## MCP Registry
 
