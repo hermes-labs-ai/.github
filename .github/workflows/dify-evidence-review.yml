@@ -1,4 +1,4 @@
-name: Verify Evidence Review on Dify
+name: Verify ticket routing on Dify 1.14.0
 
 on:
   workflow_dispatch:
@@ -28,16 +28,15 @@ permissions:
 
 jobs:
   studio:
+    if: github.event_name == 'workflow_dispatch' && inputs.marketplace_ticket_routing_qa == true
     runs-on: ubuntu-latest
     timeout-minutes: 14
     strategy:
       fail-fast: false
       matrix:
         include:
-          - version: "1.20.0"
-            ref: aa5160211d1c337c09c07f6933fdb248e7fae6c9
-          - version: "1.21.0"
-            ref: 2f409bc90a333987e460be51f9a14b4953d8cb43
+          - version: "1.14.0"
+            ref: 6fafeec41502152ec3552d1851aaeb3c22db1f02
     env:
       MARKETPLACE: ${{ inputs.marketplace_canary == true || inputs.marketplace_evidence_review == true || inputs.marketplace_ticket_routing_qa == true }}
       MARKETPLACE_TICKET_ROUTING_QA: ${{ inputs.marketplace_ticket_routing_qa == true }}
