@@ -12,6 +12,8 @@ The workflow needs no credentials, API key, or AI model.
 When clicking 'Execute workflow' → Set readiness flags → Check brief readiness (MCP Client) → Summarize missing details
 ```
 
+[Route an unresolved evaluation target to a local review card](../evaluation-threshold/).
+
 ## Import and run
 
 1. Download [`evidence-review-brief-check.json`](https://raw.githubusercontent.com/hermes-labs-ai/.github/main/examples/evidence-review-n8n/evidence-review-brief-check.json).
