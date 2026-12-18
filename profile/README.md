@@ -2,7 +2,7 @@
 
 <h1>Hermes Labs</h1>
 
-Hermes Labs is an agentic infrastructure company building the reliability layer for autonomous systems.
+Hermes Labs is an independent AI research and agentic infrastructure company building the reliability layer for autonomous systems.
 
 **Make agent behavior easier to inspect, test, control, and explain.**
 
@@ -142,4 +142,4 @@ Public does not automatically mean flagship or production-ready. Browse the [ful
 
 Support the public work — [GitHub Sponsors](https://github.com/sponsors/hermes-labs-ai) helps fund Hermes Labs’ open-source tools, evaluations, upstream fixes, migrations, and maintenance.
 
-*Hermes Labs was founded by Roli Bosch ([Rolando Bosch](https://www.linkedin.com/in/rolibosch/) in professional and academic work). [roli@hermes-labs.ai](mailto:roli@hermes-labs.ai) · [hermes-labs.ai](https://hermes-labs.ai)*
+*[Rolando Bosch](https://www.linkedin.com/in/rolibosch/) founded Hermes Labs in 2026. We’re based in Miami, Florida. [roli@hermes-labs.ai](mailto:roli@hermes-labs.ai) · [hermes-labs.ai](https://hermes-labs.ai)*
