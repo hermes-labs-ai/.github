@@ -98,7 +98,7 @@ The last row is a hypothetical failure. These rows measure routing.
 If your contract requires a successful tool result on every ticket,
 a confirmed tool error counts as a failure even when the workflow held it.
 
-Tickets held for review still need a reviewer's time. [Compare two arrival schedules in your browser](https://molab.marimo.io/github/hermes-labs-ai/research-replay-labs/blob/main/examples/review-queue/review_queue.py/wasm) and see how 20 flagged tickets can leave 15 waiting on Friday despite 25 weekly review slots. The exercise uses fictional counts and does not model tool errors.
+Tickets held for review still need a reviewer's time. [Compare two arrival schedules in your browser](https://molab.marimo.io/github/hermes-labs-ai/research-playground/blob/main/examples/review-queue/review_queue.py/wasm) and see how 20 flagged tickets can leave 15 waiting on Friday despite 25 weekly review slots. The exercise uses fictional counts and does not model tool errors.
 
 ## When missing results could change a release decision
 
