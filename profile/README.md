@@ -27,12 +27,14 @@ Hermes Labs provides engineering services to diagnose these failures and harden 
 
 ## What we do
 
-We build reliability infrastructure for agents and LLM applications whose behavior must remain dependable, inspectable, and reconstructable under real use.
+**A scan passes, but the agent calls the wrong tool.** In our example, a customer asks for an itemized bill and the agent looks up their name. The tool catalog passes LintLang’s static checks. [Check the recorded calls against the two tasks](https://lintlang.ai/docs/concepts#check-tool-choice-after-a-clean-scan) with a free offline script.
 
-- **Diagnose.** We review prompts, tools, scaffolds, configurations, memory, retrieval, and traces; run controlled adversarial probes; and deliver prioritized findings with reproducible failure cases and concrete fixes.
-- **Harden.** We design and integrate runtime controls, anti-fabrication safeguards, context-integrity protections, policy gates, and offline-verifiable evidence inside the stack you already operate.
+**Seeing this in your workflow?** [Ask about a paid diagnosis](https://hermes-labs.ai/?lead_origin=lintlang-diagnosis#written-brief). Describe what you expected, what happened and what it blocked. Keep prompts, logs and customer data private.
 
-[Send a written brief →](https://hermes-labs.ai/#written-brief)
+- **Diagnosis.** We investigate one failure across instructions, tools, retrieval or memory. You get a written account of what we could reproduce, what the evidence supports and which fix or further check we recommend.
+- **Engineering.** If you want us to implement the fix, we agree on the change and a regression test that would catch the failure again.
+
+[Send a brief for another workflow](https://hermes-labs.ai/#written-brief). On either form, select the quote option to request a price and estimated delivery date.
 
 **Can you clear an 85% release threshold?** Of 100 planned tests, 72 passed and 20 remain unscored. [Try the Dify example](https://github.com/hermes-labs-ai/.github/tree/main/examples/dify-pass-target) to see why a 90% pass rate on scored tests leaves the decision open.
 
