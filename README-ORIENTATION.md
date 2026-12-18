@@ -15,7 +15,7 @@ Use a centered opening block with this semantic order:
    product-specific wording. Add equivalent attribution if absent.
 5. The canonical company sentence:
 
-   > Hermes Labs is an agentic infrastructure company building the reliability layer for autonomous systems.
+   > Hermes Labs is an independent AI research and agentic infrastructure company building the reliability layer for autonomous systems.
 
 6. Relevant existing badges.
 7. Close the centered block. Keep technical documentation normally left-aligned.
