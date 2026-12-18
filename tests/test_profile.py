@@ -18,13 +18,16 @@ class ProfileTruthTests(unittest.TestCase):
 
     def test_tool_choice_and_general_inquiries_keep_distinct_destinations(self) -> None:
         services = self.profile.split("## What we do\n", 1)[1].split("\n## ", 1)[0]
-        for url in (
-            "https://lintlang.ai/docs/concepts#check-tool-choice-after-a-clean-scan",
-            "https://hermes-labs.ai/?lead_origin=lintlang-diagnosis#written-brief",
-            "https://hermes-labs.ai/#written-brief",
-        ):
-            with self.subTest(url=url):
-                self.assertIn(f"]({url})", services)
+        links = {
+            "Check the recorded calls against the two tasks": (
+                "https://lintlang.ai/docs/concepts#check-tool-choice-after-a-clean-scan"
+            ),
+            "Ask about a paid diagnosis": "https://hermes-labs.ai/?lead_origin=lintlang-diagnosis#written-brief",
+            "Send a brief for another workflow": "https://hermes-labs.ai/#written-brief",
+        }
+        for label, url in links.items():
+            with self.subTest(label=label):
+                self.assertIn(f"[{label}]({url})", services)
 
     def test_hidden_doi_does_not_replace_visible_link(self) -> None:
         changed = self.profile.replace(
