@@ -1,12 +1,27 @@
 """Keep the Herdr replay an explicitly opened local pane."""
 
 from pathlib import Path
+import runpy
 import tomllib
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "plugins" / "little-canary-herdr" / "herdr-plugin.toml"
-PACKAGE_METADATA = {"id", "name", "version", "min_herdr_version", "description", "platforms"}
+PACKAGE_METADATA = {
+    "id",
+    "name",
+    "version",
+    "min_herdr_version",
+    "description",
+    "platforms",
+}
+
+
+def load_tests(loader, tests, pattern):
+    """Include the standalone popup suite in repository test discovery."""
+    suite = runpy.run_path(str(MANIFEST.with_name("test_replay.py")))
+    tests.addTests(loader.loadTestsFromTestCase(suite["ReplayTest"]))
+    return tests
 
 
 class LittleCanaryHerdrManifestTest(unittest.TestCase):
@@ -19,4 +34,4 @@ class LittleCanaryHerdrManifestTest(unittest.TestCase):
         self.assertEqual(len(manifest["panes"]), 1)
         pane = manifest["panes"][0]
         self.assertEqual((pane["id"], pane["placement"]), ("replay", "popup"))
-        self.assertEqual(pane["command"][:2], ["python3", "-I"])
+        self.assertEqual(pane["command"], ["python3", "-I", "replay.py"])
