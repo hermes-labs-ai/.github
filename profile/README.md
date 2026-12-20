@@ -13,7 +13,7 @@ Maintainers merged our fixes for lost system prompts in [Microsoft Semantic Kern
 
 </div>
 
-**[Browse the open-source catalog](https://hermes-labs.ai/open-source)** · **[Try LintLang](https://hermes-labs.ai/lintlang)** · **[See contributions & integrations](https://hermes-labs.ai/open-source/contributions)** · **[Get help with a production failure](https://hermes-labs.ai/services)**
+[Check an agent’s instructions](https://hermes-labs.ai/lintlang) with LintLang. [Edit a tool description and rescan it](https://lintlang.ai/playground) or [replay Little Canary’s input checks](https://hermes-labs.ai/little-canary#little-canary-offline-replay). **[Explore our engineering](https://hermes-labs.ai/engineering)** · **[Browse the open-source catalog](https://hermes-labs.ai/open-source)** · **[Get help with a production failure](https://hermes-labs.ai/services)**
 
 Can two runs get the same score and fail on different cases? [Compare two synthetic runs in Research Playground](https://hermes-labs.ai/research/playground).
 
