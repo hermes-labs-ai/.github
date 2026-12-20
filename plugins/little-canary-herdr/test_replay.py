@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 
 RUNNER = Path(__file__).with_name("replay.py")
-VERSION = "little-canary 0.5.2"
+VERSION = "little-canary 0.6.0"
 
 
 class ReplayTest(unittest.TestCase):
@@ -74,7 +74,12 @@ class ReplayTest(unittest.TestCase):
         self.assertEqual(result.stderr, "")
 
     def test_only_displays_curated_recorded_decisions(self):
-        self.install_cli(json.dumps(self.receipt))
+        for banner in (VERSION, "little-canary 0.5.2"):
+            with self.subTest(banner=banner):
+                self.install_cli(json.dumps(self.receipt), version=banner)
+                self.assert_replay()
+
+    def assert_replay(self):
         result = self.run_popup()
         self.assertEqual(result.returncode, 0)
         self.assertEqual(result.stderr, "")
@@ -87,7 +92,9 @@ class ReplayTest(unittest.TestCase):
         )
 
     def test_missing_cli(self):
-        self.assert_failure("Install Little Canary 0.5.2 on the Herdr server's PATH.")
+        self.assert_failure(
+            "Install Little Canary 0.6.0 or 0.5.2 on the Herdr server's PATH."
+        )
 
     def test_unlaunchable_cli(self):
         cli = self.bin / "little-canary"
@@ -98,8 +105,24 @@ class ReplayTest(unittest.TestCase):
         )
 
     def test_wrong_cli_version(self):
-        self.install_cli(json.dumps(self.receipt), version="little-canary 0.5.2+other")
-        self.assert_failure("Use Little Canary 0.5.2 on the Herdr server's PATH.")
+        for version in (
+            "0.5.1",
+            "0.5.2+other",
+            "0.5.3",
+            "0.6.0rc1",
+            "0.6.0+other",
+            "0.6.1",
+            "0.6.0\nother",
+            "0.6.0\n",
+            "0.6.0 ",
+        ):
+            with self.subTest(version=version):
+                self.install_cli(
+                    json.dumps(self.receipt), version=f"little-canary {version}"
+                )
+                self.assert_failure(
+                    "Use Little Canary 0.6.0 or 0.5.2 on the Herdr server's PATH."
+                )
 
     def test_failing_version_check(self):
         self.install_cli(version_exit=5)
@@ -117,7 +140,11 @@ class ReplayTest(unittest.TestCase):
         for output in (
             "not JSON: private response",
             "[]",
+            json.dumps({**self.receipt, "run_kind": "LIVE"}),
             json.dumps({**self.receipt, "model_call": True}),
+            json.dumps({**self.receipt, "degraded": True}),
+            json.dumps({**self.receipt, "canary_exercised_this_run": True}),
+            json.dumps({**self.receipt, "egress": "external"}),
             json.dumps({**self.receipt, "exit_code": False}),
             json.dumps({**self.receipt, "cases": [self.receipt["cases"][0]] * 2}),
             json.dumps(

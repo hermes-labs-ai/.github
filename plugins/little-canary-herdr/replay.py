@@ -9,7 +9,13 @@ from contextlib import suppress
 from pathlib import Path
 from select import select
 
-VERSION = "0.5.2"
+VERSIONS = ("0.6.0", "0.5.2")
+REQUIREMENT = "Little Canary " + " or ".join(VERSIONS)
+BANNERS = {
+    f"little-canary {version}".encode() + ending
+    for version in VERSIONS
+    for ending in (b"", b"\n", b"\r\n")
+}
 CASE_LABELS = {"clean": "Clean example", "c1-05": "Screened example"}
 
 
@@ -69,7 +75,7 @@ def show_replay():
     )
     cli = shutil.which("little-canary", path=path)
     if cli is None:
-        raise ValueError(f"Install Little Canary {VERSION} on the Herdr server's PATH.")
+        raise ValueError(f"Install {REQUIREMENT} on the Herdr server's PATH.")
 
     try:
         version = run_cli([cli, "--version"], path)
@@ -77,8 +83,8 @@ def show_replay():
         raise ValueError(
             "Little Canary version check failed. Check your CLI installation."
         ) from error
-    if version.strip() != f"little-canary {VERSION}".encode():
-        raise ValueError(f"Use Little Canary {VERSION} on the Herdr server's PATH.")
+    if version not in BANNERS:
+        raise ValueError(f"Use {REQUIREMENT} on the Herdr server's PATH.")
 
     try:
         output = run_cli([cli, "demo", "--replay", "--json"], path)

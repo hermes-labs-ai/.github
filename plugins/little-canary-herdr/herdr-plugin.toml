@@ -1,6 +1,6 @@
 id = "hermes-labs.little-canary"
 name = "Little Canary recorded replay"
-version = "0.1.0"
+version = "0.1.1"
 min_herdr_version = "0.9.5"
 description = "Inspect two recorded Little Canary screening decisions in a Herdr popup."
 platforms = ["linux", "macos"]
