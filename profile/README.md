@@ -2,7 +2,7 @@
 
 <h1>Hermes Labs</h1>
 
-Hermes Labs is an independent AI research and agentic infrastructure company building the reliability layer for autonomous systems.
+Hermes Labs builds reliability infrastructure for AI agents and publishes open-source tools and research. We’re a [GitHub Technology Partner](https://hermes-labs.ai/about#infrastructure).
 
 **Make agent behavior easier to inspect, test, control, and explain.**
 
