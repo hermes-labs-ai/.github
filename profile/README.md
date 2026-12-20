@@ -4,7 +4,7 @@
 
 Hermes Labs builds reliability infrastructure for AI agents and publishes open-source tools and research. We’re a [GitHub Technology Partner](https://hermes-labs.ai/about#infrastructure).
 
-**Make agent behavior easier to inspect, test, control, and explain.**
+Maintainers merged our fixes for lost system prompts in [Microsoft Semantic Kernel](https://github.com/microsoft/semantic-kernel/pull/13610), Claude tool binding in [LangChain](https://github.com/langchain-ai/langchain/pull/35544) and empty evaluation sets in [DSPy](https://github.com/stanfordnlp/dspy/pull/9978).
 
 [![Site](https://img.shields.io/badge/hermes--labs.ai-visit-4F46E5)](https://hermes-labs.ai)
 [![Research](https://img.shields.io/badge/research-six%20papers-1682D4)](https://hermes-labs.ai/research)
