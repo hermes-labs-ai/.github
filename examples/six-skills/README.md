@@ -1,28 +1,48 @@
 # Six Hermes Labs skills in a new Codex project
 
-Install the six Agent Skill Exchange entries together, verify the ten files and try each workflow on public or synthetic inputs. The installer uses the manifest names in [exchange.json](exchange.json) so that the catalog's URL slugs work as local selectors.
+**Can Codex find all six?** Verify ten files, [see removal stop on an edited lockfile](#remove) and [try the 85% release check](#first-use) with Evidence Review.
 
 ## Install
 
-Keep [install-exchange.py](install-exchange.py) and [exchange.json](exchange.json) together. Use Python 3.10 or newer, Node.js 22.20 or newer with npm, and Git. Run from this folder with a new destination name.
+Use Python 3.10+, Node.js 22.20+ with npm, Git and network access. Start in `examples/six-skills` with a new project name.
+
+<details>
+<summary>Get a local copy with Git</summary>
 
 ```sh
-python3 -I install-exchange.py my-skills --check-codex
+git clone --depth 1 https://github.com/hermes-labs-ai/.github.git hermes-guide
+cd hermes-guide/examples/six-skills
 ```
 
-The optional discovery check uses macOS `sandbox-exec` and Codex CLI 0.179.0. Omit `--check-codex` for installation alone. The installer fetches Skills 1.5.7 from npm and the current Exchange repository from GitHub in a temporary home. It checks the lockfile and compares all ten SHA-256 digests with the [December 25, 2026 catalog](https://github.com/agentskillexchange/skills/tree/55d94309fbbef529dfce49b25458146278470f42/skills). A changed file, unexpected lockfile or existing destination stops installation. Review the files before using them.
+</details>
 
-Expect `Verified 10 files across 6 skills`. With the optional check, expect `Offline Codex discovery confirmed for 6 skills`. This checks the names and project paths in Codex with networking disabled. It makes no model call. The installed instructions are under `my-skills/.agents/skills/` alongside the project lockfile `my-skills/skills-lock.json`.
+Use `--check-codex` on macOS with `sandbox-exec` and Codex CLI (tested with 0.179.0). Omit it for installation alone.
+
+```sh
+python3 -I install-exchange.py \
+  my-skills --check-codex
+```
+
+- `Offline Codex discovery confirmed for 6 skills` (optional) means Codex listed the names and paths in a temporary project with networking disabled. No skill ran and no model was called.
+- `Verified 10 files across 6 skills` means the lockfile matched and all ten file hashes agreed with the [December 25, 2026 catalog](https://github.com/agentskillexchange/skills/tree/55d94309fbbef529dfce49b25458146278470f42/skills).
+
+The [installer](install-exchange.py) fetches Skills 1.5.7 from npm and the current Agent Skill Exchange repository from GitHub in a temporary home. Keep [exchange.json](exchange.json) beside the script. It maps catalog slugs to manifest names and supplies the expected SHA-256 hashes. A changed file, unexpected lockfile or existing destination stops installation. Review `my-skills/.agents/skills/` and `my-skills/skills-lock.json` before use.
 
 For just Evidence Review, use a separate directory.
 
 ```sh
-python3 -I install-exchange.py coverage-demo --only hermes-evidence-review --check-codex
+python3 -I install-exchange.py \
+  coverage-demo --check-codex \
+  --only hermes-evidence-review
 ```
 
 ## First use
 
-For a local calculation, read the Evidence Review instructions in `my-skills/.agents/skills/hermes-labs-evidence-review/SKILL.md`. Suppose you planned 100 equally weighted pass/fail cases, scored 80 and passed 72. Coverage is 80%. The 20 missing outcomes allow a full-set pass rate of 72–92%. At least 13 of those 20 must pass to reach 85%. To try it interactively, open Codex in the project, type `$`, select **Hermes Labs Evidence Review** and ask for the same calculation without MCP.
+Open `my-skills` or `coverage-demo` in Codex, type `$` and select **Hermes Labs Evidence Review**. You can also work through the calculation by reading `.agents/skills/hermes-labs-evidence-review/SKILL.md` in that project.
+
+> We planned 100 equally weighted pass/fail cases, scored 80 and passed 72. Without MCP, calculate coverage and the possible pass rate across all 100 cases. How many more passes would we need to reach 85%?
+
+Coverage is **80%**. The 20 missing outcomes allow a full-set pass rate of **72–92%**. At least **13 of the 20** must pass to reach 85%. The release decision stays open.
 
 For the other five examples, install [uv](https://docs.astral.sh/uv/) and curl. Run the following from this folder. The command obtains the Python JSON Schema validator from PyPI. [examples.py](examples.py) uses a temporary directory, checks the hashes of public fixtures, the JUnit exporter and the receipt schema from GitHub, and runs the pinned tools via `uvx`. The search sends the public query “evaluation of language models” to arXiv with a two-result limit and a 12-second deadline.
 
@@ -42,13 +62,26 @@ The examples exercise the tools directly. The recorded Canary replay and frozen 
 
 ## Remove
 
-Close any session using the project. Run the command for the installation you created.
+**Will removal keep my edits?** Run the offline tests from `examples/six-skills` with just Python 3.10+. One test edits a disposable project's lockfile, requests removal and checks that the edited file and skill remain.
+
+```sh
+python3 -I test_installer.py -v
+```
+
+Look for `test_refuses_edited_lockfile` and `ok`. In an actual project the same edit stops removal with `Stopped: Unexpected or modified skills-lock.json`.
+
+Close any session using the project and run only the command for your installation.
+
+**All six skills**
 
 ```sh
 python3 -I install-exchange.py my-skills --remove
+```
+
+**Evidence Review alone**
+
+```sh
 python3 -I install-exchange.py coverage-demo --only hermes-evidence-review --remove
 ```
 
 Removal checks the complete lockfile and every installed file first. It stops on edits, extra skill files or links. It removes the verified files and empty skill directories, leaving the project and unrelated files in place. If verification stops, inspect the changes before removing anything manually.
-
-Run the offline installer tests with `python3 -I test_installer.py`.
