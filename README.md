@@ -10,6 +10,8 @@
 
 **Make a workbook from your own counts.** [Import the Dify workflow](examples/dify-pass-target/#export-a-workbook) to generate an editable spreadsheet. The reviewer can check the math and save a revised copy without a Dify account.
 
+**Using Codex?** [Check the 85% target without MCP](examples/six-skills/). Try one skill or install all six.
+
 Connect the read-only Evidence Review MCP server in [Kimi Code](#kimi-code-plugin), [Gemini CLI](#gemini-cli-extension), [Google Antigravity](plugins/evidence-review-antigravity/), [Qwen Code](#qwen-code-extension), [Claude Code](plugins/evidence-review/), [Kiro](#kiro-mcp-setup), [T3 Code](#t3-code-mcp-setup) or [OpenClaw](plugins/evidence-review-openclaw/). For other clients, see the [setup guide](https://hermes-labs.ai/agentic/hermes-evidence-review/README.md).
 
 ### Verify the connection
