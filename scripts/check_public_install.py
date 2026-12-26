@@ -24,6 +24,12 @@ CLIENTS = {
         "cli-entry.js",
     ),
 }
+# These remote-only extensions need no local commands, hooks, policies or context.
+COMMON_CONTENT = ("hooks", "commands", "skills", "agents", "policies")
+CLIENT_CONTENT = {
+    "gemini": ("GEMINI.md",),
+    "qwen": ("QWEN.md", "AGENTS.md", "workflows", "plugin.json"),
+}
 
 
 def connected(output: str) -> bool:
@@ -32,6 +38,28 @@ def connected(output: str) -> bool:
         r"https://hermes-labs\.ai/api/mcp \(http\) - Connected"
     )
     return any(status.fullmatch(line.strip()) for line in output.splitlines())
+
+
+def check_content(client: str, published: Path, root: Path) -> str:
+    """Require the reviewed manifest and nothing else the client loads. Return the installed source.
+
+    Both clients install the latest GitHub release if there is one, so unrelated files can differ from main.
+    """
+    record = json.loads((root / f".{client}-extension-install.json").read_text())
+    if record["type"] == "github-release" and record.get("releaseTag"):
+        source = f"github-release {record['releaseTag']}"
+    elif record["type"] == "git":
+        source = "git"
+    else:
+        raise ValueError(f"Unexpected {client} install source or missing release tag")
+    manifest = f"{client}-extension.json"
+    installed = root / manifest
+    if not installed.is_file() or installed.read_bytes() != (published / manifest).read_bytes():
+        raise ValueError(f"{manifest} installed from {source} differs from public main")
+    for path in COMMON_CONTENT + CLIENT_CONTENT[client]:
+        if (root / path).exists():
+            raise ValueError(f"Unexpected {path} installed from {source}")
+    return source
 
 
 def verify(client: str, published: Path, home: Path) -> None:
@@ -59,13 +87,9 @@ def verify(client: str, published: Path, home: Path) -> None:
     print(client, run("--version").strip(), flush=True)
     run("extensions", "install", REPO, "--consent")
     root = home / f".{client}" / "extensions" / manifest["name"]
-    tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=published)
-    files = tracked.decode().rstrip("\0").split("\0")
-    for path in files:
-        if (published / path).read_bytes() != (root / path).read_bytes():
-            raise ValueError(f"Installed file differs from public main: {path}")
+    source = check_content(client, published, root)
     rev = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=published, text=True)
-    print(f"Matched {len(files)} files at {rev.strip()} for {manifest['version']}", flush=True)
+    print(f"Manifest {manifest['version']} from {source} matches main at {rev.strip()}", flush=True)
     servers = run("mcp", "list")
     print(servers)
     if not connected(servers):
