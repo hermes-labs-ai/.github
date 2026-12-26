@@ -6,16 +6,13 @@ Hermes Labs builds reliability infrastructure for AI agents and publishes open-s
 
 Maintainers merged our fixes for lost system prompts in [Microsoft Semantic Kernel](https://github.com/microsoft/semantic-kernel/pull/13610), Claude tool binding in [LangChain](https://github.com/langchain-ai/langchain/pull/35544) and empty evaluation sets in [DSPy](https://github.com/stanfordnlp/dspy/pull/9978).
 
-[![Site](https://img.shields.io/badge/hermes--labs.ai-visit-4F46E5)](https://hermes-labs.ai)
-[![Research](https://img.shields.io/badge/research-six%20papers-1682D4)](https://hermes-labs.ai/research)
-[![Open source](https://img.shields.io/badge/open%20source-catalog-0F766E)](https://hermes-labs.ai/open-source)
-[![Writing](https://img.shields.io/badge/writing-Substack-FF6719?logo=substack&logoColor=white)](https://hermeslabs.substack.com)
+**[Compare two synthetic runs](https://hermes-labs.ai/research/playground)**
+
+Choose **Flip two**. Both runs score 50% on four questions. Which answer got worse?
 
 </div>
 
 [Check an agent’s instructions](https://hermes-labs.ai/lintlang) with LintLang. [Edit a tool description and rescan it](https://lintlang.ai/playground) or [replay Little Canary’s input checks](https://hermes-labs.ai/little-canary#little-canary-offline-replay). **[Explore our engineering](https://hermes-labs.ai/engineering)** · **[Browse the open-source catalog](https://hermes-labs.ai/open-source)** · **[Get help with a production failure](https://hermes-labs.ai/services)**
-
-Can two runs get the same score and fail on different cases? [Compare two synthetic runs in Research Playground](https://hermes-labs.ai/research/playground).
 
 Agent systems can pass conventional evaluations and still fail silently in production. Instructions get dropped. Tools report success they did not achieve. Retrieved context changes meaning. Memory drifts. Policies weaken across long workflows. Evidence no longer explains why an action happened.
 
@@ -26,6 +23,11 @@ Hermes Labs provides engineering services to diagnose these failures and harden 
 ---
 
 ## What we do
+
+[![Site](https://img.shields.io/badge/hermes--labs.ai-visit-4F46E5)](https://hermes-labs.ai)
+[![Research](https://img.shields.io/badge/research-six%20papers-1682D4)](https://hermes-labs.ai/research)
+[![Open source](https://img.shields.io/badge/open%20source-catalog-0F766E)](https://hermes-labs.ai/open-source)
+[![Writing](https://img.shields.io/badge/writing-Substack-FF6719?logo=substack&logoColor=white)](https://hermeslabs.substack.com)
 
 **A scan passes, but the agent calls the wrong tool.** In our example, a customer asks for an itemized bill and the agent looks up their name. The tool catalog passes LintLang’s static checks. [Check the recorded calls against the two tasks](https://lintlang.ai/docs/concepts#check-tool-choice-after-a-clean-scan) with a free offline script.
 
