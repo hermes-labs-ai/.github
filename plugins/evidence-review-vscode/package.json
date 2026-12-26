@@ -1,8 +1,8 @@
 {
   "name": "evidence-review",
   "displayName": "Hermes Labs Evidence Review",
-  "description": "Check how many evaluation cases were scored and how missing results change the possible pass rate with four read-only MCP tools.",
-  "version": "1.2.0",
+  "description": "Check evaluation coverage from your counts of planned, scored and passed cases. See how many are missing and the pass-rate bounds through a read-only MCP server.",
+  "version": "1.2.1",
   "publisher": "hermes-labs-ai",
   "license": "MIT",
   "icon": "evidence-review.png",
