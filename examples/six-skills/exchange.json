@@ -1,0 +1,57 @@
+{
+  "catalog": "https://github.com/agentskillexchange/skills/blob/55d94309fbbef529dfce49b25458146278470f42/skills.json",
+  "results": [
+    {
+      "slug": "lintlang-agent-config-audit",
+      "manifest": "LintLang Agent Configuration Audit",
+      "file_sha256": {
+        "SKILL.md": "7873823e1a6bd851d5b63961c1c7c9fcb16024d79e34b8ac36ff7f1fc26574d1"
+      },
+      "computed_hash": "a1c719b59ff9b88b8798003d143c00f6cb5088576d559406c61e278d3e7af2bb"
+    },
+    {
+      "slug": "little-canary-inbound-screening",
+      "manifest": "Little Canary Inbound Prompt Screening",
+      "file_sha256": {
+        "SKILL.md": "0446f7f62282823900e9afbb4576121515ecd09b8ef4b85019ac7495747db299"
+      },
+      "computed_hash": "ba2c286949cb03a05c5711122b96ed5f9c5a120b4cd91d9d0026d654cf89755e"
+    },
+    {
+      "slug": "hermes-blind-session-goal-recovery",
+      "manifest": "Hermes Blind Local Session Goal Recovery",
+      "file_sha256": {
+        "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "ATTRIBUTION.md": "2bc99ee0c6c572920697b9671c0407370ff5358b1325267d33af2a2aa8fff665",
+        "SKILL.md": "5c853552522269bff30b1155555c32ee7e65247996c0abd13110c589cf4ee66a"
+      },
+      "computed_hash": "f980e5502c176ad2f811e9c5eea79b1853f8b6abaee69b532fd609805320cc4a"
+    },
+    {
+      "slug": "hermes-rubric-coverage-aware-assessment",
+      "manifest": "Hermes Rubric Coverage-Aware Assessment",
+      "file_sha256": {
+        "LICENSE": "7519e3f44c89f37a2a61e5907ce091656b060e75830e9ab67be482b633a904cf",
+        "SKILL.md": "f8fecaf3552ade845d47677ee8f9abe49c818d8cc29cdd81c50c6eb9a2ddd889"
+      },
+      "computed_hash": "962a85e5c4d151cf943844db7b61624e7ff23e135d226cbb2893fed460a32fb8"
+    },
+    {
+      "slug": "supersearch-public-search-receipts",
+      "manifest": "SuperSearch Public Search Receipts",
+      "file_sha256": {
+        "LICENSE": "6f2434aa2d89c7709588a728dec10dda86d5b4243bd43fcfbdbd9ecb68eaa6ad",
+        "SKILL.md": "43e5f3763a629f4cce3f81d7aedb5f11b2b8fd8a402970ed26692c6359c2b9c4"
+      },
+      "computed_hash": "d0d4f5162df29008c96ca820930f3bf3a98bcd8048d4edbe51b6fc0d56e89862"
+    },
+    {
+      "slug": "hermes-evidence-review",
+      "manifest": "Hermes Labs Evidence Review",
+      "file_sha256": {
+        "SKILL.md": "9ef6f9cb80de42ac2202c94647aba5613471c8d01cb6f572e2017a168e0a0eae"
+      },
+      "computed_hash": "1c782c8f0ec96a76b98099999ae89c812100aedac6804e0851faa25748d50163"
+    }
+  ]
+}
