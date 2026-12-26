@@ -16,25 +16,45 @@ cd hermes-guide/examples/six-skills
 
 </details>
 
-Use `--check-codex` on macOS with `sandbox-exec` and Codex CLI (tested with 0.179.0). Omit it for installation alone.
+**Run one command.** Optional discovery needs macOS, `sandbox-exec` and Codex CLI (tested with 0.179.0).
+
+**All six skills**
+
+```sh
+python3 -I install-exchange.py my-skills
+```
+
+<details>
+<summary>Or install and check all six on macOS</summary>
 
 ```sh
 python3 -I install-exchange.py \
   my-skills --check-codex
 ```
 
-- `Offline Codex discovery confirmed for 6 skills` (optional) means Codex listed the names and paths in a temporary project with networking disabled. No skill ran and no model was called.
-- `Verified 10 files across 6 skills` means the lockfile matched and all ten file hashes agreed with the [December 25, 2026 catalog](https://github.com/agentskillexchange/skills/tree/55d94309fbbef529dfce49b25458146278470f42/skills).
+</details>
 
-The [installer](install-exchange.py) fetches Skills 1.5.7 from npm and the current Agent Skill Exchange repository from GitHub in a temporary home. Keep [exchange.json](exchange.json) beside the script. It maps catalog slugs to manifest names and supplies the expected SHA-256 hashes. A changed file, unexpected lockfile or existing destination stops installation. Review `my-skills/.agents/skills/` and `my-skills/skills-lock.json` before use.
+**Evidence Review alone**
 
-For just Evidence Review, use a separate directory.
+```sh
+python3 -I install-exchange.py coverage-demo --only hermes-evidence-review
+```
+
+<details>
+<summary>Or install and check one skill on macOS</summary>
 
 ```sh
 python3 -I install-exchange.py \
   coverage-demo --check-codex \
   --only hermes-evidence-review
 ```
+
+</details>
+
+- `Verified 10 files across 6 skills` means the lockfile matched and all ten file hashes agreed with the [December 25, 2026 catalog](https://github.com/agentskillexchange/skills/tree/55d94309fbbef529dfce49b25458146278470f42/skills). Evidence Review alone verifies one file.
+- `Offline Codex discovery confirmed for 6 skills` means the optional check found all six names and paths in a temporary project with networking disabled. For Evidence Review alone, expect one discovery. No skill ran and no model was called.
+
+The [installer](install-exchange.py) fetches Skills 1.5.7 from npm and the current Agent Skill Exchange repository from GitHub in a temporary home. Keep [exchange.json](exchange.json) beside the script. It maps catalog slugs to manifest names and supplies the expected SHA-256 hashes. A changed file, unexpected lockfile or existing destination stops installation. Review `.agents/skills/` and `skills-lock.json` in the new project before use.
 
 ## First use
 
