@@ -1,0 +1,85 @@
+name: Evidence Review on Open VSX
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact extension version on main
+        required: true
+        type: string
+      approved_sha256:
+        description: Leave blank to build only. Enter the reviewed VSIX SHA-256 to publish.
+        required: false
+        type: string
+        default: ''
+
+permissions: {}
+concurrency:
+  group: open-vsx-evidence-review
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'hermes-labs-ai/.github' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci --prefix scripts/open-vsx --ignore-scripts --no-audit --no-fund
+      - name: Package the five extension files
+        working-directory: plugins/evidence-review-vscode
+        env:
+          SOURCE_DATE_EPOCH: '946684800'
+          TZ: UTC
+        run: ../../scripts/open-vsx/node_modules/.bin/vsce package --no-dependencies --out "$RUNNER_TEMP/evidence-review.vsix"
+      - name: Check package and record the review digest
+        env:
+          VERSION: ${{ inputs.version }}
+        run: python3 scripts/open-vsx/check.py "$RUNNER_TEMP/evidence-review.vsix" "$VERSION" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: evidence-review-vsix
+          path: ${{ runner.temp }}/evidence-review.vsix
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: build
+    if: github.repository == 'hermes-labs-ai/.github' && github.ref == 'refs/heads/main' && inputs.approved_sha256 != '' && github.run_attempt == 1
+    environment: open-vsx-evidence-review
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          name: evidence-review-vsix
+          path: ${{ runner.temp }}/candidate
+      - run: npm ci --prefix scripts/open-vsx --ignore-scripts --no-audit --no-fund
+      - name: Verify reviewed bytes and submit once with OpenID Connect
+        env:
+          VERSION: ${{ inputs.version }}
+          APPROVED: ${{ inputs.approved_sha256 }}
+        run: |
+          set -euo pipefail
+          file="$RUNNER_TEMP/candidate/evidence-review.vsix"
+          python3 scripts/open-vsx/check.py "$file" "$VERSION" "$APPROVED"
+          scripts/open-vsx/node_modules/.bin/ovsx publish "$file" --trusted-publishing
+          echo "Submitted. Check the Open VSX queue and verify the public download before reporting it live." >> "$GITHUB_STEP_SUMMARY"
