@@ -17,10 +17,25 @@ agy plugin install ./plugins/evidence-review-antigravity
 agy plugin list
 ```
 
+This installs from the Hermes Labs repository. It is not a Google Marketplace listing.
+
+**Coming from Gemini CLI?** `agy plugin import gemini` converts every Gemini extension
+you have installed. With Antigravity CLI 1.6.4, the imported Evidence Review connection
+lost its four-tool limit. The package above keeps that limit in its configuration.
+Choose one route so the same server is not added twice.
+
 Open a new Antigravity session and try the plugin’s starter prompt. With
 100 planned cases, 80 scored, and 72 passes, the full-set pass rate could
 range from 72% to 92%. Confirm the evaluation case list and inspect failures
 before making a release decision.
+
+## Approvals
+
+Antigravity [asks before an MCP call](https://antigravity.google/docs/permissions/?tab=cli)
+that no permission rule covers. Your execution mode can change that. Headless runs
+(`agy -p`) cannot ask. Google says a call that needs approval is
+[denied while the run continues and exits 0](https://antigravity.google/docs/cli/headless/#permissions-in-headless-mode),
+so look for the tool result before relying on the answer.
 
 ## What the connection sends
 
