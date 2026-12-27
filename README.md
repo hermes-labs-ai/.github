@@ -12,7 +12,17 @@
 
 **Using Codex?** [Check the 85% target without MCP](examples/six-skills/). Try one skill or install all six.
 
-Connect the read-only Evidence Review MCP server in [Kimi Code](#kimi-code-plugin), [Gemini CLI](#gemini-cli-extension), [Google Antigravity](plugins/evidence-review-antigravity/), [Qwen Code](#qwen-code-extension), [Claude Code](plugins/evidence-review/), [Kiro](#kiro-mcp-setup), [T3 Code](#t3-code-mcp-setup) or [OpenClaw](plugins/evidence-review-openclaw/). For other clients, see the [setup guide](https://hermes-labs.ai/agentic/hermes-evidence-review/README.md).
+### Choose your client
+
+| Route | Client | Before a tool runs |
+| --- | --- | --- |
+| Hosted MCP server | [Gemini CLI](#gemini-cli-extension)<br>[Google Antigravity](plugins/evidence-review-antigravity/)<br>[Kimi Code](#kimi-code-plugin) | The client asks you by default. |
+| Hosted MCP server | [Claude Code](plugins/evidence-review/#claude-code)<br>[Codex](plugins/evidence-review/#codex)<br>[GitHub Copilot CLI](plugins/evidence-review/#github-copilot-cli)<br>[Factory Droid](plugins/evidence-review/#factory-droid)<br>[Qwen Code](#qwen-code-extension)<br>[Kiro](#kiro-mcp-setup)<br>[T3 Code](#t3-code-mcp-setup)<br>[OpenClaw](plugins/evidence-review-openclaw/)<br>VS Code from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=hermes-labs-ai.evidence-review), or VSCodium from [Open VSX](https://open-vsx.org/extension/hermes-labs-ai/evidence-review), then [start the server](plugins/evidence-review-vscode/#start-with-a-sample-evaluation) | Your client's approval settings decide. |
+| Offline skill | [Codex without MCP](examples/six-skills/) | No MCP call to approve. |
+
+The hosted routes connect to `https://hermes-labs.ai/api/mcp` and need no API key for that server. Installing the skill requires a network connection. In a project without the server, Codex uses the skill instructions and its own model provider to work from your counts.
+
+For other clients, see the [setup guide](https://hermes-labs.ai/agentic/hermes-evidence-review/README.md).
 
 ### Verify the connection
 
@@ -40,6 +50,15 @@ With equal weights, at least **13 of the 20** unscored cases must pass to reach 
 
 ## Gemini CLI extension
 
+| Your setup | Route |
+| --- | --- |
+| Gemini CLI with a Gemini Code Assist Standard or Enterprise license, or a paid API key | Install the extension below. |
+| New to Google's agent tools, or moved off Gemini CLI | Use the [Antigravity package](plugins/evidence-review-antigravity/). |
+
+Google [set June 18, 2026](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/)
+as the end of Gemini CLI access for AI Pro, AI Ultra and free Code Assist accounts. Both routes
+install from this repository.
+
 The repository root is also a [Gemini CLI extension](https://geminicli.com/docs/extensions/).
 [`gemini-extension.json`](gemini-extension.json) connects Gemini CLI to
 `https://hermes-labs.ai/api/mcp` and exposes only its four read-only tools: `get_evidence_review`,
@@ -51,12 +70,29 @@ gemini extensions install https://github.com/hermes-labs-ai/.github
 gemini mcp list
 ```
 
-Read the install prompt before you accept it. It names the endpoint and the four tools.
+Read the install prompt before you accept it. It names the endpoint and the four tools. In a new
+folder, Gemini CLI first asks whether you trust the workspace. Answer `n` at the install prompt to
+cancel with nothing installed.
 `gemini mcp list` should show `evidence-review` as `Connected`. In a session, Gemini CLI
 [asks for confirmation](https://geminicli.com/docs/tools/mcp-server/) before it runs MCP tools
-by default. Headless runs (`gemini -p`) deny these tools unless a
-[policy rule](https://geminicli.com/docs/reference/policy-engine/) allows them.
-After connecting, [verify the tool call](#verify-the-connection).
+by default. After connecting, [verify the tool call](#verify-the-connection).
+
+**Headless runs** (`gemini -p`) cannot ask. With Gemini CLI 0.74.1, an
+[untrusted folder](https://geminicli.com/docs/cli/trusted-folders/#headless-and-automated-environments)
+stopped the run with exit code 55. In a trusted run with no policy rule, the tool was missing and the
+run still exited 0, so check for the tool result as well as the exit code. To allow only the coverage
+check in headless runs, save this [policy rule](https://geminicli.com/docs/reference/policy-engine/)
+as `~/.gemini/policies/evidence-review.toml`. Its last line keeps interactive sessions out of the rule.
+
+```toml
+[[rule]]
+mcpName = "evidence-review"
+toolName = "assess_evidence_coverage"
+decision = "allow"
+priority = 200
+interactive = false
+```
+
 To remove the extension, run `gemini extensions uninstall hermes-evidence-review`.
 
 ## Qwen Code extension
@@ -75,6 +111,22 @@ Review the endpoint in the install prompt before accepting. The MCP list should 
 installing, then [verify the tool call](#verify-the-connection).
 To remove the extension, run `qwen extensions uninstall hermes-evidence-review`.
 
+### Why is it connected but my agent cannot see the tool?
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| Hermes Labs appears under **Sources** or **Discover**, but `qwen extensions list` says `No extensions installed.` | A source is a catalog to browse. Adding one installs nothing. | Run the direct install above. It needs no source. If you already installed Evidence Review from **Discover**, keep that copy instead. |
+| `qwen mcp list` says `Connected`, but an open session says the tool was `not found` | The list command makes its own connection. A session opened before you installed from the shell does not pick it up. | Start a fresh session. |
+| `/mcp` shows four tools, but the agent does not mention them | Qwen Code can load MCP tools on demand through its `tool_search` tool. | Name `assess_evidence_coverage` in your prompt. |
+| `qwen -p` says the tool `requires user approval` | A headless run cannot ask you. | Use an interactive session, or allow this one tool with `--allowed-tools mcp__evidence-review__assess_evidence_coverage`. |
+
+A connection is not a call. A completed call returns `"missing_cases":20` and
+`"pass_rate_bounds":{"minimum":0.72,"maximum":0.92}` for the [example counts](#verify-the-connection).
+
+We checked these cases on December 26, 2026 with Qwen Code 0.32.0 and clean profiles. The model's
+replies were simulated by a local script. The installs, connections and tool results were real. This
+does not show whether a particular model will choose the tool.
+
 ## Kimi Code plugin
 
 In [Kimi Code](https://moonshotai.github.io/kimi-code/), install the native plugin and reload the session.
@@ -86,6 +138,8 @@ In [Kimi Code](https://moonshotai.github.io/kimi-code/), install the native plug
 ```
 
 The plugin declares one read-only HTTPS MCP server and requires no API key for that server.
+Kimi Code [asks before an MCP call](https://moonshotai.github.io/kimi-code/en/customization/mcp.html)
+unless a permission rule or your approval mode allows it.
 [Verify the tool call](#verify-the-connection) or use the [worked coverage example](https://hermes-labs.ai/agentic/hermes-evidence-review/README.md#first-useful-check)
 to see how 20 missing cases can change a reported evaluation. Send only counts and flags.
 To remove the plugin, run `/plugins remove hermes-evidence-review` and reload.
@@ -133,8 +187,10 @@ Check each project for its own contribution and release instructions.
 
 ## MCP Registry
 
-The [Evidence Review listing metadata](registry/evidence-review/server.json)
-points to the Services setup and public, read-only endpoint. The [MCP documentation](https://hermes-labs.ai/agentic/hermes-evidence-review/README.md)
+The [public registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.hermes-labs-ai%2Fevidence-review/versions/latest) shows what was published. The
+[source manifest](registry/evidence-review/server.json) shows what this repository declares. A
+merged manifest change stays unpublished until the workflow below runs, so compare `name`, `version`
+and `remotes` in both. They point to the Services setup and public, read-only endpoint. The [MCP documentation](https://hermes-labs.ai/agentic/hermes-evidence-review/README.md)
 provides setup, a coverage example and maintenance history. The tools provide a runnable example,
 check whether a brief is ready, and suggest a diagnosis or engineering scope.
 The GitHub Actions workflow runs on demand from main. It checks the live tool

@@ -1,10 +1,14 @@
 # Evidence Review plugin
 
 Connects Claude Code, GitHub Copilot CLI, Codex, or Factory Droid to the read-only Hermes Labs
-Evidence Review MCP at `https://hermes-labs.ai/api/mcp`, the same endpoint as the
-[MCP Registry listing](../../registry/evidence-review/server.json). It adds one
+Evidence Review MCP at `https://hermes-labs.ai/api/mcp`. It adds one
 remote MCP server and nothing else: no skills, hooks, commands, agents or local
 processes.
+
+To check the endpoint, compare `name`, `version` and `remotes` in two places. The
+[MCP Registry listing](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.hermes-labs-ai%2Fevidence-review/versions/latest)
+is the public record. The [source manifest](https://github.com/hermes-labs-ai/.github/blob/main/registry/evidence-review/server.json)
+is what this repository declares, and it can be ahead of the listing.
 
 The server provides four read-only tools:
 

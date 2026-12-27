@@ -5,6 +5,17 @@ test set was scored. The tool reports missing cases and, for equally weighted
 pass/fail tests, the lowest and highest pass rates consistent with the results
 you have.
 
+## Try a release decision
+
+For a text result, [import Evaluation Pass Rate Check](https://marketplace.dify.ai/template/roli-lpci/8b417ab4-1465-41be-9481-7b1d28c925fc).
+The Marketplace badge for Dify 1.14.0 covers template import. Use Dify 1.20.0
+or later to run the plugin. For an editable spreadsheet, use the separate
+[workbook workflow](../dify-pass-target/#export-a-workbook) with Evidence Review 0.2.0.
+
+Try 100 planned, 80 scored, 72 passing and an 85% target. Both workflows
+show **Unresolved**. The full pass rate could be 72% to 92%. At least 13 of
+the 20 missing cases must pass to reach the target.
+
 ## Assess evaluation coverage
 
 1. Install Evidence Review in Dify 1.20.0 or later. The package requires normal
