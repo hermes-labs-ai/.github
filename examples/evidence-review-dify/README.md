@@ -16,6 +16,14 @@ Try 100 planned, 80 scored, 72 passing and an 85% target. Both workflows
 show **Unresolved**. The full pass rate could be 72% to 92%. At least 13 of
 the 20 missing cases must pass to reach the target.
 
+## Checking the four-ticket template?
+
+Open the [ticket-routing walkthrough](https://github.com/hermes-labs-ai/.github/tree/128edc666bd19ce6ced49f081ab62e89dbd07c86/examples/dify-ticket-routing-qa)
+for the original inputs, plugin versions and Dify 1.14 import warning.
+Case 3 deliberately pairs a ticket with a label that differs from its route.
+Case 4 has no score. Two tickets passed, so the rate across all four could
+be 50% or 75%. The 75% target is unresolved.
+
 ## Assess evaluation coverage
 
 1. Install Evidence Review in Dify 1.20.0 or later. The package requires normal
