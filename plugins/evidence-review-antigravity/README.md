@@ -5,6 +5,8 @@ evaluation coverage, bound a pass rate when some cases are missing, or prepare
 an AI reliability review brief. The four tools are read-only. Evidence Review
 requires no account or API key.
 
+[Try the example in your browser](https://hermes-labs.ai/evidence-review) before installing. Of 100 equally weighted pass/fail cases, 80 were scored and 72 passed. To reach 85%, at least 13 of the 20 unscored cases must pass. This local preview does not call the plugin.
+
 ## Install from source
 
 With the [Antigravity CLI](https://antigravity.google/docs/cli/getting-started/)
