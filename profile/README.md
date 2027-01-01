@@ -73,7 +73,71 @@ Choose an installation route: [agent plugins](https://github.com/hermes-labs-ai/
 - [zer0dex](https://github.com/hermes-labs-ai/zer0dex) — explore a readable local memory index alongside vector retrieval.
 - [Little Canary](https://github.com/hermes-labs-ai/little-canary) — probe untrusted input for prompt-injection risk before it reaches the primary workflow. [Change the review schedule in marimo](https://molab.marimo.io/github/hermes-labs-ai/research-playground/blob/main/examples/review-queue/review_queue.py/wasm) to see how a Friday spike can leave flagged tickets waiting. The simulation uses fictional tickets.
 - [Fidelis](https://github.com/hermes-labs-ai/fidelis) — retrieve original local passages verbatim in the default memory path. [Try a saved retrieval question in your browser](https://hermes-labs.ai/fidelis#trace).
-- [Hermes Blind](https://github.com/hermes-labs-ai/hermes-blind) — recover the original goal from local Claude Code or Codex session logs. [Try the bundled demo](https://github.com/hermes-labs-ai/hermes-blind/blob/95dacbdc8a2135c6c0554f889d1a5c581451854c/README.md#quickstart) with a synthetic session.
+- [Hermes Blind](https://github.com/hermes-labs-ai/hermes-blind) — recover the first request from a local Claude Code or Codex session. [Try the bundled demo](https://github.com/hermes-labs-ai/hermes-blind/blob/e8301bccdfed3de535c23a12bf93244f72a063b2/README.md#quickstart).
+- [LangState](https://github.com/hermes-labs-ai/langstate) — [check which phrases survived a handoff](https://github.com/hermes-labs-ai/langstate/blob/ed460aca65ac8f1ac87fe348596a973cd73ba23e/README.md#check-the-missing-phrase). A summary can keep the words and reverse the instruction.
+
+<details>
+<summary>Try both tools · What did the installer handoff lose?</summary>
+
+Use [uv](https://docs.astral.sh/uv/) in Bash or Zsh. After the packages download, both examples process synthetic data locally. You need no model, credentials or personal logs.
+
+**1. Recover the request.** Run the demo and compare the original anchor with the [sample session](https://github.com/hermes-labs-ai/hermes-blind/blob/e8301bccdfed3de535c23a12bf93244f72a063b2/src/hermes_blind/synthetic-demo.jsonl).
+
+```sh
+uvx hermes-blind==0.5.0 demo
+```
+
+The last request asks about build logs. The first asks you to ship the installer, verify a clean install **and** check that existing configuration files stay intact. Confirm the source and any later corrections before reusing a recovered request.
+
+**2. Compare three handoffs.** Run the block as written. It already contains both sentences from the first request. If uv warns that `--no-project` was provided but no project was found, you can ignore that warning for this standalone example.
+
+```sh
+uv run --no-project \
+  --with langstate==0.2.5 \
+  python - <<'PY'
+from langstate import validate
+
+goal = (
+    "Ship the sample "
+    "installer and verify it "
+    "from a clean environment."
+)
+check = (
+    "Verify that it leaves "
+    "the existing "
+    "configuration files "
+    "intact."
+)
+source = goal + " " + check
+skip = " Do not " + (
+    check.lower()
+)
+
+def turn(role, text):
+    return [dict(
+        role=role, content=text
+    )]
+
+before = turn("user", source)
+for label, text in [
+    ("A", goal),
+    ("B", goal + skip),
+    ("C", source),
+]:
+    test = validate(
+        before,
+        turn("system", text),
+        facts=[goal, check]
+    )
+    print(label, text)
+    print("Lost", test.dropped)
+PY
+```
+
+**A** drops the configuration check. **B** and **C** both show an empty list, `[]`. Now read each version and ask whether the next person must verify that existing files stay intact. B tells them to skip that check. Only C preserves the instruction. You make that judgment separately from the phrase match.
+
+</details>
+
 - [Hermeneutic](https://github.com/hermes-labs-ai/hermeneutic) — turn past agent corrections into guidance for similar tasks. [Try the correction-memory preview](https://github.com/hermes-labs-ai/hermeneutic#try-correction-memory).
 - [Hermes Rubric](https://github.com/hermes-labs-ai/hermes-rubric) — score agent outputs against cited evidence or [rescore an Inspect AI log](https://github.com/hermes-labs-ai/hermes-rubric/blob/main/docs/ADAPTERS.md#inspect-ai-scorer). [Create a Markdown report offline](https://github.com/hermes-labs-ai/hermes-rubric/blob/main/docs/quickstart.md#create-a-markdown-report-offline).
 - [Eval Coverage Check](https://github.com/hermes-labs-ai/eval-coverage-check) — check which planned cases received scores and which went missing. [Compare two Inspect AI runs in your browser](https://hermes-labs.ai/research/examples/eval-coverage-check/index.html#compare).
