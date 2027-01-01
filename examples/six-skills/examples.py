@@ -13,7 +13,7 @@ from jsonschema import Draft202012Validator
 RAW = "https://raw.githubusercontent.com/hermes-labs-ai/"
 LINT = "lintlang/8c624b1cc71d99b57efc92148ac8d3e05209e45c/samples/"
 JUNIT = "hermes-rubric/eefee5413d2c6749763c5f70ba7848e5ee30db70/examples/junit/"
-SCHEMA = "supersearch/a6c65932deea1df4345a98c9c87a22d76de312d9/docs/search-receipt-v1.schema.json"
+SCHEMA = "supersearch/ed41192b9c8908a1faeda2095eaf012c99260752/docs/search-receipt-v1.schema.json"
 FILES = {
     "bad_tool_descriptions.yaml": (LINT, "a9ba95c02f43ab35662db424e3b524fc10a3c0bbb5489e8375be653891fe7e7f"),
     "clean_config.yaml": (LINT, "2b3e58a64d01e614329026ca21ad41105058e82c769ec174c62c341bd1466e27"),
@@ -23,7 +23,7 @@ FILES = {
     "fixtures/partial.json": (JUNIT, "2271d6b130e71515b32046f87d5765209f56e898b1dfdf3721403fc1a98b362e"),
     "fixtures/citation-gap.json": (JUNIT, "c49f70e90d571d61b3a9a916785492e154bcd5b3dbcd504ed915346445b57402"),
     "fixtures/malformed.json": (JUNIT, "2cdb9629c0201404ae2c944dc7ffe7b794b845b63d9ae7ab3a17feffe23f77bd"),
-    "schema.json": (SCHEMA, "ec1bd85e669f59d832cea617510179a9e4ea03458b543e01f23239b789715742"),
+    "schema.json": (SCHEMA, "397aa0e73a6f79e1ed6834e505cb8365d82c5496b92c9749b2def9837dcb4575"),
 }
 
 
@@ -81,7 +81,7 @@ def main():
             raise SystemExit("Unexpected JUnit outcomes")
         print("Hermes Rubric: 1 pass, 1 failure, 2 skipped, 2 errors (exit 2)")
 
-        receipt = json.loads(run(["uvx", "--from", "hermes-supersearch==0.13.0", "supersearch",
+        receipt = json.loads(run(["uvx", "--from", "hermes-supersearch==0.14.0", "supersearch",
                                   "search", "evaluation of language models", "--sources", "arxiv",
                                   "--max-per-source", "2", "--deadline", "12"]))
         schema = json.loads((root / "schema.json").read_bytes())
