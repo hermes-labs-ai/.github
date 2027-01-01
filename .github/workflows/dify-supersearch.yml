@@ -1,0 +1,109 @@
+name: Verify SuperSearch on Dify
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/dify-supersearch.yml'
+      - 'scripts/check_supersearch_dify.py'
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  workspace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      # arXiv asks for at least three seconds between requests from all workers together.
+      max-parallel: 1
+      matrix:
+        include:
+          - version: "1.20.0"
+            ref: aa5160211d1c337c09c07f6933fdb248e7fae6c9
+          - version: "1.21.0"
+            ref: 2f409bc90a333987e460be51f9a14b4953d8cb43
+    env:
+      DIFY_REF: ${{ matrix.ref }}
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          repository: hermes-labs-ai/supersearch
+          ref: 41656184124d8a39e12357b81e2c795381b6cb31
+          path: supersearch
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+      - name: Package SuperSearch, check its hash and sign it for the test instance
+        run: |
+          cli="$RUNNER_TEMP/dify-plugin"
+          curl --fail --silent --show-error --location --retry 2 \
+            https://github.com/langgenius/dify-plugin-daemon/releases/download/0.6.20/dify-plugin-linux-amd64 \
+            -o "$cli"
+          printf '%s  %s\n' 825e2585cddd9aa6fd3887e939cc8ed5caaf506372b01bed9a32a58f55a3504d "$cli" | sha256sum -c -
+          chmod 755 "$cli"
+          package="$RUNNER_TEMP/supersearch-0.1.1.difypkg"
+          "$cli" plugin package supersearch/integrations/dify -o "$package"
+          python scripts/check_supersearch_dify.py package --package "$package" \
+            --source supersearch/integrations/dify | tee -a "$GITHUB_STEP_SUMMARY"
+          umask 077
+          "$cli" signature generate -f "$RUNNER_TEMP/dify-proof"
+          "$cli" signature sign "$package" -p "$RUNNER_TEMP/dify-proof.private.pem" -c community
+      - name: Start disposable Dify Community Edition ${{ matrix.version }}
+        run: |
+          install -d "$RUNNER_TEMP/dify"
+          curl --fail --silent --show-error --location --retry 2 \
+            "https://codeload.github.com/langgenius/dify/tar.gz/$DIFY_REF" |
+            tar xzf - -C "$RUNNER_TEMP/dify" --strip-components=1 --wildcards '*/docker/*'
+          cd "$RUNNER_TEMP/dify/docker"
+          cp .env.example .env
+          sed -i 's/^COMPOSE_PROFILES=.*/COMPOSE_PROFILES=postgresql/' .env
+          cat > docker-compose.override.yaml <<'EOF'
+          services:
+            api:
+              ports:
+                - "127.0.0.1:15001:5001"
+            plugin_daemon:
+              ports: !override
+                - "127.0.0.1:5003:5003"
+              environment:
+                FORCE_VERIFYING_SIGNATURE: "true"
+                THIRD_PARTY_SIGNATURE_VERIFICATION_ENABLED: "true"
+                THIRD_PARTY_SIGNATURE_VERIFICATION_PUBLIC_KEYS: /app/storage/public_keys/fixture.pem
+          EOF
+          install -d volumes/plugin_daemon/public_keys
+          install -m 644 "$RUNNER_TEMP/dify-proof.public.pem" volumes/plugin_daemon/public_keys/fixture.pem
+          docker compose up -d api worker plugin_daemon ssrf_proxy
+      - name: Update the plugin, run a published workflow and connect by remote debugging
+        run: |
+          python -m pip install -r supersearch/integrations/dify/requirements.txt
+          python scripts/check_supersearch_dify.py workspace --url http://127.0.0.1:15001 \
+            --package "$RUNNER_TEMP/supersearch-0.1.1.signed.difypkg" | tee "$RUNNER_TEMP/workspace.txt"
+      - name: Show the result
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/workspace.txt" ]; then
+            {
+              echo '### Dify ${{ matrix.version }}'
+              echo '```'
+              cat "$RUNNER_TEMP/workspace.txt"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Dispose of the test instance
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/dify/docker/docker-compose.yaml" ]; then
+            cd "$RUNNER_TEMP/dify/docker"
+            docker compose ps -a
+            docker compose down --volumes
+          fi
