@@ -76,7 +76,7 @@ uv run --no-project --with 'jsonschema[format]==4.25.1' python3 -I examples.py
 | Little Canary 0.5.1 | The recorded replay reports PASS, BLOCK and REPLAY VERIFIED. |
 | Hermes Blind 0.4.0 | The bundled synthetic session yields the goal from turn 1. |
 | Hermes Rubric | The [JUnit example](https://github.com/hermes-labs-ai/hermes-rubric/tree/eefee5413d2c6749763c5f70ba7848e5ee30db70/examples/junit) exports one pass, one failure, two skipped cases and two errors. The deliberately missing and malformed inputs produce exit 2. |
-| SuperSearch 0.13.0 | A completed arXiv receipt validates against the [pinned schema](https://github.com/hermes-labs-ai/supersearch/blob/a6c65932deea1df4345a98c9c87a22d76de312d9/docs/search-receipt-v1.schema.json). Results can change. |
+| SuperSearch 0.14.0 | A completed arXiv receipt validates against the [pinned schema](https://github.com/hermes-labs-ai/supersearch/blob/ed41192b9c8908a1faeda2095eaf012c99260752/docs/search-receipt-v1.schema.json). Results can change. |
 
 The examples exercise the tools directly. The recorded Canary replay and frozen Rubric fixtures test their handling of saved data. The script exits 0 when all five checks match, including the expected nonzero exits.
 
