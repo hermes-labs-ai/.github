@@ -1,0 +1,4 @@
+{
+  "name": "Check saved search coverage",
+  "description": "Compare three saved SuperSearch receipts. Fail if the latest run lost coverage or dropped results. No search runs."
+}

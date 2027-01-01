@@ -1,0 +1,40 @@
+name: Check agent instructions
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Use two shareable instruction files. The scan log can show matching lines.
+      # If you change the paths, update both steps.
+      - name: Check required files
+        shell: bash
+        run: |
+          for file in AGENTS.md CLAUDE.md; do
+            if [[ ! -f "$file" || ! -s "$file" ]]; then
+              echo "Add a nonempty $file or update its path in both steps." | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 1
+            fi
+          done
+
+      - name: Review both instruction files
+        uses: hermes-labs-ai/lintlang@119436197a1e12bf96712df40a1db1d34d33b29f
+        with:
+          paths: |
+            AGENTS.md
+            CLAUDE.md
+          orchestration: 'true'
+          fail-on: review
+
+      - name: Summarize a passing scan
+        run: echo "LintLang found no REVIEW or FAIL verdicts. Read the log and check paraphrased rules separately." >> "$GITHUB_STEP_SUMMARY"

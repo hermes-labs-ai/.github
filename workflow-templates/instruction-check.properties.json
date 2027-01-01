@@ -1,0 +1,4 @@
+{
+  "name": "Check agent instructions",
+  "description": "Review AGENTS.md and CLAUDE.md together. Fail on REVIEW or FAIL findings."
+}
