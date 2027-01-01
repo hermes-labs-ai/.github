@@ -15,14 +15,14 @@ jobs:
         with:
           persist-credentials: false
 
-      # Use two public instruction files. The scan log can show matching lines.
+      # Use two shareable instruction files. The scan log can show matching lines.
       # If you change the paths, update both steps.
       - name: Check required files
         shell: bash
         run: |
           for file in AGENTS.md CLAUDE.md; do
             if [[ ! -f "$file" || ! -s "$file" ]]; then
-              echo "Add a nonempty $file before running this workflow." | tee -a "$GITHUB_STEP_SUMMARY"
+              echo "Add a nonempty $file or update its path in both steps." | tee -a "$GITHUB_STEP_SUMMARY"
               exit 1
             fi
           done
@@ -37,4 +37,4 @@ jobs:
           fail-on: review
 
       - name: Summarize a passing scan
-        run: echo "LintLang found no REVIEW or FAIL verdicts. Check paraphrased rules separately." >> "$GITHUB_STEP_SUMMARY"
+        run: echo "LintLang found no REVIEW or FAIL verdicts. Read the log and check paraphrased rules separately." >> "$GITHUB_STEP_SUMMARY"

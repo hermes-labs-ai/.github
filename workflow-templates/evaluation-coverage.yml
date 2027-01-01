@@ -22,7 +22,7 @@ jobs:
         run: |
           for file in evals/planned.json evals/run.json; do
             if [[ ! -f "$file" || ! -s "$file" ]]; then
-              echo "Add a nonempty $file before running this workflow." | tee -a "$GITHUB_STEP_SUMMARY"
+              echo "Add a nonempty $file or update its path in both steps." | tee -a "$GITHUB_STEP_SUMMARY"
               exit 1
             fi
           done

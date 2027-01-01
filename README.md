@@ -189,14 +189,16 @@ Each copy runs only on request and uses read-only repository access.
 
 | Check | Files to supply | How to read the job summary |
 | --- | --- | --- |
-| [Agent instructions](workflow-templates/instruction-check.yml) | `AGENTS.md` and `CLAUDE.md` | LintLang stops on REVIEW or FAIL, including opposite directives with matching wording. A clean scan can miss paraphrases. |
-| [Evaluation coverage](workflow-templates/evaluation-coverage.yml) | A frozen `evals/planned.json` roster of IDs and epochs and a full, finalized Inspect AI `evals/run.json` export. Set the scorer key (default `grade`). | A missing score fails the check. A wrong answer with a score counts toward coverage. |
-| [Saved search coverage](workflow-templates/search-coverage.yml) | SuperSearch receipts in `search/` named `baseline.json`, `previous.json` and `latest.json`, with a complete baseline and the same first query. | Compare losses and recoveries. An incomplete latest run or dropped results fail the check. A provider can recover with zero matches. No new search runs. |
+| [Agent instructions](workflow-templates/instruction-check.yml) | `AGENTS.md` and `CLAUDE.md` | The LintLang job fails on REVIEW or FAIL, including opposite directives with matching wording. A clean scan can miss paraphrases. |
+| [Evaluation coverage](workflow-templates/evaluation-coverage.yml) | A frozen `evals/planned.json` roster of IDs and epochs and a full, finalized Inspect AI `evals/run.json` export. Replace the template’s `grade` with your exact scorer key. | A missing score fails the check. A wrong answer with a score counts toward coverage. |
+| [Saved search coverage](workflow-templates/search-coverage.yml) | SuperSearch receipts in `search/` named `baseline.json`, `previous.json` and `latest.json`, with a complete baseline and identical initial query text in each file. | Compare losses and recoveries. The check fails if the latest run is incomplete or dropped results. A provider can recover with zero matches. No new search runs. |
 
-Use synthetic or shareable files. Repository readers may see inputs, scan
-details, counts and hashes. The checks use a GitHub-hosted Linux runner and
+If a check fails without a summary, read the step log for input or setup errors.
+Use synthetic or shareable files. Full Inspect exports can include prompts and
+model outputs. Repository readers may see inputs, scan details, counts and hashes. The checks use a GitHub-hosted Linux runner and
 download pinned actions. The first two also need package downloads from PyPI.
-Review Actions permissions and usage limits before running.
+LintLang dependencies can change between installations. Private repositories
+may use billed minutes. Review Actions permissions and usage limits before running.
 
 ## Links
 
