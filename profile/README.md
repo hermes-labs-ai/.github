@@ -79,7 +79,7 @@ Choose an installation route: [agent plugins](https://github.com/hermes-labs-ai/
 <details>
 <summary>Try both tools · What did the installer handoff lose?</summary>
 
-Use [uv](https://docs.astral.sh/uv/) in Bash or Zsh. Both steps run offline after download with synthetic data, without a model, credentials or personal logs.
+Use [uv](https://docs.astral.sh/uv/) in Bash or Zsh. After the packages download, both examples process synthetic data locally. You need no model, credentials or personal logs.
 
 **1. Recover the request.** Run the demo and compare the original anchor with the [sample session](https://github.com/hermes-labs-ai/hermes-blind/blob/e8301bccdfed3de535c23a12bf93244f72a063b2/src/hermes_blind/synthetic-demo.jsonl).
 
@@ -89,7 +89,7 @@ uvx hermes-blind==0.5.0 demo
 
 The last request asks about build logs. The first asks you to ship the installer, verify a clean install **and** check that existing configuration files stay intact. Confirm the source and any later corrections before reusing a recovered request.
 
-**2. Compare three handoffs.** Run this block with the two sentences from the first request.
+**2. Compare three handoffs.** Run the block as written. It already contains both sentences from the first request. If uv warns that `--no-project` was provided but no project was found, you can ignore that warning for this standalone example.
 
 ```sh
 uv run --no-project \
@@ -129,7 +129,8 @@ for label, text in [
         turn("system", text),
         facts=[goal, check]
     )
-    print(label, test.dropped)
+    print(label, text)
+    print("Lost", test.dropped)
 PY
 ```
 
