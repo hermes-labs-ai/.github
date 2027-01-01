@@ -48,6 +48,5 @@ request. The final step suggests owners inside Activepieces. If the service
 is unavailable or returns an unusable checklist, stop and retry later.
 
 Readiness describes the answers you supplied. It establishes neither the
-cause of the failure nor permission to share records. For outside review,
-[prepare a written brief](https://hermes-labs.ai/?lead_origin=services#written-brief)
-separately. Both parties agree on scope and terms before paid work starts.
+cause of the failure nor permission to share records. Use the final step’s
+`tasks` list to assign the next action to the named owner.
