@@ -1,0 +1,4 @@
+{
+  "name": "Check planned evaluation coverage",
+  "description": "Find planned cases without scores in a finalized Inspect AI JSON export. Wrong answers still count as scored."
+}

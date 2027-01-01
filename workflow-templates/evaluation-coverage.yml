@@ -1,0 +1,35 @@
+name: Check planned evaluation coverage
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Use a separately frozen roster and a shareable full JSON export. Match the scorer key exactly.
+      # If you change the paths, update both steps.
+      - name: Check required files
+        shell: bash
+        run: |
+          for file in evals/planned.json evals/run.json; do
+            if [[ ! -f "$file" || ! -s "$file" ]]; then
+              echo "Add a nonempty $file before running this workflow." | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 1
+            fi
+          done
+
+      - name: Compare scores with the plan
+        uses: hermes-labs-ai/eval-coverage-check-action@86172a65d717bf4cf454e0801b218f3650b0d514
+        with:
+          roster: evals/planned.json
+          log: evals/run.json
+          scorer: grade
