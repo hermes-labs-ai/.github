@@ -1,0 +1,36 @@
+name: Check saved search coverage
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Use shareable receipts for the same first query, complete baseline first and latest last.
+      # If you change the paths, update both steps.
+      - name: Check required files
+        shell: bash
+        run: |
+          for file in search/baseline.json search/previous.json search/latest.json; do
+            if [[ ! -f "$file" || ! -s "$file" ]]; then
+              echo "Add a nonempty $file or update its path in both steps." | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 1
+            fi
+          done
+
+      - name: Compare provider coverage
+        uses: hermes-labs-ai/supersearch@41656184124d8a39e12357b81e2c795381b6cb31
+        with:
+          receipts: |
+            search/baseline.json
+            search/previous.json
+            search/latest.json
